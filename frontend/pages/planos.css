@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --green: #145c36;
+  --green-deep: #103f2b;
+  --green-ink: #153c2d;
+  --leaf: #a7be4b;
+  --sun: #e4cf58;
+  --cream: #f8f8f3;
+  --paper: #fffefa;
+  --ink: #1e2d25;
+  --muted: #6d786f;
+  --line: #e3e7df;
+  --amber: #e8a41c;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: 'DM Sans', 'Segoe UI', sans-serif;
+  --display: 'Manrope', 'DM Sans', sans-serif;
+  --shadow: 0 18px 50px rgba(24, 53, 37, .10);
+  --shell: 1220px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body { margin: 0; color: var(--ink); background: var(--cream); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body, button, input, select { font-family: var(--sans); }
+button, input, select { font-size: inherit; }
+button, a, select { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+button { color: inherit; }
+img { display: block; max-width: 100%; }
+::selection { background: #dce9b1; color: var(--green-deep); }
+:focus-visible { outline: 3px solid rgba(203, 180, 59, .82); outline-offset: 3px; }
+
+.skip-link { position: fixed; left: 16px; top: 10px; z-index: 300; transform: translateY(-160%); padding: 10px 14px; color: white; background: var(--green-deep); border-radius: 7px; }
+.skip-link:focus { transform: translateY(0); }
+
+.site-header { height: 82px; position: sticky; top: 0; z-index: 100; background: rgba(250, 250, 246, .94); border-bottom: 1px solid rgba(25, 66, 44, .09); backdrop-filter: blur(18px); }
+.header-inner { width: min(var(--shell), calc(100% - 72px)); height: 100%; margin: auto; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: inline-flex; align-items: center; gap: 11px; color: var(--green); }
+.brand-mark { width: 46px; height: 46px; flex: 0 0 46px; }
+.brand-mark svg { width: 100%; height: 100%; }
+.brand-word { font-family: var(--display); font-size: 20px; font-weight: 800; letter-spacing: -.9px; }
+
+/* ---------- Tela de Planos Profissional ---------- */
+.flow-screen { min-height: calc(100vh - 82px); padding: 40px 0 90px; background: radial-gradient(ellipse at 50% 0%, #f1f3e8 0, var(--cream) 56%); }
+.flow-shell { width: min(1140px, calc(100% - 72px)); margin: 0 auto; }
+
+.flow-back { padding: 8px 0; margin-bottom: 24px; display: inline-flex; align-items: center; gap: 10px; border: 0; color: #526257; background: transparent; font: 600 13px var(--sans); cursor: pointer; text-decoration: none; transition: color .18s ease; }
+.flow-back:hover { color: var(--green); }
+.flow-back span { font-size: 18px; }
+
+.flow-intro { max-width: 760px; margin: 0 auto 30px; text-align: center; }
+.flow-intro .eyebrow { justify-content: center; }
+.eyebrow { margin: 0 0 8px; display: flex; align-items: center; justify-content: center; gap: 10px; color: #7a6f1f; font-size: 10px; line-height: 1.5; font-weight: 700; letter-spacing: 2.1px; }
+.eyebrow-line { width: 25px; height: 1px; display: inline-block; background: #a9a04b; }
+
+.flow-intro h1 { margin: 0 0 12px; color: var(--green-ink); font-family: var(--display); font-size: clamp(32px, 3.8vw, 46px); font-weight: 700; line-height: 1.15; letter-spacing: -1.5px; }
+.flow-intro > p { margin: 0; color: #66736a; font-size: 15px; }
+
+.pricing-note { max-width: 880px; margin: 0 auto 36px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; border: 1px solid #e2dec2; border-radius: 10px; background: #fcf9e8; box-shadow: 0 4px 15px rgba(0,0,0,.02); }
+.pricing-note-mark { width: 24px; height: 24px; flex: 0 0 24px; display: grid; place-items: center; border-radius: 50%; color: #63500d; background: #f2e69b; font: 700 13px var(--display); }
+.pricing-note p { margin: 0; color: #524a2c; font-size: 12px; line-height: 1.5; font-weight: 500; }
+
+/* Grid de Cards */
+.plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 24px; }
+.plan-card { position: relative; min-width: 0; padding: 30px 24px 26px; display: flex; flex-direction: column; border: 1px solid #dce4d6; border-radius: 16px; background: rgba(255,255,252,.98); box-shadow: 0 12px 35px rgba(31,58,39,.06); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.plan-card:hover { transform: translateY(-4px); box-shadow: 0 20px 45px rgba(31,58,39,.12); }
+
+/* Destaque para o Combo VIP (Plano do Meio) */
+.plan-vip { border: 2px solid var(--amber); background: #fffdf7; transform: translateY(-6px); box-shadow: 0 18px 45px rgba(232,164,28,.15); }
+.plan-vip:hover { transform: translateY(-10px); }
+
+.plan-essential { border-color: #b7c9a8; }
+
+.plan-card-top { min-height: 26px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.plan-label { color: #60754a; font-size: 10px; font-weight: 800; letter-spacing: 1.25px; }
+.plan-vip .plan-label { color: #9c6c0e; }
+
+.plan-badge { padding: 5px 10px; border-radius: 30px; color: #285a31; background: #e9f0dc; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.badge-neutral { color: #826a19; background: #fbf2d1; }
+.badge-master { color: #5a496c; background: #eee8f3; }
+
+.plan-card h2 { margin: 8px 0 8px; color: #213a2b; font-family: var(--display); font-size: 21px; font-weight: 700; letter-spacing: -.4px; }
+.plan-description { min-height: 40px; margin: 0 0 16px; color: #68756c; font-size: 12px; line-height: 1.6; }
+
+.plan-price { min-height: 95px; margin: 0 0 20px; padding: 14px 18px; display: flex; flex-direction: column; justify-content: center; border-radius: 12px; background: #f3f6ee; }
+.plan-vip .plan-price { background: #fcf6e6; }
+.plan-master .plan-price { background: #f4f1f5; }
+
+.plan-price strong { margin: 2px 0; color: var(--green-deep); font-family: var(--display); font-size: 28px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
+.plan-vip .plan-price strong { color: #825f0a; }
+.plan-master .plan-price strong { color: #43364f; }
+
+.plan-terms { min-height: 180px; margin: 0 0 24px; padding: 0; display: flex; flex-direction: column; gap: 8px; list-style: none; color: #4f5d52; font-size: 12px; }
+.plan-terms li { display: flex; align-items: flex-start; gap: 8px; line-height: 1.45; }
+.plan-terms li::before { content: '✓'; color: var(--green); font-weight: 800; font-size: 11px; flex-shrink: 0; }
+
+.plan-button { min-height: 48px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; font-family: var(--display); font-size: 13px; font-weight: 700; text-decoration: none; transition: background .18s ease, transform .18s ease; }
+.plan-button-green { border: 0; color: white; background: var(--green); box-shadow: 0 4px 12px rgba(20,92,54,.18); }
+.plan-button-green:hover { background: #0e492c; transform: translateY(-1px); }
+
+.plan-button-amber { border: 0; color: white; background: var(--amber); box-shadow: 0 4px 12px rgba(232,164,28,.25); }
+.plan-button-amber:hover { background: #d49312; transform: translateY(-1px); }
+
+.plan-button-outline { border: 1px solid #cbd5c8; color: #354639; background: transparent; }
+.plan-button-outline:hover { background: #edf2e9; transform: translateY(-1px); }
+
+.site-footer { padding: 34px max(36px, calc((100% - var(--shell)) / 2)) 17px; background: #f9f9f4; border-top: 1px solid #e4e7e0; }
+.footer-main { display: flex; align-items: center; gap: 25px; }
+.footer-brand .brand-mark { width: 37px; height: 37px; flex-basis: 37px; }
+.footer-brand .brand-word { font-size: 17px; }
+.footer-main > p { margin: 0; padding-left: 23px; border-left: 1px solid #dfe4db; color: #758077; font-size: 10px; }
+.footer-bottom { margin-top: 24px; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #e4e7e0; color: #899188; font-size: 9px; }
+
+/* Responsividade */
+@media (max-width: 960px) {
+  .plan-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; gap: 24px; }
+  .plan-vip { transform: translateY(0); }
+  .plan-vip:hover { transform: translateY(-3px); }
+  .flow-shell { width: calc(100% - 34px); }
+}
+
+@media (max-width: 720px) {
+  .site-header { height: 64px; }
+  .header-inner { width: calc(100% - 34px); }
+  .flow-screen { padding: 30px 0 60px; }
+}

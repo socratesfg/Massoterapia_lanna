@@ -1,0 +1,1062 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#145c36">
+  <meta name="description" content="Conheça os planos BEMVIVER e divulgue seus serviços de terapias integrativas e bem-estar.">
+
+  <title>Planos para Profissionais | BEMVIVER</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="planos.css">
+
+  <style>
+    /* =====================================================
+       MENU DA CONTA — MESMO PADRÃO DA PÁGINA INICIAL
+       ===================================================== */
+
+    .account-menu {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .account-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border: 1px solid var(--border, #dfe7de);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--green, #145c36);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .account-button:hover {
+      background: var(--green-light, #e7f1e8);
+    }
+
+    .account-button svg {
+      width: 25px;
+      height: 25px;
+      flex-shrink: 0;
+    }
+
+    .account-dropdown {
+      position: absolute;
+      z-index: 1000;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 210px;
+      padding: 8px;
+      border: 1px solid var(--border, #dfe7de);
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .account-dropdown[hidden] {
+      display: none !important;
+    }
+
+    .account-dropdown a,
+    .account-dropdown button {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      gap: 9px;
+      padding: 11px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text, #25352b);
+      font: inherit;
+      font-size: 14px;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .account-dropdown a:hover,
+    .account-dropdown button:hover {
+      background: var(--green-soft, #f2f7f0);
+      color: var(--green, #145c36);
+    }
+
+    .account-dropdown button {
+      color: #a33a32;
+    }
+
+    .account-dropdown button:hover {
+      background: #fff1ef;
+      color: #a33a32;
+    }
+
+    .account-status {
+      padding: 9px 12px;
+      color: var(--muted, #68766c);
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 600px) {
+      .account-button {
+        padding: 7px 9px;
+      }
+
+      .account-button .account-label {
+        display: none;
+      }
+
+      .account-dropdown {
+        width: 190px;
+      }
+    }
+
+    /* =====================================================
+       PLANOS
+       ===================================================== */
+
+    .plans-loading,
+    .plans-message {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 20px;
+      color: #536454;
+      background: #fff;
+      border: 1px solid #e3e9df;
+      border-radius: 18px;
+    }
+
+    .plans-message strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #24432d;
+    }
+
+    .plan-price small {
+      display: block;
+      margin-top: 5px;
+      color: #687568;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .plan-card .plan-terms {
+      padding-left: 20px;
+    }
+
+    .plan-card .plan-terms li {
+      margin-bottom: 8px;
+    }
+
+    .plan-card .plan-badge:empty {
+      display: none;
+    }
+
+    .plan-card.plan-generic {
+      border-color: #dce6dc;
+    }
+
+    .plan-card.plan-generic .plan-label {
+      color: #145c36;
+    }
+
+    .plan-card.plan-generic .plan-button {
+      background: #145c36;
+      color: #fff;
+    }
+
+    .plan-button:focus-visible {
+      outline: 3px solid #a4be55;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- CABEÇALHO — MESMO PADRÃO DA HOMEPAGE -->
+
+  <header class="header">
+
+    <a class="logo" href="../index.html#inicio" aria-label="Página inicial">
+
+      <img
+        class="logo-image"
+        src="../assets/logo.png"
+        alt="Logo BEMVIVER"
+        width="58"
+        height="58"
+      >
+
+      <span class="logo-name">BEMVIVER</span>
+
+    </a>
+
+    <nav class="nav" aria-label="Navegação principal">
+
+      <a href="../index.html#categorias">Especialidades</a>
+
+      <a href="../index.html#blog">Blog</a>
+
+      <a href="../index.html#sobre">Sobre</a>
+
+      <div class="account-menu" id="account-menu">
+
+        <a
+          class="btn btn-outline"
+          href="login.html"
+          id="login-link"
+        >
+          Entrar
+        </a>
+
+        <button
+          class="account-button"
+          type="button"
+          id="account-button"
+          aria-label="Abrir menu da conta"
+          aria-expanded="false"
+          aria-controls="account-dropdown"
+          hidden
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path>
+          </svg>
+
+          <span class="account-label">Conta</span>
+
+        </button>
+
+        <div class="account-dropdown" id="account-dropdown" hidden>
+
+          <div class="account-status" id="account-email"></div>
+
+          <a href="area-cliente.html" id="my-account-link">
+
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path>
+            </svg>
+
+            Minha conta
+
+          </a>
+
+          <button type="button" id="logout-button">
+
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M10 17l5-5-5-5"></path>
+              <path d="M15 12H3"></path>
+              <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+            </svg>
+
+            Sair da conta
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+
+  <!-- CONTEÚDO PRINCIPAL -->
+
+  <main id="conteudo">
+
+    <section
+      class="flow-screen plans-screen"
+      id="plans-view"
+      aria-labelledby="plans-title"
+    >
+
+      <div class="flow-shell">
+
+        <a class="flow-back" href="../index.html">
+
+          <span aria-hidden="true">←</span>
+
+          Voltar ao início
+
+        </a>
+
+        <div class="flow-intro">
+
+          <p class="eyebrow">
+
+            PARA PROFISSIONAIS
+          </p>
+
+          <h1 id="plans-title" tabindex="-1">
+            Escolha como quer divulgar seu trabalho
+          </h1>
+
+          <p>
+            Compare as condições e selecione o plano que faz sentido
+            para o seu momento profissional.
+          </p>
+
+        </div>
+
+        <!-- PLANOS CARREGADOS DO SUPABASE -->
+
+        <div
+          class="plan-grid"
+          id="plan-grid"
+          aria-label="Planos de anúncio"
+          aria-live="polite"
+        >
+
+          <div class="plans-loading">
+            Carregando planos...
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- RODAPÉ — MESMO PADRÃO DA HOMEPAGE -->
+
+  <footer class="footer" id="rodape">
+
+    <div class="footer-container">
+
+      <div class="footer-brand-column">
+
+        <a
+          class="logo footer-logo"
+          href="../index.html#inicio"
+          aria-label="BEMVIVER — voltar ao início"
+        >
+
+          <img
+            class="logo-image"
+            src="../assets/logo.png"
+            alt=""
+            width="48"
+            height="48"
+          >
+
+          <span class="logo-name">BEMVIVER</span>
+
+        </a>
+
+        <p class="footer-brand-description">
+          Conectamos você a profissionais de terapias integrativas e bem-estar.
+          Encontre novas possibilidades de cuidado para o corpo, a mente e sua rotina.
+        </p>
+
+        <span class="footer-brand-note">
+          Bem-estar que aproxima.
+        </span>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h2>Explore</h2>
+
+        <a href="../index.html#categorias">Especialidades</a>
+
+        <a href="../index.html#profissionais-destaque">Profissionais</a>
+
+        <a href="../index.html#blog">Blog</a>
+
+        <a href="../index.html#buscar">Encontrar profissional</a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h2>Para profissionais</h2>
+
+        <a href="planos.html">Anunciar na BEMVIVER</a>
+
+        <a href="login.html">Entrar na minha conta</a>
+
+        <a href="area-cliente.html">Minha área</a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h2>Institucional</h2>
+
+        <a href="../index.html#sobre">Sobre a BEMVIVER</a>
+
+        <a href="../index.html#inicio">Página inicial</a>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+      <small>
+        © <span id="current-year"></span> BEMVIVER.
+        Todos os direitos reservados.
+      </small>
+
+      <a
+        href="../index.html#inicio"
+        class="footer-back-top"
+      >
+        Voltar ao topo
+        <span aria-hidden="true">↑</span>
+      </a>
+
+    </div>
+
+  </footer>
+
+
+  <!-- INTEGRAÇÃO SUPABASE -->
+
+  <script type="module">
+
+    import { supabase } from "../js/supabase.js";
+
+
+    // =====================================================
+    // ANO DO RODAPÉ
+    // =====================================================
+
+    const currentYearElement =
+      document.getElementById("current-year");
+
+    if (currentYearElement) {
+      currentYearElement.textContent = new Date().getFullYear();
+    }
+
+
+    // =====================================================
+    // MENU DA CONTA
+    // =====================================================
+
+    const loginLink =
+      document.getElementById("login-link");
+
+    const accountButton =
+      document.getElementById("account-button");
+
+    const accountDropdown =
+      document.getElementById("account-dropdown");
+
+    const accountEmail =
+      document.getElementById("account-email");
+
+    const myAccountLink =
+      document.getElementById("my-account-link");
+
+    const logoutButton =
+      document.getElementById("logout-button");
+
+    const accountMenu =
+      document.getElementById("account-menu");
+
+
+    function showLoggedOut() {
+
+      loginLink.hidden = false;
+
+      accountButton.hidden = true;
+
+      accountDropdown.hidden = true;
+
+      accountButton.setAttribute("aria-expanded", "false");
+
+      accountEmail.textContent = "";
+
+    }
+
+
+    async function showLoggedIn(user) {
+
+      loginLink.hidden = true;
+
+      accountButton.hidden = false;
+
+      accountEmail.textContent =
+        user.email || "Conta conectada";
+
+
+      const { data: profile, error } = await supabase
+
+        .from("profiles")
+
+        .select("role")
+
+        .eq("id", user.id)
+
+        .maybeSingle();
+
+
+      if (error) {
+
+        console.error(
+          "Não foi possível identificar o tipo de conta:",
+          error
+        );
+
+      }
+
+
+      if (profile?.role === "client") {
+
+        myAccountLink.href = "area-cliente.html";
+
+        myAccountLink.textContent = "Minha conta";
+
+        myAccountLink.hidden = false;
+
+      } else if (profile?.role === "professional") {
+
+        myAccountLink.href = "cadastro.html";
+
+        myAccountLink.textContent = "Minha conta profissional";
+
+        myAccountLink.hidden = false;
+
+      } else {
+
+        myAccountLink.hidden = true;
+
+      }
+
+    }
+
+
+    accountButton.addEventListener("click", () => {
+
+      const isOpen = !accountDropdown.hidden;
+
+      accountDropdown.hidden = isOpen;
+
+      accountButton.setAttribute(
+        "aria-expanded",
+        String(!isOpen)
+      );
+
+    });
+
+
+    document.addEventListener("click", (event) => {
+
+      if (!accountMenu.contains(event.target)) {
+
+        accountDropdown.hidden = true;
+
+        accountButton.setAttribute("aria-expanded", "false");
+
+      }
+
+    });
+
+
+    logoutButton.addEventListener("click", async () => {
+
+      logoutButton.disabled = true;
+
+      logoutButton.textContent = "Saindo...";
+
+
+      const { error } = await supabase.auth.signOut();
+
+
+      if (error) {
+
+        console.error("Erro ao sair da conta:", error);
+
+        alert("Não foi possível sair da conta. Tente novamente.");
+
+        logoutButton.disabled = false;
+
+        logoutButton.textContent = "Sair da conta";
+
+        return;
+
+      }
+
+
+      showLoggedOut();
+
+      window.location.reload();
+
+    });
+
+
+    const { data: sessionData, error: sessionError } =
+      await supabase.auth.getSession();
+
+
+    if (sessionError) {
+
+      console.error(
+        "Erro ao verificar a sessão:",
+        sessionError
+      );
+
+      showLoggedOut();
+
+    } else if (sessionData.session?.user) {
+
+      await showLoggedIn(sessionData.session.user);
+
+    } else {
+
+      showLoggedOut();
+
+    }
+
+
+    supabase.auth.onAuthStateChange((event, session) => {
+
+      if (session?.user) {
+
+        showLoggedIn(session.user);
+
+      } else {
+
+        showLoggedOut();
+
+      }
+
+    });
+
+
+    // =====================================================
+    // PLANOS
+    // =====================================================
+
+    const planGrid =
+      document.getElementById("plan-grid");
+
+    let plans = [];
+
+
+    // FORMATA VALORES EM REAIS
+
+    function formatBRL(value) {
+
+      const number = Number(value);
+
+      if (!Number.isFinite(number)) {
+        return "Consulte";
+      }
+
+      return number.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+
+    }
+
+
+    // PROTEGE O HTML CONTRA CONTEÚDO INSERIDO
+
+    function escapeHTML(value) {
+
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[character]);
+
+    }
+
+
+    // TRANSFORMA OS BENEFÍCIOS EM UMA LISTA
+
+    function getBenefits(value) {
+
+      if (Array.isArray(value)) {
+
+        return value
+          .map(item => String(item).trim())
+          .filter(Boolean);
+
+      }
+
+      if (typeof value === "string") {
+
+        return value
+          .split(/\r?\n|;/)
+          .map(item => item.trim())
+          .filter(Boolean);
+
+      }
+
+      return [];
+
+    }
+
+
+    // DEFINE O VISUAL DE CADA PLANO
+
+    function getPlanClass(plan) {
+
+      const code = String(plan.code || "").toLowerCase();
+
+      const name = String(plan.name || "").toLowerCase();
+
+
+      if (
+        code.includes("essencial") ||
+        name.includes("essencial")
+      ) {
+        return "plan-essential";
+      }
+
+
+      if (
+        code.includes("vip") ||
+        name.includes("vip")
+      ) {
+        return "plan-vip";
+      }
+
+
+      if (
+        code.includes("master") ||
+        name.includes("master")
+      ) {
+        return "plan-master";
+      }
+
+
+      return "plan-generic";
+
+    }
+
+
+    // DEFINE A COR DO BOTÃO
+
+    function getButtonClass(planClass) {
+
+      if (planClass === "plan-essential") {
+        return "plan-button-green";
+      }
+
+      if (planClass === "plan-vip") {
+        return "plan-button-amber";
+      }
+
+      if (planClass === "plan-master") {
+        return "plan-button-outline";
+      }
+
+      return "plan-button";
+
+    }
+
+
+    // MONTA OS CARDS DOS PLANOS
+
+    function renderPlans() {
+
+      if (!plans.length) {
+
+        planGrid.innerHTML = `
+
+          <div class="plans-message">
+
+            <strong>
+              Nenhum plano disponível no momento.
+            </strong>
+
+            <span>
+              Estamos atualizando nossas opções.
+              Tente novamente mais tarde.
+            </span>
+
+          </div>
+
+        `;
+
+        return;
+
+      }
+
+
+      planGrid.innerHTML = plans.map(plan => {
+
+        const planClass = getPlanClass(plan);
+
+        const buttonClass = getButtonClass(planClass);
+
+
+        const code = String(
+          plan.code || plan.id || ""
+        ).trim();
+
+
+        const name = escapeHTML(
+          plan.name || "Plano"
+        );
+
+
+        const description = escapeHTML(
+          plan.description || ""
+        );
+
+
+        const badge = escapeHTML(
+          plan.badge || ""
+        );
+
+
+        const label = escapeHTML(
+          String(plan.name || "Plano").toUpperCase()
+        );
+
+
+        const benefits = getBenefits(plan.benefits);
+
+        const monthlyPrice = plan.monthly_price;
+
+        const trialDays = Number(plan.trial_days) || 0;
+
+
+        const trialBadge =
+          trialDays > 0
+            ? `${trialDays} dias grátis`
+            : "";
+
+
+        const visibleBadge = badge || trialBadge;
+
+        const safeCode = encodeURIComponent(code);
+
+
+        const benefitMarkup = benefits.length
+
+          ? benefits
+              .map(item => `<li>${escapeHTML(item)}</li>`)
+              .join("")
+
+          : "<li>Consulte os benefícios deste plano</li>";
+
+
+        const priceMarkup =
+          monthlyPrice === null ||
+          monthlyPrice === undefined ||
+          monthlyPrice === ""
+            ? "Consulte"
+            : formatBRL(monthlyPrice);
+
+
+        const descriptionMarkup = description
+
+          ? `<p class="plan-description">${description}</p>`
+
+          : "";
+
+
+        const ctaText = `Continuar com ${name}`;
+
+
+        return `
+
+          <article class="plan-card ${planClass}">
+
+            <div class="plan-card-top">
+
+              <span class="plan-label">
+                ${label}
+              </span>
+
+              <span class="plan-badge ${
+                planClass === "plan-vip"
+                  ? "badge-neutral"
+                  : planClass === "plan-master"
+                    ? "badge-master"
+                    : ""
+              }">
+                ${visibleBadge}
+              </span>
+
+            </div>
+
+
+            <h2>${name}</h2>
+
+            ${descriptionMarkup}
+
+
+            <div class="plan-price">
+
+              <strong>
+                ${priceMarkup}
+
+                <span style="
+                  font-size:14px;
+                  font-weight:500;
+                  color:#687568;
+                ">
+                  / mês
+                </span>
+              </strong>
+
+            </div>
+
+
+            <ul class="plan-terms">
+              ${benefitMarkup}
+            </ul>
+
+
+            <a
+              class="plan-button ${buttonClass}"
+              href="cadastro.html?plano=${safeCode}"
+            >
+              ${ctaText}
+              <span aria-hidden="true">→</span>
+            </a>
+
+          </article>
+
+        `;
+
+      }).join("");
+
+    }
+
+
+    // BUSCA OS PLANOS ATIVOS NO SUPABASE
+
+    async function loadPlans() {
+
+      try {
+
+        const { data, error } = await supabase
+
+          .from("subscription_plans")
+
+          .select(`
+            id,
+            code,
+            name,
+            description,
+            monthly_price,
+            benefits,
+            badge,
+            trial_days,
+            display_order,
+            is_active
+          `)
+
+          .eq("is_active", true)
+
+          .order("display_order", {
+            ascending: true
+          });
+
+
+        if (error) {
+          throw error;
+        }
+
+
+        plans = (data || []).filter(plan =>
+          plan && plan.is_active !== false
+        );
+
+
+        renderPlans();
+
+
+      } catch (error) {
+
+        console.error(
+          "Erro ao carregar planos da BEMVIVER:",
+          error
+        );
+
+
+        planGrid.innerHTML = `
+
+          <div class="plans-message">
+
+            <strong>
+              Não foi possível carregar os planos.
+            </strong>
+
+            <span>
+              Verifique sua conexão e as permissões
+              de leitura pública da tabela de planos no Supabase.
+            </span>
+
+          </div>
+
+        `;
+
+      }
+
+    }
+
+
+    // INICIA O CARREGAMENTO
+
+    loadPlans();
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "bemviver-marketplace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Marketplace de profissionais de terapias integrativas e bem-estar",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

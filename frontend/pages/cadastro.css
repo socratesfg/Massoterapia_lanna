@@ -1,0 +1,132 @@
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --green: #145c36;
+    --green-deep: #103f2b;
+    --green-ink: #153c2d;
+    --cream: #f8f8f3;
+    --paper: #fffefa;
+    --ink: #1e2d25;
+    --muted: #6d786f;
+    --line: #e3e7df;
+    --error: #d93838;
+    --warning-bg: #fcf9e8;
+    --warning-border: #e2dec2;
+    --sans: 'DM Sans', 'Segoe UI', sans-serif;
+    --display: 'Manrope', 'DM Sans', sans-serif;
+    --shell: 960px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: var(--cream); font-family: var(--sans); font-size: 15px; line-height: 1.6; }
+
+  /* Header Fixo Global */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    min-height: 82px;
+    padding: 12px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.98);
+    border-bottom: 1px solid rgba(25, 66, 44, .09);
+    backdrop-filter: blur(12px);
+  }
+  .logo { display: inline-flex; align-items: center; gap: 11px; color: var(--green); text-decoration: none; }
+  .logo-name { font-family: var(--display); font-size: 20px; font-weight: 800; letter-spacing: -.9px; }
+  .nav { display: flex; align-items: center; gap: 32px; font-size: 13px; font-weight: 600; }
+  .nav a { color: #344239; text-decoration: none; transition: color .18s ease; }
+  .nav a:hover { color: var(--green); }
+  .btn-outline { min-height: 40px; padding: 0 18px; display: inline-flex; align-items: center; border: 1px solid rgba(20, 92, 54, .28); border-radius: 7px; color: var(--green); text-decoration: none; transition: background .18s ease; }
+  .btn-outline:hover { background: #edf3e8; }
+
+  /* Tela de Cadastro */
+  .cadastro-screen { padding: 45px 0 90px; background: radial-gradient(ellipse at 50% 0%, #f1f3e8 0, var(--cream) 56%); }
+  .cadastro-shell { width: min(var(--shell), calc(100% - 48px)); margin: 0 auto; }
+
+  .flow-back { padding: 8px 0; margin-bottom: 20px; display: inline-flex; align-items: center; gap: 8px; color: #526257; font-weight: 600; font-size: 13px; text-decoration: none; }
+  .flow-back:hover { color: var(--green); }
+
+  .cadastro-intro { text-align: center; margin-bottom: 35px; }
+  .cadastro-intro h1 { margin: 10px 0 8px; font-family: var(--display); font-size: clamp(28px, 3.5vw, 40px); color: var(--green-ink); letter-spacing: -1px; }
+  .cadastro-intro p { margin: 0; color: var(--muted); font-size: 14px; }
+  .selected-plan-badge { display: inline-block; padding: 6px 14px; margin-bottom: 12px; border-radius: 20px; color: #7a6f1f; background: #fbf2d1; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* Formulário e Blocos */
+  .cadastro-form { display: flex; flex-direction: column; gap: 24px; }
+  .form-section { padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(31,58,39,.04); }
+  .form-section h2 { margin: 0 0 20px; font-family: var(--display); font-size: 18px; color: var(--green-ink); border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .form-field { display: flex; flex-direction: column; gap: 6px; position: relative; }
+  .form-field.full-width { grid-column: 1 / -1; }
+
+  .form-field label { font-size: 12px; font-weight: 700; color: #3b4a40; }
+  .form-field input, .form-field select, .form-field textarea { height: 46px; padding: 0 14px; border: 1px solid #d5dad2; border-radius: 8px; background: white; font-size: 14px; color: var(--ink); outline: none; transition: border-color .18s ease, box-shadow .18s ease; }
+  .form-field textarea { height: 110px; padding: 12px 14px; resize: vertical; }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(20,92,54,.1); }
+
+  /* Erros de Validação */
+  .form-field input.input-error { border-color: var(--error); background: #fff8f8; }
+  .error-msg { font-size: 11px; color: var(--error); font-weight: 600; display: none; margin-top: 2px; }
+  .form-field.has-error .error-msg { display: block; }
+
+  .field-hint { font-size: 11px; color: #828c85; margin-top: 2px; }
+
+  /* Upload customizado bonito (substituindo o padrão feio) */
+  .custom-file-upload { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px dashed var(--green); border-radius: 8px; background: #f4f7f2; color: var(--green); font-size: 12px; font-weight: 700; cursor: pointer; transition: background .18s ease; width: fit-content; }
+  .custom-file-upload:hover { background: #eaf1e5; }
+  .file-name-display { font-size: 11.5px; color: var(--muted); margin-left: 8px; }
+
+  /* Box de Alerta de Diretrizes (Fotos) */
+  .guidelines-box { padding: 14px 16px; margin-bottom: 12px; border: 1px solid var(--warning-border); border-radius: 8px; background: var(--warning-bg); }
+  .guidelines-box strong { display: block; color: #7a6313; font-size: 12px; margin-bottom: 4px; }
+  .guidelines-box p { margin: 0; color: #5e522b; font-size: 11.5px; line-height: 1.5; }
+
+  /* Grid de Pré-visualização de Fotos */
+  .fotos-preview-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .foto-thumb-card { width: 95px; height: 95px; position: relative; border-radius: 8px; overflow: hidden; border: 1px solid #d5dad2; background: #eee; box-shadow: 0 4px 10px rgba(0,0,0,.05); }
+  .foto-thumb-card img { width: 100%; height: 100%; object-fit: cover; }
+  .foto-thumb-card button { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: rgba(0,0,0,0.65); color: white; font-size: 12px; cursor: pointer; display: grid; place-items: center; }
+
+  /* Novo Visual Moderno do Gravador de Áudio */
+  .audio-recorder-box { display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid #d5dad2; border-radius: 12px; background: #fff; box-shadow: 0 4px 15px rgba(0,0,0,.02); }
+  .btn-mic { width: 50px; height: 50px; flex-shrink: 0; border-radius: 50%; border: 0; background: var(--green); color: white; display: grid; place-items: center; cursor: pointer; font-size: 20px; transition: transform .15s ease, background .15s ease; box-shadow: 0 4px 12px rgba(20,92,54,.25); }
+  .btn-mic:hover { transform: scale(1.05); }
+  .btn-mic.recording { background: var(--error); animation: pulse-mic 1.2s infinite; }
+  @keyframes pulse-mic { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217,56,56,.4); } 70% { transform: scale(1.06); box-shadow: 0 0 0 10px rgba(217,56,56,0); } 100% { transform: scale(1); } }
+
+  .audio-status-text { font-size: 12.5px; color: #526257; font-weight: 500; }
+  .audio-player-preview { display: none; align-items: center; gap: 12px; flex: 1; }
+  .audio-player-preview audio { width: 100%; height: 38px; border-radius: 6px; }
+
+  /* Blocos Dinâmicos */
+  .form-sub-block { padding: 18px; margin-top: 10px; background: #f5f7f2; border: 1px solid #e1e7dc; border-radius: 10px; }
+  .form-sub-block + .form-sub-block { margin-top: 14px; }
+  .form-sub-block-title { font-size: 13px; font-weight: 700; color: var(--green-ink); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+
+  .btn-secondary { height: 40px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--green); border-radius: 8px; background: transparent; color: var(--green); font-size: 12px; font-weight: 700; cursor: pointer; transition: background .18s ease; }
+  .btn-secondary:hover { background: #edf3e8; }
+
+  .btn-remove { border: 0; background: transparent; color: var(--error); font-size: 12px; font-weight: 700; cursor: pointer; }
+
+  /* Redes Sociais com Botão de Adicionar Mais */
+  .social-link-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+  .social-link-row input { flex: 1; }
+
+  /* Botão Principal */
+  .cadastro-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
+  .btn-submit { min-height: 52px; padding: 0 36px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 10px; background: var(--green); color: white; font-family: var(--display); font-size: 15px; font-weight: 700; cursor: pointer; transition: background .18s ease, transform .18s ease; box-shadow: 0 6px 20px rgba(20,92,54,.2); }
+  .btn-submit:hover { background: #0e492c; transform: translateY(-1px); }
+
+  /* Rodapé */
+  .site-footer { padding: 34px 48px 18px; background: #f9f9f4; border-top: 1px solid #e4e7e0; margin-top: 60px; }
+  .footer-bottom { font-size: 11px; color: #899188; text-align: center; }
+
+  @media (max-width: 768px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .header { padding: 12px 18px; }
+    .nav a:not(.btn-outline) { display: none; }
+  }

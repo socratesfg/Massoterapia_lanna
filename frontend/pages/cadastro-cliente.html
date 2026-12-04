@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbfaf5">
+  <meta name="description" content="Crie sua conta gratuita no BEMVIVER.">
+  <title>Criar conta — BEMVIVER</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #fbfaf5;
+      color: #25352b;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #fffefa;
+      border-bottom: 1px solid #dfe7de;
+    }
+
+    .register-screen {
+      min-height: calc(100vh - 100px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 16px;
+    }
+
+    .register-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 26px 24px;
+      background: #fffefa;
+      border: 1px solid #dfe7de;
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(20, 92, 54, 0.07);
+    }
+
+    .register-logo {
+      display: block;
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      margin: 0 auto 12px;
+    }
+
+    .register-card h1 {
+      margin: 0;
+      color: #145c36;
+      font-family: "Manrope", sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .register-intro {
+      margin: 8px 0 22px;
+      color: #68766c;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      color: #25352b;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .form-group input {
+      width: 100%;
+      min-height: 43px;
+      padding: 10px 12px;
+      border: 1px solid #dfe7de;
+      border-radius: 8px;
+      outline: none;
+      background: #fff;
+      color: #25352b;
+      font: inherit;
+      font-size: 13px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input:focus {
+      border-color: #145c36;
+      box-shadow: 0 0 0 3px rgba(20, 92, 54, 0.09);
+    }
+
+    .form-group input::placeholder {
+      color: #9aa59d;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 72px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      top: 50%;
+      right: 11px;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: #145c36;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .password-hint {
+      display: block;
+      margin-top: 5px;
+      color: #68766c;
+      font-size: 11px;
+    }
+
+    .register-button {
+      width: 100%;
+      min-height: 44px;
+      margin-top: 8px;
+      border: 0;
+      border-radius: 8px;
+      background: #145c36;
+      color: #fff;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.2s ease;
+    }
+
+    .register-button:hover {
+      background: #0c4026;
+    }
+
+    .register-button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .form-message {
+      display: none;
+      margin-top: 14px;
+      padding: 11px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .form-message.error {
+      display: block;
+      border: 1px solid #efcaca;
+      background: #fff1f1;
+      color: #a12d2d;
+    }
+
+    .form-message.success {
+      display: block;
+      border: 1px solid #c9e4d0;
+      background: #eff9f1;
+      color: #23633a;
+    }
+
+    .register-login {
+      margin: 19px 0 0;
+      color: #68766c;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .register-login a {
+      color: #145c36;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .register-login a:hover {
+      text-decoration: underline;
+    }
+
+    .back-home {
+      display: block;
+      margin-top: 17px;
+      color: #68766c;
+      font-size: 12px;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .back-home:hover {
+      color: #145c36;
+    }
+
+    @media (max-width: 480px) {
+      .register-screen {
+        padding: 20px 13px;
+      }
+
+      .register-card {
+        padding: 23px 19px;
+      }
+
+      .register-card h1 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="../index.html" class="logo" aria-label="BEMVIVER - Página inicial">
+        <img
+          src="../assets/logo.png"
+          alt="BEMVIVER"
+          style="width:38px;height:38px;object-fit:contain;"
+        >
+        <span>BEMVIVER</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="register-screen">
+    <section class="register-card">
+
+      <img
+        src="../assets/logo.png"
+        alt="Logo BEMVIVER"
+        class="register-logo"
+      >
+
+      <h1>Crie sua conta</h1>
+
+      <p class="register-intro">
+        Cadastre-se gratuitamente para acessar o BEMVIVER
+        e encontrar profissionais de bem-estar.
+      </p>
+
+      <!-- O POST impede que os campos sejam colocados na URL.
+           O onsubmit também impede envio nativo caso o módulo falhe. -->
+      <form
+        id="clientRegisterForm"
+        method="post"
+        action="#"
+        onsubmit="event.preventDefault();"
+        novalidate
+      >
+
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="seuemail@exemplo.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Senha</label>
+
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Crie uma senha"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            >
+
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="password"
+            >
+              Mostrar
+            </button>
+          </div>
+
+          <small class="password-hint">
+            A senha deve ter pelo menos 8 caracteres.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirmar senha</label>
+
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Digite novamente sua senha"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            >
+
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="confirmPassword"
+            >
+              Mostrar
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="register-button" id="registerButton">
+          Criar minha conta
+        </button>
+
+        <div
+          id="formMessage"
+          class="form-message"
+          role="alert"
+          aria-live="polite"
+        ></div>
+
+      </form>
+
+      <p class="register-login">
+        Já possui uma conta?
+        <a href="login.html">Entrar</a>
+      </p>
+
+      <a href="../index.html" class="back-home">
+        ← Voltar para a página inicial
+      </a>
+
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("clientRegisterForm");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const registerButton = document.getElementById("registerButton");
+    const formMessage = document.getElementById("formMessage");
+
+    function showMessage(message, type) {
+      formMessage.textContent = message;
+      formMessage.className = "form-message " + type;
+    }
+
+    // Mostrar ou ocultar senha
+    document.querySelectorAll(".toggle-password").forEach(button => {
+      button.addEventListener("click", () => {
+        const target = document.getElementById(button.dataset.target);
+
+        if (target.type === "password") {
+          target.type = "text";
+          button.textContent = "Ocultar";
+        } else {
+          target.type = "password";
+          button.textContent = "Mostrar";
+        }
+      });
+    });
+
+    // Impede o envio tradicional e valida os dados antes de chamar o Supabase.
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      formMessage.textContent = "";
+      formMessage.className = "form-message";
+
+      const emailValue = email.value.trim().toLowerCase();
+
+      if (!emailValue || !email.validity.valid) {
+        showMessage("Informe um endereço de e-mail válido.", "error");
+        email.focus();
+        return;
+      }
+
+      if (password.value.length < 8) {
+        showMessage(
+          "Sua senha precisa ter pelo menos 8 caracteres.",
+          "error"
+        );
+        password.focus();
+        return;
+      }
+
+      // Confirmação obrigatória: senhas diferentes bloqueiam o cadastro.
+      if (password.value !== confirmPassword.value) {
+        showMessage(
+          "As senhas não coincidem. Confira os dois campos.",
+          "error"
+        );
+        confirmPassword.focus();
+        return;
+      }
+
+      registerButton.disabled = true;
+      registerButton.textContent = "Criando sua conta...";
+
+      try {
+        // Importação dinâmica: permite exibir um erro claro se a página
+        // estiver aberta diretamente por file:// em vez de HTTP.
+        const { supabase } = await import("../js/supabase.js");
+
+        const { data, error } = await supabase.auth.signUp({
+          email: emailValue,
+          password: password.value
+        });
+
+        if (error) {
+          throw error;
+        }
+
+        if (data.session) {
+          showMessage(
+            "Sua conta foi criada com sucesso! Você já pode entrar no BEMVIVER.",
+            "success"
+          );
+        } else {
+          showMessage(
+            "Cadastro recebido! Dependendo das configurações do Supabase, será necessário confirmar seu e-mail antes de entrar.",
+            "success"
+          );
+        }
+
+        form.reset();
+
+      } catch (error) {
+        console.error("Erro no cadastro:", error);
+
+        if (
+          window.location.protocol === "file:" ||
+          error instanceof TypeError
+        ) {
+          showMessage(
+            "Não foi possível carregar a conexão. Abra o projeto pelo Live Server do VS Code, usando um endereço http://localhost.",
+            "error"
+          );
+        } else {
+          showMessage(
+            error.message || "Não foi possível criar sua conta. Tente novamente.",
+            "error"
+          );
+        }
+
+      } finally {
+        registerButton.disabled = false;
+        registerButton.textContent = "Criar minha conta";
+      }
+    });
+  </script>
+
+</body>
+</html>

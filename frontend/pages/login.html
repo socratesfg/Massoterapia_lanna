@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f8f3">
+  <meta name="description" content="Entre na sua conta TERAPIAS ALTERNATIVAS.">
+  <title>Entrar — TERAPIAS ALTERNATIVAS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    .login-screen {
+      min-height: calc(100vh - 100px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      background: var(--cream, #fbfaf5);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      padding: 24px 22px;
+      background: #fff;
+      border: 1px solid var(--border, #dfe7de);
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(20, 60, 35, 0.05);
+    }
+
+    .login-logo {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .login-logo img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .login-intro {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .login-intro h1 {
+      font-family: 'Manrope', sans-serif;
+      color: var(--green-dark, #0c4026);
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .login-intro p {
+      color: var(--muted, #68766c);
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .login-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .login-field label {
+      font-weight: 600;
+      font-size: 0.83rem;
+      color: var(--text, #25352b);
+    }
+
+    .login-field input {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid var(--border, #dfe7de);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.9rem;
+      color: var(--text, #25352b);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .login-field input:focus {
+      border-color: var(--green, #145c36);
+      box-shadow: 0 0 0 3px rgba(20, 92, 54, 0.08);
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 60px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--green, #145c36);
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .login-options {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: -2px;
+    }
+
+    .login-options a,
+    .login-register a {
+      color: var(--green, #145c36);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .login-options a:hover,
+    .login-register a:hover {
+      text-decoration: underline;
+    }
+
+    .login-options a {
+      font-size: 0.8rem;
+    }
+
+    .login-submit {
+      width: 100%;
+      min-height: 42px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--green, #145c36);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+      margin-top: 2px;
+    }
+
+    .login-submit:hover {
+      background: var(--green-dark, #0c4026);
+      transform: translateY(-1px);
+    }
+
+    .login-submit:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+
+    .login-message {
+      display: none;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+
+    .login-message.error {
+      display: block;
+      color: #991b1b;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+    }
+
+    .login-message.success {
+      display: block;
+      color: #166534;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+    }
+
+    .login-register {
+      text-align: center;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border, #dfe7de);
+      color: var(--muted, #68766c);
+      font-size: 0.83rem;
+      line-height: 1.4;
+    }
+
+    .login-back {
+      display: block;
+      text-align: center;
+      margin-top: 12px;
+      color: var(--muted, #68766c);
+      text-decoration: none;
+      font-size: 0.8rem;
+    }
+
+    .login-back:hover {
+      color: var(--green, #145c36);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <a class="logo" href="#inicio" aria-label="Página inicial">
+      <img class="logo-image" src="assets/logo.png" alt="Logo" width="58" height="58">
+      <div class="logo-name-stack">
+        <span class="logo-terapias">ㅤTERAPIAS</span>
+        <span class="logo-alternativas"><span aria-hidden="true">🍃</span>ALTERNATIVAS<span aria-hidden="true">🍃</span></span>
+      </div>
+    </a>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="../index.html#categorias">Especialidades</a>
+      <a href="../index.html#blog">Blog</a>
+      <a href="../index.html#como-funciona">Como funciona</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="login-screen">
+      <div class="login-card">
+
+        <div class="login-logo">
+          <a href="../index.html#inicio" aria-label="Página inicial">
+            <img src="../assets/logo.png" alt="Logo VIVER">
+          </a>
+        </div>
+
+        <div class="login-intro">
+          <h1>Bem-vindo de volta!</h1>
+          <p>Entre na sua conta para acessar seu espaço.</p>
+        </div>
+
+        <form class="login-form" id="login-form" method="post" action="#" novalidate>
+
+          <div class="login-field">
+            <label for="email">E-mail</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="seu@email.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="login-field">
+            <label for="senha">Senha</label>
+
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="senha"
+                name="senha"
+                placeholder="Digite sua senha"
+                autocomplete="current-password"
+                required
+              >
+
+              <button
+                type="button"
+                class="toggle-password"
+                id="toggle-password"
+                aria-label="Mostrar senha"
+              >
+                Mostrar
+              </button>
+            </div>
+          </div>
+
+          <div class="login-options">
+            <a href="#" id="forgot-password">Esqueci minha senha</a>
+          </div>
+
+          <div
+            id="login-message"
+            class="login-message"
+            role="alert"
+            aria-live="polite"
+          ></div>
+
+          <button type="submit" class="login-submit" id="login-submit">
+            Entrar na minha conta
+          </button>
+
+        </form>
+
+        <div class="login-register">
+          Ainda não tem uma conta?
+          <a href="cadastro-cliente.html">Cadastre-se</a>
+        </div>
+
+        <a class="login-back" href="../index.html">
+          ← Voltar para a página inicial
+        </a>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> TERAPIAS ALTERNATIVAS. Todos os direitos reservados.</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    const senhaInput = document.getElementById("senha");
+    const togglePassword = document.getElementById("toggle-password");
+
+    const loginForm = document.getElementById("login-form");
+    const loginMessage = document.getElementById("login-message");
+    const loginSubmit = document.getElementById("login-submit");
+
+    function mostrarMensagem(texto, tipo) {
+      loginMessage.textContent = texto;
+      loginMessage.className = "login-message " + tipo;
+    }
+
+    function limparMensagem() {
+      loginMessage.textContent = "";
+      loginMessage.className = "login-message";
+    }
+
+    togglePassword.addEventListener("click", () => {
+      const mostrar = senhaInput.type === "password";
+
+      senhaInput.type = mostrar ? "text" : "password";
+      togglePassword.textContent = mostrar ? "Ocultar" : "Mostrar";
+
+      togglePassword.setAttribute(
+        "aria-label",
+        mostrar ? "Ocultar senha" : "Mostrar senha"
+      );
+    });
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      limparMensagem();
+
+      const email = document.getElementById("email").value.trim();
+      const senha = senhaInput.value;
+
+      if (!email || !senha) {
+        mostrarMensagem("Preencha seu e-mail e sua senha.", "error");
+        return;
+      }
+
+      loginSubmit.disabled = true;
+      loginSubmit.textContent = "Verificando acesso...";
+
+      try {
+        const { supabase } = await import("../js/supabase.js");
+
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email,
+          password: senha
+        });
+
+        if (error) {
+          if (error.message.toLowerCase().includes("email not confirmed")) {
+            throw new Error(
+              "Seu e-mail ainda não foi confirmado. Verifique sua caixa de entrada."
+            );
+          }
+
+          if (error.message.toLowerCase().includes("invalid login credentials")) {
+            throw new Error("E-mail ou senha incorretos.");
+          }
+
+          throw error;
+        }
+
+        if (!data.user) {
+          throw new Error("Não foi possível identificar sua conta.");
+        }
+
+        const { data: perfil, error: perfilError } = await supabase
+          .from("profiles")
+          .select("role")
+          .eq("id", data.user.id)
+          .single();
+
+        if (perfilError) {
+          console.error("Erro ao consultar perfil:", perfilError);
+
+          mostrarMensagem(
+            "Login realizado, mas não conseguimos identificar sua função. Sua sessão foi mantida. Entre em contato com o suporte.",
+            "error"
+          );
+
+          loginSubmit.disabled = false;
+          loginSubmit.textContent = "Entrar na minha conta";
+          return;
+        }
+
+        let destino = "";
+        let mensagem = "";
+
+        if (perfil.role === "admin") {
+          destino = "admin.html";
+          mensagem = "Acesso administrativo autorizado! Abrindo painel TERAPIAS ALTERNATIVAS...";
+        } else if (perfil.role === "client") {
+          destino = "../index.html";
+          mensagem = "Login realizado com sucesso! Redirecionando para a página inicial...";
+        } else if (perfil.role === "professional") {
+          destino = "area-profissional.html";
+          mensagem = "Login realizado com sucesso! Abrindo sua área profissional...";
+        } else {
+          mostrarMensagem(
+            "Login realizado, mas sua conta possui uma função não reconhecida. Entre em contato com o suporte.",
+            "error"
+          );
+
+          loginSubmit.disabled = false;
+          loginSubmit.textContent = "Entrar na minha conta";
+          return;
+        }
+
+        mostrarMensagem(mensagem, "success");
+
+        setTimeout(() => {
+          window.location.href = destino;
+        }, 800);
+
+      } catch (error) {
+        console.error("Erro no login:", error);
+
+        mostrarMensagem(
+          error.message || "Não foi possível realizar o login. Tente novamente.",
+          "error"
+        );
+
+        loginSubmit.disabled = false;
+        loginSubmit.textContent = "Entrar na minha conta";
+      }
+    });
+
+    document.getElementById("forgot-password").addEventListener("click", (event) => {
+      event.preventDefault();
+
+      mostrarMensagem(
+        "A recuperação de senha será configurada em uma próxima etapa.",
+        "error"
+      );
+    });
+  </script>
+
+</body>
+</html>

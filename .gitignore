@@ -1,0 +1,15 @@
+
+# Configurações locais e credenciais
+.env
+.env.*
+!.env.example
+
+# Dependências
+node_modules/
+
+# Configurações da Vercel
+.vercel/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*

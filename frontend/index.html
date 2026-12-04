@@ -1,0 +1,3026 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Encontre profissionais de massoterapia e bem-estar em todo o Brasil.">
+
+  <meta name="theme-color" content="#145c36">
+
+
+
+  <title>Encontre profissionais de bem-estar</title>
+
+
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="js/app.js" defer></script>
+
+
+
+  <style>
+
+    /* Estilo da nova logo empilhada com folhas */
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-name-stack {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      font-family: 'Manrope', sans-serif;
+    }
+
+    .logo-terapias {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--green-dark, #0c4026);
+      letter-spacing: 1.2px;
+    }
+
+    .logo-alternativas {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted, #68766c);
+      letter-spacing: 0.8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .logo-alternativas span {
+      font-size: 11px;
+    }
+
+    /* Destaque em amarelo na descrição do hero */
+    .hero-description span {
+      color: #f5c518;
+      font-weight: 600;
+    }
+
+    /* O atributo hidden precisa prevalecer sobre os estilos dos botões e links. */
+    #login-link[hidden],
+    #account-button[hidden],
+    #account-dropdown[hidden] {
+      display: none !important;
+    }
+
+    /* Menu da conta */
+
+    .account-menu {
+
+      position: relative;
+
+      display: inline-flex;
+
+      align-items: center;
+
+    }
+
+
+
+    .account-button {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 8px;
+
+      min-height: 44px;
+
+      padding: 8px 13px;
+
+      border: 1px solid var(--border, #dfe7de);
+
+      border-radius: 999px;
+
+      background: #fff;
+
+      color: var(--green, #145c36);
+
+      font: inherit;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+    }
+
+
+
+    .account-button:hover {
+
+      background: var(--green-light, #e7f1e8);
+
+    }
+
+
+
+    .account-button svg {
+
+      width: 25px;
+
+      height: 25px;
+
+      flex-shrink: 0;
+
+    }
+
+
+
+    .account-dropdown {
+
+      position: absolute;
+
+      z-index: 1000;
+
+      top: calc(100% + 10px);
+
+      right: 0;
+
+      width: 210px;
+
+      padding: 8px;
+
+      border: 1px solid var(--border, #dfe7de);
+
+      border-radius: 12px;
+
+      background: #fff;
+
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+
+    }
+
+
+
+    .account-dropdown[hidden] {
+
+      display: none !important;
+
+    }
+
+
+
+    .account-dropdown a,
+
+    .account-dropdown button {
+
+      display: flex;
+
+      align-items: center;
+
+      width: 100%;
+
+      gap: 9px;
+
+      padding: 11px 12px;
+
+      border: 0;
+
+      border-radius: 8px;
+
+      background: transparent;
+
+      color: var(--text, #25352b);
+
+      font: inherit;
+
+      font-size: 14px;
+
+      text-align: left;
+
+      text-decoration: none;
+
+      cursor: pointer;
+
+    }
+
+
+
+    .account-dropdown a:hover,
+
+    .account-dropdown button:hover {
+
+      background: var(--green-soft, #f2f7f0);
+
+      color: var(--green, #145c36);
+
+    }
+
+
+
+    .account-dropdown button {
+
+      color: #a33a32;
+
+    }
+
+
+
+    .account-dropdown button:hover {
+
+      background: #fff1ef;
+
+      color: #a33a32;
+
+    }
+
+
+
+    .account-status {
+
+      padding: 9px 12px;
+
+      color: var(--muted, #68766c);
+
+      font-size: 12px;
+
+      overflow-wrap: anywhere;
+
+    }
+
+
+
+    @media (max-width: 600px) {
+
+      .account-button {
+
+        padding: 7px 9px;
+
+      }
+
+
+
+      .account-button .account-label {
+
+        display: none;
+
+      }
+
+
+
+      .account-dropdown {
+
+        width: 190px;
+
+      }
+
+    }
+
+
+
+    /* =====================================================
+
+       PROFISSIONAIS EM DESTAQUE — PÁGINA INICIAL
+
+       ===================================================== */
+
+
+
+    .featured-professionals-section {
+
+      padding: 76px 20px 82px;
+
+      background: var(--cream, #fbfaf5);
+
+    }
+
+
+
+    .featured-professionals-container {
+
+      width: 100%;
+
+      max-width: 1200px;
+
+      margin: 0 auto;
+
+    }
+
+
+
+    .featured-professionals-heading {
+
+      margin-bottom: 34px;
+
+      text-align: center;
+
+    }
+
+
+
+    .featured-professionals-heading h2 {
+
+      margin: 10px 0;
+
+      color: var(--green-dark, #0c4026);
+
+      font-size: clamp(27px, 4vw, 38px);
+
+      line-height: 1.2;
+
+    }
+
+
+
+    .featured-professionals-heading p {
+
+      max-width: 650px;
+
+      margin: 0 auto;
+
+      color: var(--muted, #68766c);
+
+      line-height: 1.7;
+
+    }
+
+
+
+    .featured-professionals-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+
+      gap: 16px;
+
+    }
+
+
+
+    .featured-professional-card {
+
+      display: flex;
+
+      flex-direction: column;
+
+      min-width: 0;
+
+      overflow: hidden;
+
+      border: 1px solid var(--border, #dfe7de);
+
+      border-radius: 16px;
+
+      background: #fff;
+
+      box-shadow: 0 3px 14px rgba(20, 92, 54, 0.06);
+
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    }
+
+
+
+    .featured-professional-card:hover {
+
+      transform: translateY(-3px);
+
+      box-shadow: 0 10px 26px rgba(20, 92, 54, 0.12);
+
+    }
+
+
+
+    .featured-professional-photo-link {
+
+      position: relative;
+
+      display: block;
+
+      height: 140px;
+
+      overflow: hidden;
+
+      background: var(--green-light, #e7f1e8);
+
+    }
+
+
+
+    .featured-professional-photo {
+
+      display: block;
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+      transition: transform 0.35s ease;
+
+    }
+
+
+
+    .featured-professional-photo-link:focus-visible {
+
+      outline-offset: -4px;
+
+    }
+
+
+
+    .featured-professional-card:hover .featured-professional-photo {
+
+      transform: scale(1.04);
+
+    }
+
+
+
+    .featured-professional-photo-placeholder {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      width: 100%;
+
+      height: 100%;
+
+      color: var(--green, #145c36);
+
+      font-size: 44px;
+
+      font-weight: 600;
+
+    }
+
+
+
+    .featured-professional-content {
+
+      display: flex;
+
+      flex: 1;
+
+      flex-direction: column;
+
+      align-items: flex-start;
+
+      padding: 16px;
+
+    }
+
+
+
+    .featured-professional-category {
+
+      position: absolute;
+
+      z-index: 1;
+
+      top: 12px;
+
+      left: 12px;
+
+      max-width: calc(100% - 24px);
+
+      overflow: hidden;
+
+      padding: 4px 10px;
+
+      border-radius: 999px;
+
+      background: rgba(255, 255, 255, 0.94);
+
+      color: var(--green-dark, #0c4026);
+
+      font-size: 12px;
+
+      font-weight: 700;
+
+      line-height: 1.3;
+
+      text-overflow: ellipsis;
+
+      white-space: nowrap;
+
+    }
+
+
+
+    .featured-professional-name {
+
+      margin: 0 0 6px;
+
+      color: var(--text, #25352b);
+
+      font-size: 17px;
+
+      font-weight: 700;
+
+      line-height: 1.3;
+
+      overflow-wrap: anywhere;
+
+    }
+
+
+
+    .featured-professional-name a {
+
+      color: inherit;
+
+      text-decoration: none;
+
+    }
+
+
+
+    .featured-professional-name a:hover {
+
+      color: var(--green, #145c36);
+
+    }
+
+
+
+    .featured-professional-location {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 6px;
+
+      margin: 0 0 10px;
+
+      color: var(--muted, #68766c);
+
+      font-size: 13px;
+
+    }
+
+
+
+    .featured-professional-location svg {
+
+      flex-shrink: 0;
+
+    }
+
+
+
+    .featured-professional-bio {
+
+      display: -webkit-box;
+
+      overflow: hidden;
+
+      margin: 0 0 12px;
+
+      color: var(--muted, #68766c);
+
+      font-size: 13.5px;
+
+      line-height: 1.55;
+
+      overflow-wrap: anywhere;
+
+      -webkit-box-orient: vertical;
+
+      -webkit-line-clamp: 2;
+
+    }
+
+
+
+    /* Preço dos serviços nos cards */
+
+    .featured-professional-price {
+
+      margin: 0 0 16px;
+
+      color: var(--green-dark, #0c4026);
+
+      font-size: 15px;
+
+      font-weight: 800;
+
+      line-height: 1.4;
+
+    }
+
+
+
+    .featured-professional-price span {
+
+      font-weight: 500;
+
+    }
+
+
+
+    /* Áudio de apresentação nos cards */
+
+    .featured-professional-audio {
+
+      width: 100%;
+
+      margin: 0 0 16px;
+
+      padding: 11px;
+
+      border: 1px solid var(--border, #dfe7de);
+
+      border-radius: 10px;
+
+      background: var(--green-soft, #f2f7f0);
+
+    }
+
+
+
+    .featured-professional-audio-label {
+
+      display: block;
+
+      margin-bottom: 8px;
+
+      color: var(--green-dark, #0c4026);
+
+      font-size: 12px;
+
+      font-weight: 700;
+
+    }
+
+
+
+    .featured-professional-audio-player {
+
+      display: block;
+
+      width: 100%;
+
+      height: 38px;
+
+    }
+
+
+
+    .featured-professional-actions {
+
+      display: flex;
+
+      flex-direction: column;
+
+      width: 100%;
+
+      gap: 8px;
+
+      margin-top: auto;
+
+    }
+
+
+
+    .featured-professional-actions a {
+
+      display: inline-flex;
+
+      flex: none;
+
+      align-items: center;
+
+      justify-content: center;
+
+      min-height: 44px;
+
+      padding: 10px 12px;
+
+      border-radius: 10px;
+
+      font-size: 13px;
+
+      font-weight: 700;
+
+      text-align: center;
+
+      text-decoration: none;
+
+      transition: background 0.2s ease, transform 0.2s ease;
+
+    }
+
+
+
+    .featured-professional-profile {
+
+      border: 1px solid var(--border, #dfe7de);
+
+      background: #fff;
+
+      color: var(--green, #145c36);
+
+    }
+
+
+
+    .featured-professional-profile:hover {
+
+      background: var(--green-light, #e7f1e8);
+
+    }
+
+
+
+    .featured-professional-whatsapp {
+
+      border: 1px solid #1c9c58;
+
+      background: #1c9c58;
+
+      color: #fff;
+
+    }
+
+
+
+    .featured-professional-whatsapp:hover {
+
+      background: #147b44;
+
+    }
+
+
+
+    .featured-professional-actions .featured-professional-whatsapp {
+
+      gap: 7px;
+
+    }
+
+
+
+    .featured-professional-message {
+
+      padding: 30px 20px;
+
+      border: 1px dashed var(--border, #dfe7de);
+
+      border-radius: 14px;
+
+      color: var(--muted, #68766c);
+
+      text-align: center;
+
+      line-height: 1.6;
+
+    }
+
+
+
+    .featured-professional-message.error {
+
+      color: #a33a32;
+
+    }
+
+
+
+    @media (max-width: 1179px) {
+
+      .featured-professionals-grid {
+
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+      }
+
+    }
+
+
+
+    @media (max-width: 999px) {
+
+      .featured-professionals-grid {
+
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      }
+
+    }
+
+
+
+    @media (max-width: 759px) {
+
+      .featured-professionals-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      }
+
+    }
+
+
+
+    @media (max-width: 600px) {
+
+      .featured-professionals-section {
+
+        padding: 54px 16px 60px;
+
+      }
+
+
+
+      .featured-professionals-heading {
+
+        margin-bottom: 25px;
+
+      }
+
+
+
+      .featured-professionals-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+
+      }
+
+
+
+      .featured-professional-photo-link {
+
+        height: 170px;
+
+      }
+
+
+
+      .featured-professional-content {
+
+        padding: 16px;
+
+      }
+
+    }
+
+
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .featured-professional-card,
+
+      .featured-professional-photo {
+
+        transition: none;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+
+<body>
+
+  <!-- Cabeçalho Fixo -->
+
+  <header class="header">
+    <a class="logo" href="#inicio" aria-label="Página inicial">
+      <img class="logo-image" src="assets/logo.png" alt="Logo" width="58" height="58">
+      <div class="logo-name-stack">
+        <span class="logo-terapias">ㅤTERAPIAS</span>
+        <span class="logo-alternativas"><span aria-hidden="true">🍃</span>ALTERNATIVAS<span aria-hidden="true">🍃</span></span>
+      </div>
+    </a>
+
+
+
+    <nav class="nav" aria-label="Navegação principal">
+
+      <a href="#categorias">Especialidades</a>
+
+      <a href="#blog">Blog</a>
+
+      <a href="#sobre">Sobre</a>
+
+
+
+      <div class="account-menu" id="account-menu">
+
+        <a class="btn btn-outline" href="pages/login.html" id="login-link">
+
+          Entrar
+
+        </a>
+
+
+
+        <button
+
+          class="account-button"
+
+          type="button"
+
+          id="account-button"
+
+          aria-label="Abrir menu da conta"
+
+          aria-expanded="false"
+
+          aria-controls="account-dropdown"
+
+          hidden
+
+        >
+
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+
+            aria-hidden="true">
+
+            <circle cx="12" cy="8" r="4"></circle>
+
+            <path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path>
+
+          </svg>
+
+          <span class="account-label">Conta</span>
+
+        </button>
+
+
+
+        <div class="account-dropdown" id="account-dropdown" hidden>
+
+          <div class="account-status" id="account-email"></div>
+
+
+
+          <a href="pages/area-cliente.html" id="my-account-link">
+
+            <svg viewBox="0 0 24 24" width="18" height="18"
+
+              fill="none" stroke="currentColor" stroke-width="1.8"
+
+              stroke-linecap="round" stroke-linejoin="round"
+
+              aria-hidden="true">
+
+              <circle cx="12" cy="8" r="4"></circle>
+
+              <path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path>
+
+            </svg>
+
+            Minha conta
+
+          </a>
+
+
+
+          <button type="button" id="logout-button">
+
+            <svg viewBox="0 0 24 24" width="18" height="18"
+
+              fill="none" stroke="currentColor" stroke-width="1.8"
+
+              stroke-linecap="round" stroke-linejoin="round"
+
+              aria-hidden="true">
+
+              <path d="M10 17l5-5-5-5"></path>
+
+              <path d="M15 12H3"></path>
+
+              <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+
+            </svg>
+
+            Sair da conta
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+
+
+  <main>
+
+    <!-- Apresentação e pesquisa -->
+
+    <section class="hero hero-fullwidth" id="inicio">
+
+      <div class="hero-carousel hero-carousel-full" id="hero-carousel"
+
+        role="region" aria-label="Fotos de massoterapia">
+
+        <div class="hero-slides" id="hero-slides"></div>
+
+        <div class="hero-overlay-gradient"></div>
+
+        <div class="hero-dots" id="hero-dots"></div>
+
+      </div>
+
+
+
+      <div class="hero-content">
+
+        <div class="hero-intro">
+
+          <span class="eyebrow">MASSOTERAPIA • FISIOTERAPIA • ACUPUNTURA • QUIROPRAXIA • YOGA </span>
+
+          <h1>Encontre a terapia ideal para o seu <span>bem-estar!</span></h1>
+
+          <p class="hero-description">
+
+           Conecte-se com profissionais qualificados em <span>terapias alternativas</span> em todo o Brasil.
+
+          </p>
+
+        </div>
+
+
+
+        <div id="buscar" class="search-wrapper">
+
+          <div class="hero-actions">
+
+            <div class="hero-action">
+
+              <button class="btn btn-hero btn-hero-search" type="button"
+
+                id="open-search" aria-controls="search-panel" aria-expanded="false">
+
+                <span class="btn-hero-text">
+
+                  <span class="btn-hero-title">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+
+                      stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+
+                      <circle cx="11" cy="11" r="7"></circle>
+
+                      <path d="M20 20l-3.5-3.5"></path>
+
+                    </svg>
+
+                    Quero buscar profissionais 
+
+                  </span>
+
+                  <span class="btn-hero-sub">Encontre seu terapeuta ideal.</span>
+
+                </span>
+
+                <span class="arrow-circle" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+
+                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+
+                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+
+                  </svg>
+
+                </span>
+
+              </button>
+
+            </div>
+
+
+
+            <div class="hero-action">
+
+              <a class="btn btn-hero btn-hero-advertise"
+
+                href="pages/planos.html" id="advertise-link">
+
+                <span class="btn-hero-text">
+
+                  <span class="btn-hero-title">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+
+                      stroke-width="2.2" stroke-linecap="round"
+
+                      stroke-linejoin="round" aria-hidden="true">
+
+                      <circle cx="10" cy="8" r="3.5"></circle>
+
+                      <path d="M3.5 20.5c.6-3.6 3.2-5.5 6.5-5.5 1.3 0 2.5.3 3.4.9"></path>
+
+                      <path d="M15.5 18l2 2 4-4.2"></path>
+
+                    </svg>
+
+                    Você é profissional?
+
+                  </span>
+
+                  <span class="btn-hero-sub">Anuncie aqui - 1° mês grátis</span>
+
+                </span>
+
+                <span class="arrow-circle" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+
+                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+
+                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+
+                  </svg>
+
+                </span>
+
+              </a>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- Filtro de busca -->
+
+          <div class="search-panel" id="search-panel" hidden>
+
+            <form class="search-box" id="search-form" novalidate>
+
+              <div class="search-field autocomplete-field">
+
+                <label for="location">Cidade / Estado</label>
+
+                <input id="location" name="location" type="text"
+
+                  placeholder="Ex.: Manaus ou AM" autocomplete="off" required>
+
+                <div class="autocomplete-list" id="location-autocomplete"
+
+                  role="listbox" hidden></div>
+
+              </div>
+
+
+
+              <div class="search-field">
+
+                <label for="therapy-category">Categoria</label>
+
+                <select id="therapy-category" name="category">
+
+                  <option value="">Todas</option>
+
+                  <option value="corporal">Terapias corporais</option>
+
+                  <option value="energetica">Terapias energéticas</option>
+
+                  <option value="emocional">Mente e emoções</option>
+
+                  <option value="estilo-vida">Estilo de vida e natureza</option>
+
+                </select>
+
+              </div>
+
+
+
+              <div class="search-field autocomplete-field">
+
+                <label for="therapy-specialty">Especialidade</label>
+
+                <input id="therapy-specialty" name="specialty" type="text"
+
+                  placeholder="Ex.: Shiatsu" autocomplete="off">
+
+                <div class="autocomplete-list" id="specialty-autocomplete"
+
+                  role="listbox" hidden></div>
+
+              </div>
+
+
+
+              <button class="btn btn-primary search-button" type="submit">
+
+                <span aria-hidden="true">⌕</span> Buscar profissionais
+
+              </button>
+
+            </form>
+
+            <p class="search-message" id="search-message" role="status"
+
+              aria-live="polite"></p>
+
+          </div>
+
+
+
+          <ul class="trust-list">
+
+            <li><span aria-hidden="true">✓</span> Profissionais qualificados</li>
+
+            <li><span aria-hidden="true">✓</span> Busca por cidade em todo o Brasil</li>
+
+            <li><span aria-hidden="true">✓</span> Contato direto, sem intermediários</li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+
+
+      <a class="scroll-cue" href="#profissionais-destaque"
+
+        aria-label="Rolar para conhecer os profissionais">
+
+        <span aria-hidden="true">↓</span>
+
+      </a>
+
+    </section>
+
+
+
+    
+    <!-- Faixa elegante com movimento reativo à rolagem -->
+    <section class="scroll-velocity-band" aria-label="Especialidades e práticas de bem-estar">
+      <div class="scroll-velocity-track" id="scroll-velocity-track">
+        <div class="scroll-velocity-group" aria-hidden="false">
+          <span>BEM-ESTAR</span><i aria-hidden="true">✳</i>
+          <span>MASSOTERAPIA</span><i aria-hidden="true">✳</i>
+          <span>QUIROPRAXIA</span><i aria-hidden="true">✳</i>
+          <span>REIKI</span><i aria-hidden="true">✳</i>
+          <span>AUTOCUIDADO</span><i aria-hidden="true">✳</i>
+          <span>TERAPIAS INTEGRATIVAS</span><i aria-hidden="true">✳</i>
+        </div>
+      </div>
+    </section>
+
+<!-- PROFISSIONAIS CADASTRADOS -->
+
+    <section class="featured-professionals-section" id="profissionais-destaque">
+
+      <div class="featured-professionals-container">
+
+
+
+        <div class="featured-professionals-heading">
+
+          <span class="eyebrow">PROFISSIONAIS</span>
+
+          <h2>Conheça nossos profissionais</h2>
+
+          <p>
+
+            Encontre profissionais de terapias e bem-estar, conheça seus
+
+            serviços e entre em contato diretamente pelo WhatsApp.
+
+          </p>
+
+        </div>
+
+
+
+        <div
+
+          class="featured-professionals-grid"
+
+          id="featured-professionals-grid"
+
+          aria-live="polite"
+
+        >
+
+          <p class="featured-professional-message">
+
+            Carregando profissionais...
+
+          </p>
+
+        </div>
+
+
+
+      </div>
+
+    </section>
+
+
+
+    <!-- Categorias -->
+
+    <section class="categories-section" id="categorias">
+
+      <div class="section-heading">
+
+        <span class="eyebrow">EXPLORE OS ESTILOS</span>
+
+        <h2>Encontre a massagem ideal para você</h2>
+
+        <p>Práticas voltadas para o alívio de tensões, bem-estar físico e mental.</p>
+
+      </div>
+
+
+
+      <div class="categories-grid" id="categories-carousel"
+
+        role="region" aria-label="Categorias de terapias" tabindex="0">
+
+
+
+        <article class="category-card">
+
+          <div class="category-icon" aria-hidden="true">
+
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none"
+
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+
+              stroke-linejoin="round">
+
+              <ellipse cx="12" cy="17.5" rx="7.5" ry="3"></ellipse>
+
+              <ellipse cx="12" cy="11.8" rx="5.2" ry="2.5"></ellipse>
+
+              <ellipse cx="12" cy="6.8" rx="3" ry="1.8"></ellipse>
+
+            </svg>
+
+          </div>
+
+          <h3>Massoterapia Corporal</h3>
+
+          <p>Relaxante, desportiva, drenagem linfática e liberação miofascial.</p>
+
+          <div class="category-footer">
+
+            <span class="category-count" data-category-count="corporal"></span>
+
+            <button class="category-link" type="button" data-category="corporal">
+
+              Explorar <span aria-hidden="true">→</span>
+
+            </button>
+
+          </div>
+
+        </article>
+
+
+
+        <article class="category-card">
+
+          <div class="category-icon" aria-hidden="true">
+
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none"
+
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+
+              stroke-linejoin="round">
+
+              <path d="M11 3.5l1.9 5.3 5.3 1.9-5.3 1.9L11 17.9l-1.9-5.3-5.3-1.9 5.3-1.9z"></path>
+
+              <path d="M19 15.5v4.5M16.75 17.75h4.5"></path>
+
+            </svg>
+
+          </div>
+
+          <h3>Terapias Sensoriais</h3>
+
+          <p>Experiências focadas em reconexão, relaxamento profundo e sensibilidade.</p>
+
+          <div class="category-footer">
+
+            <span class="category-count" data-category-count="energetica"></span>
+
+            <button class="category-link" type="button" data-category="energetica">
+
+              Explorar <span aria-hidden="true">→</span>
+
+            </button>
+
+          </div>
+
+        </article>
+
+
+
+        <article class="category-card">
+
+          <div class="category-icon" aria-hidden="true">
+
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none"
+
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+
+              stroke-linejoin="round">
+
+              <path d="M12 20s-7.5-4.6-7.5-10.4A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.2C19.5 15.4 12 20 12 20z"></path>
+
+            </svg>
+
+          </div>
+
+          <h3>Mente e Emoções</h3>
+
+          <p>Práticas integradas para redução de estresse e ansiedade do dia a dia.</p>
+
+          <div class="category-footer">
+
+            <span class="category-count" data-category-count="emocional"></span>
+
+            <button class="category-link" type="button" data-category="emocional">
+
+              Explorar <span aria-hidden="true">→</span>
+
+            </button>
+
+          </div>
+
+        </article>
+
+
+
+        <article class="category-card">
+
+          <div class="category-icon" aria-hidden="true">
+
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none"
+
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+
+              stroke-linejoin="round">
+
+              <path d="M5 19.5C5 11 10 5.5 19.5 4.5 19.5 14 14 19.5 5 19.5z"></path>
+
+              <path d="M5 19.5c3-4.2 6.2-7.2 10.5-9.5"></path>
+
+            </svg>
+
+          </div>
+
+          <h3>Estilo de Vida</h3>
+
+          <p>Cuidados contínuos e hábitos voltados à longevidade e saúde plena.</p>
+
+          <div class="category-footer">
+
+            <span class="category-count" data-category-count="estilo-vida"></span>
+
+            <button class="category-link" type="button" data-category="estilo-vida">
+
+              Explorar <span aria-hidden="true">→</span>
+
+            </button>
+
+          </div>
+
+        </article>
+
+      </div>
+
+      <div class="carousel-dots" id="categories-dots"></div>
+
+    </section>
+
+
+
+    <!-- Acesso de clientes e profissionais -->
+
+    <section class="access-section" id="profissionais">
+
+      <div class="section-heading">
+
+        <span class="eyebrow">FAÇA PARTE DA PLATAFORMA</span>
+
+        <h2>Você é Profissional?</h2>
+
+        <p>Divulgue seu trabalho, exiba seu portfólio de massagens e atraia novos clientes.</p>
+
+      </div>
+
+
+
+      <div class="access-grid" id="access-carousel"
+
+        role="region" aria-label="Acesso para clientes e profissionais" tabindex="0">
+
+
+
+        <article class="access-card">
+
+          <div class="access-card-top">
+
+            <div class="card-icon" aria-hidden="true">
+
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none"
+
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+
+                stroke-linejoin="round">
+
+                <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path>
+
+                <circle cx="12" cy="10" r="2.4"></circle>
+
+              </svg>
+
+            </div>
+
+            <span class="access-tag">Para quem busca</span>
+
+          </div>
+
+          <h3>Sou cliente</h3>
+
+          <p>Busque profissionais qualificados próximos a você com total segurança e praticidade.</p>
+
+          <ul class="access-list">
+
+            <li>Busca por cidade e estado</li>
+
+            <li>Filtro por categoria e especialidade</li>
+
+            <li>Contato direto com o profissional</li>
+
+          </ul>
+
+          <a class="btn btn-primary" href="#buscar" id="client-link">
+
+            Encontrar profissionais <span aria-hidden="true">→</span>
+
+          </a>
+
+        </article>
+
+
+
+        <article class="access-card professional-card">
+
+          <div class="access-card-top">
+
+            <div class="card-icon" aria-hidden="true">
+
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none"
+
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+
+                stroke-linejoin="round">
+
+                <circle cx="10" cy="8" r="3.5"></circle>
+
+                <path d="M3.5 20.5c.6-3.6 3.2-5.5 6.5-5.5 1.3 0 2.5.3 3.4.9"></path>
+
+                <path d="M15.5 18l2 2 4-4.2"></path>
+
+              </svg>
+
+            </div>
+
+            <span class="access-tag">1º mês grátis</span>
+
+          </div>
+
+          <h3>Sou profissional</h3>
+
+          <p>Crie seu perfil profissional, adicione suas fotos e publique seus serviços.</p>
+
+          <ul class="access-list">
+
+            <li>Perfil com suas fotos e serviços</li>
+
+            <li>Apareça para clientes da sua cidade</li>
+
+            <li>Contato direto, sem intermediários</li>
+
+          </ul>
+
+          <a class="btn btn-outline" href="pages/planos.html" id="professional-cta">
+
+            Escolher meu plano <span aria-hidden="true">→</span>
+
+          </a>
+
+        </article>
+
+      </div>
+
+      <div class="carousel-dots" id="access-dots"></div>
+
+    </section>
+
+
+
+    <!-- Sobre a BEMVIVER -->
+
+    <section class="how-section" id="sobre">
+
+      <div class="section-heading">
+
+        <span class="eyebrow">CONHEÇA A PLATAFORMA</span>
+
+        <h2 id="about-title">Sobre</h2>
+
+        <p id="about-text">Somos uma plataforma que aproxima pessoas de profissionais de terapias integrativas e bem-estar. Nosso objetivo é facilitar a descoberta de diferentes formas de cuidado, permitindo conhecer os profissionais, suas especialidades e seus espaços de atendimento antes de entrar em contato.</p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+  <footer class="footer" id="rodape">
+    <div class="footer-container">
+      <div class="footer-brand-column">
+        <a class="logo footer-logo" href="#inicio" aria-label="voltar ao início">
+          <img class="logo-image" src="assets/logo.png" alt="" width="48" height="48">
+          <span class="logo-name">TERAPIAS ALTERNATIVAS</span>
+        </a>
+        <p class="footer-brand-description">Conectamos você a profissionais de terapias integrativas e bem-estar. Encontre novas possibilidades de cuidado para o corpo, a mente e sua rotina.</p>
+        <span class="footer-brand-note">Bem-estar que aproxima.</span>
+      </div>
+
+      <div class="footer-column">
+        <h2>Explore</h2>
+        <a href="#categorias">Especialidades</a>
+        <a href="#profissionais-destaque">Profissionais</a>
+        <a href="#blog">Blog</a>
+        <a href="#buscar">Encontrar profissional</a>
+      </div>
+
+      <div class="footer-column">
+        <h2>Para profissionais</h2>
+        <a href="pages/planos.html">Anunciar</a>
+        <a href="pages/login.html">Entrar na minha conta</a>
+        <a href="pages/area-cliente.html">Minha área</a>
+      </div>
+
+      <div class="footer-column">
+        <h2>Institucional</h2>
+        <a href="#sobre">Sobre</a>
+        <a href="#inicio">Página inicial</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <small>© <span id="current-year"></span> TERAPIAS ALTERNATIVAS. Todos os direitos reservados.</small>
+      <a href="#inicio" class="footer-back-top">Voltar ao topo <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+
+
+  <!-- Integração da sessão do Supabase com o cabeçalho
+
+       e carregamento dos cards de profissionais -->
+
+  <script type="module">
+
+    import { supabase } from "./js/supabase.js";
+
+    const currentYearElement = document.getElementById("current-year");
+    if (currentYearElement) {
+      currentYearElement.textContent = new Date().getFullYear();
+    }
+
+    // Carrega o conteúdo institucional editado pelo painel administrativo.
+    async function loadAboutSection() {
+      const titleElement = document.getElementById("about-title");
+      const textElement = document.getElementById("about-text");
+      if (!titleElement || !textElement) return;
+
+      try {
+        const { data, error } = await supabase
+          .from("site_settings")
+          .select("setting_value")
+          .eq("setting_key", "about_section")
+          .maybeSingle();
+
+        if (error) throw error;
+        const content = data?.setting_value;
+        if (content && typeof content === "object") {
+          if (typeof content.title === "string" && content.title.trim()) {
+            titleElement.textContent = content.title;
+          }
+          if (typeof content.text === "string" && content.text.trim()) {
+            textElement.textContent = content.text;
+          }
+        }
+      } catch (error) {
+        console.error("Não foi possível carregar a seção Sobre:", error);
+      }
+    }
+
+    loadAboutSection();
+
+
+
+    const loginLink = document.getElementById("login-link");
+
+    const accountButton = document.getElementById("account-button");
+
+    const accountDropdown = document.getElementById("account-dropdown");
+
+    const accountEmail = document.getElementById("account-email");
+
+    const myAccountLink = document.getElementById("my-account-link");
+
+    const logoutButton = document.getElementById("logout-button");
+
+
+
+    // =====================================================
+
+    // MENU DA CONTA
+
+    // =====================================================
+
+
+
+    function showLoggedOut() {
+
+      loginLink.hidden = false;
+
+      accountButton.hidden = true;
+
+      accountDropdown.hidden = true;
+
+      accountButton.setAttribute("aria-expanded", "false");
+
+      accountEmail.textContent = "";
+
+    }
+
+
+
+    async function showLoggedIn(user) {
+
+      loginLink.hidden = true;
+
+      accountButton.hidden = false;
+
+      accountEmail.textContent = user.email || "Conta conectada";
+
+
+
+      const { data: profile, error } = await supabase
+
+        .from("profiles")
+
+        .select("role")
+
+        .eq("id", user.id)
+
+        .maybeSingle();
+
+
+
+      if (error) {
+
+        console.error("Não foi possível identificar o tipo de conta:", error);
+
+      }
+
+
+
+      if (profile?.role === "client") {
+
+        myAccountLink.href = "pages/area-cliente.html";
+
+        myAccountLink.textContent = "Minha conta";
+
+        myAccountLink.hidden = false;
+
+      } else if (profile?.role === "professional") {
+
+        myAccountLink.href = "pages/area-profissional.html";
+
+        myAccountLink.textContent = "Minha conta profissional";
+
+        myAccountLink.hidden = false;
+
+      } else if (profile?.role === "admin") {
+
+        myAccountLink.href = "pages/admin.html";
+
+        myAccountLink.textContent = "Painel administrativo";
+
+        myAccountLink.hidden = false;
+
+      } else {
+
+        myAccountLink.hidden = true;
+
+      }
+
+    }
+
+
+
+    accountButton.addEventListener("click", () => {
+
+      const isOpen = !accountDropdown.hidden;
+
+      accountDropdown.hidden = isOpen;
+
+      accountButton.setAttribute("aria-expanded", String(!isOpen));
+
+    });
+
+
+
+    document.addEventListener("click", (event) => {
+
+      const accountMenu = document.getElementById("account-menu");
+
+
+
+      if (!accountMenu.contains(event.target)) {
+
+        accountDropdown.hidden = true;
+
+        accountButton.setAttribute("aria-expanded", "false");
+
+      }
+
+    });
+
+
+
+    logoutButton.addEventListener("click", async () => {
+
+      logoutButton.disabled = true;
+
+      logoutButton.textContent = "Saindo...";
+
+
+
+      const { error } = await supabase.auth.signOut();
+
+
+
+      if (error) {
+
+        console.error("Erro ao sair da conta:", error);
+
+        alert("Não foi possível sair da conta. Tente novamente.");
+
+        logoutButton.disabled = false;
+
+        logoutButton.textContent = "Sair da conta";
+
+        return;
+
+      }
+
+
+
+      showLoggedOut();
+
+      window.location.reload();
+
+    });
+
+
+
+    const { data: sessionData, error: sessionError } =
+
+      await supabase.auth.getSession();
+
+
+
+    if (sessionError) {
+
+      console.error("Erro ao verificar a sessão:", sessionError);
+
+      showLoggedOut();
+
+    } else if (sessionData.session?.user) {
+
+      await showLoggedIn(sessionData.session.user);
+
+    } else {
+
+      showLoggedOut();
+
+    }
+
+
+
+    supabase.auth.onAuthStateChange((event, session) => {
+
+      if (session?.user) {
+
+        showLoggedIn(session.user);
+
+      } else {
+
+        showLoggedOut();
+
+      }
+
+    });
+
+
+
+    // =====================================================
+
+    // CARDS DOS PROFISSIONAIS CADASTRADOS
+
+    // =====================================================
+
+
+
+    const professionalsGrid = document.getElementById(
+
+      "featured-professionals-grid"
+
+    );
+
+
+
+    const PROFESSIONALS_LIMIT = 10;
+
+
+
+    function showProfessionalsMessage(message, type = "") {
+
+      if (!professionalsGrid) return;
+
+
+
+      const paragraph = document.createElement("p");
+
+      paragraph.className = "featured-professional-message";
+
+
+
+      if (type) {
+
+        paragraph.classList.add(type);
+
+      }
+
+
+
+      paragraph.textContent = message;
+
+      professionalsGrid.replaceChildren(paragraph);
+
+    }
+
+
+
+    function normalizeWhatsApp(phone) {
+
+      let number = String(phone || "").replace(/\D/g, "");
+
+
+
+      if (!number) return "";
+
+
+
+      if (!number.startsWith("55")) {
+
+        number = `55${number}`;
+
+      }
+
+
+
+      return number;
+
+    }
+
+
+
+    const PIN_ICON =
+
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" ' +
+
+      'stroke="currentColor" stroke-width="2" stroke-linecap="round" ' +
+
+      'stroke-linejoin="round" aria-hidden="true">' +
+
+      '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path>' +
+
+      '<circle cx="12" cy="10" r="2.5"></circle></svg>';
+
+
+
+    const WHATSAPP_ICON =
+
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" ' +
+
+      'stroke="currentColor" stroke-width="2" stroke-linecap="round" ' +
+
+      'stroke-linejoin="round" aria-hidden="true">' +
+
+      '<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg>';
+
+
+
+    function formatCityName(value) {
+
+      const lowercaseWords = new Set(["de", "da", "do", "das", "dos", "e"]);
+
+
+
+      return String(value || "")
+
+        .trim()
+
+        .toLowerCase()
+
+        .split(/\s+/)
+
+        .filter(Boolean)
+
+        .map((word, index) =>
+
+          index > 0 && lowercaseWords.has(word)
+
+            ? word
+
+            : word.charAt(0).toUpperCase() + word.slice(1)
+
+        )
+
+        .join(" ");
+
+    }
+
+
+
+    // Formata o menor preço dos serviços em reais.
+
+    function formatPrice(value) {
+
+      const price = Number(value);
+
+
+
+      if (!Number.isFinite(price)) {
+
+        return "";
+
+      }
+
+
+
+      return price.toLocaleString("pt-BR", {
+
+        style: "currency",
+
+        currency: "BRL"
+
+      });
+
+    }
+
+
+
+    // Carrega o áudio de apresentação usando a Edge Function.
+
+    // O áudio só é solicitado para profissionais que possuem um caminho cadastrado.
+
+    async function loadCardIntroductionAudio(
+
+      professional,
+
+      audioPlayer,
+
+      audioContainer
+
+    ) {
+
+      if (!professional.introduction_audio_path) {
+
+        audioContainer.remove();
+
+        return;
+
+      }
+
+
+
+      try {
+
+        const { data, error } = await supabase.functions.invoke(
+
+          "audio-apresentacao",
+
+          {
+
+            body: {
+
+              professionalId: professional.id
+
+            }
+
+          }
+
+        );
+
+
+
+        if (error) {
+
+          console.error(
+
+            `Erro ao carregar o áudio de ${professional.business_name}:`,
+
+            error
+
+          );
+
+          audioContainer.remove();
+
+          return;
+
+        }
+
+
+
+        if (!data?.signedUrl) {
+
+          console.warn(
+
+            `A função não retornou o áudio de ${professional.business_name}.`
+
+          );
+
+          audioContainer.remove();
+
+          return;
+
+        }
+
+
+
+        audioPlayer.src = data.signedUrl;
+
+        audioPlayer.hidden = false;
+
+        audioPlayer.load();
+
+
+
+      } catch (error) {
+
+        console.error(
+
+          `Erro inesperado ao carregar o áudio de ${professional.business_name}:`,
+
+          error
+
+        );
+
+
+
+        audioContainer.remove();
+
+      }
+
+    }
+
+
+
+    function createProfessionalCard(
+
+      professional,
+
+      photoPath,
+
+      lowestPrice
+
+    ) {
+
+      const card = document.createElement("article");
+
+      card.className = "featured-professional-card";
+
+
+
+      const profileUrl =
+
+        `pages/profissional.html?id=${encodeURIComponent(professional.id)}`;
+
+
+
+      // Foto e link para o perfil.
+
+      const photoLink = document.createElement("a");
+
+      photoLink.className = "featured-professional-photo-link";
+
+      photoLink.href = profileUrl;
+
+      photoLink.setAttribute(
+
+        "aria-label",
+
+        `Ver perfil de ${professional.business_name}`
+
+      );
+
+
+
+      if (photoPath) {
+
+        const image = document.createElement("img");
+
+        const { data } = supabase.storage
+
+          .from("professional-photos")
+
+          .getPublicUrl(photoPath);
+
+
+
+        image.className = "featured-professional-photo";
+
+        image.src = data.publicUrl;
+
+        image.alt = professional.business_name
+
+          ? `Foto de ${professional.business_name}`
+
+          : "Foto do profissional";
+
+        image.loading = "lazy";
+
+        image.decoding = "async";
+
+
+
+        image.addEventListener("error", () => {
+
+          const placeholder = document.createElement("div");
+
+          placeholder.className = "featured-professional-photo-placeholder";
+
+          placeholder.textContent = "✦";
+
+          image.replaceWith(placeholder);
+
+        }, { once: true });
+
+
+
+        photoLink.appendChild(image);
+
+      } else {
+
+        const placeholder = document.createElement("div");
+
+        placeholder.className = "featured-professional-photo-placeholder";
+
+        placeholder.textContent = "✦";
+
+        photoLink.appendChild(placeholder);
+
+      }
+
+
+
+      const content = document.createElement("div");
+
+      content.className = "featured-professional-content";
+
+
+
+      const category = document.createElement("span");
+
+      category.className = "featured-professional-category";
+
+      category.textContent = professional.category || "Bem-estar";
+
+
+
+      photoLink.appendChild(category);
+
+
+
+      const name = document.createElement("h3");
+
+      name.className = "featured-professional-name";
+
+
+
+      const nameLink = document.createElement("a");
+
+      nameLink.href = profileUrl;
+
+      nameLink.textContent =
+
+        professional.business_name || "Profissional";
+
+
+
+      name.appendChild(nameLink);
+
+
+
+      const location = document.createElement("p");
+
+      location.className = "featured-professional-location";
+
+
+
+      const locationLabel = document.createElement("span");
+
+      locationLabel.textContent = [
+
+        formatCityName(professional.city),
+
+        String(professional.state || "").trim().toUpperCase()
+
+      ].filter(Boolean).join(" · ") || "Localização não informada";
+
+
+
+      location.insertAdjacentHTML("afterbegin", PIN_ICON);
+
+      location.appendChild(locationLabel);
+
+
+
+      const bio = document.createElement("p");
+
+      bio.className = "featured-professional-bio";
+
+      bio.textContent =
+
+        professional.bio || "Conheça o perfil e os serviços deste profissional.";
+
+
+
+      // Preço inicial: menor valor entre os serviços cadastrados.
+
+      let priceElement = null;
+
+
+
+      if (lowestPrice !== null && lowestPrice !== undefined) {
+
+        const formattedPrice = formatPrice(lowestPrice);
+
+
+
+        if (formattedPrice) {
+
+          priceElement = document.createElement("p");
+
+          priceElement.className = "featured-professional-price";
+
+
+
+          const priceLabel = document.createElement("span");
+
+          priceLabel.textContent = "A partir de ";
+
+
+
+          const priceValue = document.createElement("strong");
+
+          priceValue.textContent = formattedPrice;
+
+
+
+          priceElement.append(priceLabel, priceValue);
+
+        }
+
+      }
+
+
+
+      // Player de áudio: só é criado se o profissional cadastrou uma apresentação.
+
+      let audioContainer = null;
+
+
+
+      if (professional.introduction_audio_path) {
+
+        audioContainer = document.createElement("div");
+
+        audioContainer.className = "featured-professional-audio";
+
+
+
+        const audioLabel = document.createElement("span");
+
+        audioLabel.className = "featured-professional-audio-label";
+
+        audioLabel.textContent = "Ouça a apresentação";
+
+
+
+        const audioPlayer = document.createElement("audio");
+
+        audioPlayer.className = "featured-professional-audio-player";
+
+        audioPlayer.controls = true;
+
+        audioPlayer.preload = "none";
+
+        audioPlayer.hidden = true;
+
+        audioPlayer.setAttribute(
+
+          "aria-label",
+
+          `Áudio de apresentação de ${professional.business_name || "profissional"}`
+
+        );
+
+
+
+        audioPlayer.addEventListener("error", () => {
+
+          console.error(
+
+            `Não foi possível reproduzir o áudio de ${professional.business_name}.`
+
+          );
+
+          audioContainer.remove();
+
+        }, { once: true });
+
+
+
+        audioContainer.append(audioLabel, audioPlayer);
+
+
+
+        loadCardIntroductionAudio(
+
+          professional,
+
+          audioPlayer,
+
+          audioContainer
+
+        );
+
+      }
+
+
+
+      const actions = document.createElement("div");
+
+      actions.className = "featured-professional-actions";
+
+
+
+      const profileButton = document.createElement("a");
+
+      profileButton.className = "featured-professional-profile";
+
+      profileButton.href = profileUrl;
+
+      profileButton.textContent = "Ver perfil";
+
+
+
+      actions.appendChild(profileButton);
+
+
+
+      const whatsappNumber = normalizeWhatsApp(professional.whatsapp);
+
+
+
+      if (whatsappNumber) {
+
+        const whatsappButton = document.createElement("a");
+
+        const message = encodeURIComponent(
+
+          "Olá! Encontrei seu perfil na TERAPIAS ALTERNATIVAS e gostaria de saber mais sobre seus serviços."
+
+        );
+
+
+
+        whatsappButton.className = "featured-professional-whatsapp";
+
+        whatsappButton.href =
+
+          `https://wa.me/${whatsappNumber}?text=${message}`;
+
+        whatsappButton.target = "_blank";
+
+        whatsappButton.rel = "noopener noreferrer";
+
+        whatsappButton.setAttribute("aria-label", "Chamar no WhatsApp");
+
+        whatsappButton.insertAdjacentHTML("afterbegin", WHATSAPP_ICON);
+
+
+
+        const whatsappLabel = document.createElement("span");
+
+        whatsappLabel.textContent = "Chamar no WhatsApp";
+
+        whatsappButton.appendChild(whatsappLabel);
+
+
+
+        actions.prepend(whatsappButton);
+
+      }
+
+
+
+      // Ordem dos elementos exibidos no card.
+
+      content.append(name, location, bio);
+
+
+
+      if (priceElement) {
+
+        content.appendChild(priceElement);
+
+      }
+
+
+
+      if (audioContainer) {
+
+        content.appendChild(audioContainer);
+
+      }
+
+
+
+      content.appendChild(actions);
+
+
+
+      card.append(photoLink, content);
+
+
+
+      return card;
+
+    }
+
+
+
+    async function loadFeaturedProfessionals() {
+
+      if (!professionalsGrid) return;
+
+
+
+      showProfessionalsMessage("Carregando profissionais...");
+
+
+
+      try {
+
+        // Busca apenas perfis publicados, incluindo o caminho do áudio.
+
+        const { data: professionals, error: professionalsError } =
+
+          await supabase
+
+            .from("professional_profiles")
+
+            .select(`
+
+              id,
+
+              business_name,
+
+              bio,
+
+              category,
+
+              city,
+
+              state,
+
+              whatsapp,
+
+              profile_photo_path,
+
+              introduction_audio_path
+
+            `)
+
+            .eq("status", "published")
+
+            .order("created_at", { ascending: false })
+
+            .limit(PROFESSIONALS_LIMIT);
+
+
+
+        if (professionalsError) {
+
+          throw professionalsError;
+
+        }
+
+
+
+        if (!professionals || professionals.length === 0) {
+
+          showProfessionalsMessage(
+
+            "Ainda não temos profissionais publicados. Em breve você poderá conhecê-los por aqui."
+
+          );
+
+          return;
+
+        }
+
+
+
+        const professionalIds = professionals.map(
+
+          (professional) => professional.id
+
+        );
+
+
+
+        // Busca as fotos cadastradas para esses profissionais.
+
+        const { data: photos, error: photosError } = await supabase
+
+          .from("professional_photos")
+
+          .select("professional_id, storage_path, is_cover, sort_order")
+
+          .in("professional_id", professionalIds)
+
+          .order("is_cover", { ascending: false })
+
+          .order("sort_order", { ascending: true });
+
+
+
+        if (photosError) {
+
+          console.warn(
+
+            "Não foi possível carregar as fotos da galeria:",
+
+            photosError
+
+          );
+
+        }
+
+
+
+        const photoByProfessional = new Map();
+
+
+
+        (photos || []).forEach((photo) => {
+
+          if (
+
+            !photoByProfessional.has(photo.professional_id) &&
+
+            photo.storage_path
+
+          ) {
+
+            photoByProfessional.set(
+
+              photo.professional_id,
+
+              photo.storage_path
+
+            );
+
+          }
+
+        });
+
+
+
+        // Se não houver foto na tabela da galeria, tenta a foto de perfil.
+
+        professionals.forEach((professional) => {
+
+          if (
+
+            !photoByProfessional.has(professional.id) &&
+
+            professional.profile_photo_path
+
+          ) {
+
+            photoByProfessional.set(
+
+              professional.id,
+
+              professional.profile_photo_path
+
+            );
+
+          }
+
+        });
+
+
+
+        // Busca os preços dos serviços dos profissionais exibidos.
+
+        const { data: services, error: servicesError } = await supabase
+
+          .from("professional_services")
+
+          .select("professional_id, price")
+
+          .in("professional_id", professionalIds);
+
+
+
+        if (servicesError) {
+
+          console.warn(
+
+            "Não foi possível carregar os preços dos serviços:",
+
+            servicesError
+
+          );
+
+        }
+
+
+
+        // Guarda somente o menor preço de cada profissional.
+
+        const lowestPriceByProfessional = new Map();
+
+
+
+        (services || []).forEach((service) => {
+
+          const price = Number(service.price);
+
+
+
+          if (!Number.isFinite(price)) {
+
+            return;
+
+          }
+
+
+
+          const currentLowest = lowestPriceByProfessional.get(
+
+            service.professional_id
+
+          );
+
+
+
+          if (currentLowest === undefined || price < currentLowest) {
+
+            lowestPriceByProfessional.set(
+
+              service.professional_id,
+
+              price
+
+            );
+
+          }
+
+        });
+
+
+
+        // Cria os cards com foto, preço e áudio quando disponível.
+
+        const cards = professionals.map((professional) =>
+
+          createProfessionalCard(
+
+            professional,
+
+            photoByProfessional.get(professional.id) || "",
+
+            lowestPriceByProfessional.get(professional.id) ?? null
+
+          )
+
+        );
+
+
+
+        professionalsGrid.replaceChildren(...cards);
+
+
+
+      } catch (error) {
+
+        console.error(
+
+          "Erro ao carregar os profissionais da página inicial:",
+
+          error
+
+        );
+
+
+
+        showProfessionalsMessage(
+
+          "Não foi possível carregar os profissionais neste momento. Tente novamente mais tarde.",
+
+          "error"
+
+        );
+
+      }
+
+    }
+
+
+
+    loadFeaturedProfessionals();
+
+  </script>
+
+
+  <script>
+    (() => {
+      const band = document.querySelector(".scroll-velocity-band");
+      const track = document.getElementById("scroll-velocity-track");
+      if (!band || !track) return;
+
+      const originalGroup = track.querySelector(".scroll-velocity-group");
+      if (!originalGroup) return;
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const BASE_VELOCITY = 2.6;
+      const MAX_VELOCITY_FACTOR = 3;
+
+      let groupWidth = 0;
+      let offset = 0;
+      let lastFrameTime = 0;
+      let lastScrollY = window.scrollY;
+      let lastScrollTime = performance.now();
+      let scrollVelocity = 0;
+      let smoothVelocity = 0;
+      let inView = true;
+      let pageVisible = document.visibilityState === "visible";
+      let animationFrame = 0;
+
+      // Cria cópias suficientes para preencher a faixa continuamente.
+      function updateCopies() {
+        track.replaceChildren(originalGroup);
+        groupWidth = originalGroup.getBoundingClientRect().width;
+        if (!groupWidth) return;
+
+        const requiredCopies = Math.max(3, Math.ceil((band.clientWidth + groupWidth) / groupWidth) + 1);
+        for (let index = 1; index < requiredCopies; index += 1) {
+          const copy = originalGroup.cloneNode(true);
+          copy.setAttribute("aria-hidden", "true");
+          track.appendChild(copy);
+        }
+      }
+
+      function handleScroll() {
+        const now = performance.now();
+        const currentY = window.scrollY;
+        const elapsed = Math.max(now - lastScrollTime, 1) / 1000;
+        scrollVelocity = (currentY - lastScrollY) / elapsed;
+        lastScrollY = currentY;
+        lastScrollTime = now;
+      }
+
+      function animate(now) {
+        animationFrame = 0;
+        if (!lastFrameTime) lastFrameTime = now;
+        const deltaSeconds = Math.min((now - lastFrameTime) / 1000, 0.05);
+        lastFrameTime = now;
+
+        if (inView && pageVisible && groupWidth > 0) {
+          // Suavização equivalente ao spring usado pelo componente Motion.
+          const smoothing = 1 - Math.exp(-10 * deltaSeconds);
+          smoothVelocity += (scrollVelocity - smoothVelocity) * smoothing;
+          scrollVelocity *= Math.exp(-5 * deltaSeconds);
+
+          const sign = smoothVelocity < 0 ? -1 : 1;
+          const magnitude = Math.min(MAX_VELOCITY_FACTOR, (Math.abs(smoothVelocity) / 1500) * 3);
+          const velocityFactor = sign * magnitude;
+          const absVelocityFactor = Math.min(MAX_VELOCITY_FACTOR, Math.abs(velocityFactor));
+          const speedMultiplier = reducedMotion.matches ? 1 : 1 + absVelocityFactor * 0.65;
+
+          if (absVelocityFactor > 0.1) {
+            track.dataset.direction = velocityFactor >= 0 ? "left" : "right";
+          }
+
+          // O movimento base permanece contínuo mesmo quando a página está parada.
+          const pixelsPerSecond = (groupWidth * BASE_VELOCITY) / 100;
+          const direction = track.dataset.direction === "right" ? -1 : 1;
+          offset += direction * pixelsPerSecond * speedMultiplier * deltaSeconds;
+          offset = ((offset % groupWidth) + groupWidth) % groupWidth;
+          track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+        }
+
+        if (inView && pageVisible) {
+          animationFrame = window.requestAnimationFrame(animate);
+        }
+      }
+
+      function startAnimation() {
+        if (!animationFrame && inView && pageVisible) {
+          lastFrameTime = 0;
+          animationFrame = window.requestAnimationFrame(animate);
+        }
+      }
+
+      function stopAnimation() {
+        if (animationFrame) {
+          window.cancelAnimationFrame(animationFrame);
+          animationFrame = 0;
+        }
+        lastFrameTime = 0;
+      }
+
+      updateCopies();
+      track.dataset.direction = "left";
+
+      const resizeObserver = new ResizeObserver(updateCopies);
+      resizeObserver.observe(band);
+      resizeObserver.observe(originalGroup);
+
+      const intersectionObserver = new IntersectionObserver(([entry]) => {
+        inView = Boolean(entry && entry.isIntersecting);
+        if (inView) startAnimation();
+        else stopAnimation();
+      });
+      intersectionObserver.observe(band);
+
+      document.addEventListener("visibilitychange", () => {
+        pageVisible = document.visibilityState === "visible";
+        if (pageVisible) startAnimation();
+        else stopAnimation();
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      window.addEventListener("resize", updateCopies, { passive: true });
+      startAnimation();
+    })();
+  </script>
+
+</body>
+
+</html>

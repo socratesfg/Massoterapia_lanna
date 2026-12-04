@@ -1,0 +1,1576 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f8f3">
+  <meta name="description" content="Cadastre seu perfil profissional na TERAPIAS ALTERNATIVAS.">
+  <title>Cadastro Profissional</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="cadastro.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/nsfwjs@2.4.2/dist/nsfwjs.min.js"></script>
+
+  <style>
+    .custom-modal-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(18, 28, 20, 0.45);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease-in-out;
+    }
+
+    .custom-modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .custom-modal-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px 28px;
+      max-width: 440px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,.18);
+      transform: scale(.92);
+      transition: transform .25s ease-in-out;
+      border: 1px solid #e2e8f0;
+    }
+
+    .custom-modal-overlay.active .custom-modal-card {
+      transform: scale(1);
+    }
+
+    .custom-modal-icon {
+      width: 56px;
+      height: 56px;
+      background: #fef2f2;
+      color: #dc2626;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+
+    .custom-modal-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+
+    .custom-modal-message {
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      color: #475569;
+      line-height: 1.5;
+      margin-bottom: 24px;
+      white-space: pre-line;
+    }
+
+    .custom-modal-btn {
+      background: var(--green, #1e3a29);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      font-size: .95rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .custom-modal-btn:hover {
+      background: #14281c;
+    }
+
+    .upload-progress {
+      display: none;
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #e7f1e8;
+      color: #145c36;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .upload-progress.active {
+      display: block;
+    }
+
+    .btn-submit:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    .photo-count {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted, #68766c);
+      font-size: .9rem;
+    }
+
+    /* FOTO DE PERFIL */
+    .profile-photo-area {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .profile-photo-preview {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #dfe7de;
+      background: #f2f7f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #68766c;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .profile-photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .profile-photo-placeholder {
+      padding: 12px;
+      font-size: .85rem;
+      line-height: 1.4;
+    }
+
+    .profile-photo-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .profile-photo-hint {
+      font-size: .85rem;
+      color: var(--muted, #68766c);
+      line-height: 1.5;
+    }
+
+    /* PREÇO DO ATENDIMENTO */
+    .price-hint {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted, #68766c);
+      font-size: .85rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 520px) {
+      .profile-photo-area {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <a class="logo" href="../index.html#inicio" aria-label="Página inicial">
+      <img class="logo-image" src="../assets/logo.png" alt="Logo" width="58" height="58">
+      <span class="logo-name">TERAPIAS ALTERNATIVAS</span>
+    </a>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="../index.html#categorias">Especialidades</a>
+      <a href="../index.html#blog">Blog</a>
+      <a href="../index.html#como-funciona">Como funciona</a>
+      <a class="btn-outline" href="login.html" id="login-link">Entrar</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cadastro-screen">
+      <div class="cadastro-shell">
+
+        <a class="flow-back" href="../index.html">
+          <span aria-hidden="true">←</span> Voltar ao início
+        </a>
+
+        <div class="cadastro-intro" style="text-align:center;">
+          <div class="cadastro-logo-container" style="margin-bottom:20px;">
+            <a href="../index.html#inicio" aria-label="Página inicial">
+              <img src="../assets/logo.png" alt="Logo TERAPIAS ALTERNATIVAS"
+                style="width:110px;height:110px;border-radius:50%;object-fit:cover;display:inline-block;">
+            </a>
+          </div>
+
+          <span class="selected-plan-badge">Cadastro gratuito — fase de testes</span>
+          <h1 style="margin-top:12px;">Preencha seus dados profissionais</h1>
+          <p>Monte seu perfil para começar a aparecer nas buscas de clientes da sua região.</p>
+        </div>
+
+        <form class="cadastro-form" id="professional-form" novalidate>
+
+          <!-- 1. IDENTIFICAÇÃO E ACESSO -->
+          <div class="form-section">
+            <h2>1. Identificação e Acesso</h2>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="nome">Nome completo *</label>
+                <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+              </div>
+
+              <div class="form-field">
+                <label for="nome_espaco">Nome profissional ou nome do espaço *</label>
+                <input type="text" id="nome_espaco" name="nome_espaco" placeholder="Ex: Studio Zen / Ana Massoterapeuta" required>
+              </div>
+
+              <div class="form-field">
+                <label for="email">E-mail de acesso *</label>
+                <input type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email" required>
+              </div>
+
+              <div class="form-field" id="field-telefone">
+                <label for="telefone">Telefone / WhatsApp *</label>
+                <input type="tel" id="telefone" name="telefone" placeholder="(92) 99388-5201" maxlength="15" required>
+                <span class="field-hint">Este número será usado para contato dos clientes.</span>
+              </div>
+
+              <div class="form-field">
+                <label for="profissao">Profissão / Categoria Principal *</label>
+                <input type="text" id="profissao" name="profissao" placeholder="Ex: Massoterapeuta Clínica" required>
+              </div>
+
+              <div class="form-field">
+                <label for="senha">Crie uma senha de acesso *</label>
+                <input type="password" id="senha" name="senha" placeholder="Mínimo de 6 caracteres" minlength="6" autocomplete="new-password" required>
+              </div>
+
+              <div class="form-field" id="field-confirma-senha">
+                <label for="confirma_senha">Confirme sua senha *</label>
+                <input type="password" id="confirma_senha" name="confirma_senha" placeholder="Repita a senha" autocomplete="new-password" required>
+                <span class="error-msg" id="senha-error-msg">As senhas não coincidem.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. ATUAÇÃO E LOCALIZAÇÃO -->
+          <div class="form-section">
+            <h2>2. Atuação e Localização</h2>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="estado_input">Estado (UF) *</label>
+                <input type="text" id="estado_input" list="lista-estados" placeholder="Digite (Ex: AM - Amazonas)" required>
+                <datalist id="lista-estados">
+                  <option value="AC - Acre"></option>
+                  <option value="AL - Alagoas"></option>
+                  <option value="AP - Amapá"></option>
+                  <option value="AM - Amazonas"></option>
+                  <option value="BA - Bahia"></option>
+                  <option value="CE - Ceará"></option>
+                  <option value="DF - Distrito Federal"></option>
+                  <option value="ES - Espírito Santo"></option>
+                  <option value="GO - Goiás"></option>
+                  <option value="MA - Maranhão"></option>
+                  <option value="MT - Mato Grosso"></option>
+                  <option value="MS - Mato Grosso do Sul"></option>
+                  <option value="MG - Minas Gerais"></option>
+                  <option value="PA - Pará"></option>
+                  <option value="PB - Paraíba"></option>
+                  <option value="PR - Paraná"></option>
+                  <option value="PE - Pernambuco"></option>
+                  <option value="PI - Piauí"></option>
+                  <option value="RJ - Rio de Janeiro"></option>
+                  <option value="RN - Rio Grande do Norte"></option>
+                  <option value="RS - Rio Grande do Sul"></option>
+                  <option value="RO - Rondônia"></option>
+                  <option value="RR - Roraima"></option>
+                  <option value="SC - Santa Catarina"></option>
+                  <option value="SP - São Paulo"></option>
+                  <option value="SE - Sergipe"></option>
+                  <option value="TO - Tocantins"></option>
+                </datalist>
+              </div>
+
+              <div class="form-field">
+                <label for="cidade_input">Cidade *</label>
+                <input type="text" id="cidade_input" list="lista-cidades" placeholder="Digite sua cidade" required>
+                <datalist id="lista-cidades">
+                  <option value="Manaus"></option>
+                  <option value="São Paulo"></option>
+                  <option value="Rio de Janeiro"></option>
+                  <option value="Belo Horizonte"></option>
+                  <option value="Curitiba"></option>
+                  <option value="Brasília"></option>
+                  <option value="Salvador"></option>
+                  <option value="Fortaleza"></option>
+                  <option value="Recife"></option>
+                  <option value="Porto Alegre"></option>
+                </datalist>
+              </div>
+
+              <div class="form-field full-width">
+                <label for="tipo_atendimento">Forma de Atendimento *</label>
+                <select id="tipo_atendimento" name="tipo_atendimento" required>
+                  <option value="">Selecione uma opção</option>
+                  <option value="domicilio">Atendimento exclusivamente a domicílio</option>
+                  <option value="clinica">Em clínica / Espaço próprio</option>
+                  <option value="ambos">Ambos (Clínica própria e Domicílio)</option>
+                </select>
+              </div>
+
+              <div id="bloco-endereco" class="form-grid full-width" style="display:none;border-top:1px dashed #d5dad2;padding-top:15px;margin-top:5px;">
+                <div class="form-field full-width">
+                  <span class="field-hint" style="font-weight:700;color:var(--green);">📍 Dados do seu Espaço Próprio de Atendimento:</span>
+                </div>
+
+                <div class="form-field">
+                  <label for="logradouro">Rua / Avenida *</label>
+                  <input type="text" id="logradouro" name="logradouro" placeholder="Ex: Av. Djalma Batista">
+                </div>
+
+                <div class="form-field">
+                  <label for="numero_end">Número e Complemento *</label>
+                  <input type="text" id="numero_end" name="numero_end" placeholder="Ex: 1024, Sala 302">
+                </div>
+
+                <div class="form-field">
+                  <label for="bairro">Bairro *</label>
+                  <input type="text" id="bairro" name="bairro" placeholder="Ex: Nossa Senhora das Graças">
+                </div>
+
+                <div class="form-field">
+                  <label for="cep">CEP *</label>
+                  <input type="text" id="cep" name="cep" placeholder="69000-000" maxlength="9">
+                </div>
+              </div>
+
+              <div class="form-field full-width">
+                <label for="especialidades">Especialidades oferecidas (separadas por vírgula) *</label>
+                <input type="text" id="especialidades" name="especialidades" placeholder="Ex: Shiatsu, Massagem Relaxante, Drenagem Linfática" required>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. FORMAÇÕES E CERTIFICADOS -->
+          <div class="form-section">
+            <h2>3. Formação Profissional e Certificados</h2>
+            <p class="field-hint" style="margin-bottom:15px;">Adicione seus cursos, graduações e comprovantes de capacitação.</p>
+
+            <div id="container-formacoes">
+              <div class="form-sub-block">
+                <div class="form-sub-block-title">
+                  <span>Formação #1</span>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label>Título da Formação / Curso *</label>
+                    <input type="text" name="formacao_titulo[]" placeholder="Ex: Curso Técnico em Massoterapia" required>
+                  </div>
+
+                  <div class="form-field">
+                    <label>Instituição de Ensino</label>
+                    <input type="text" name="formacao_inst[]" placeholder="Ex: Escola de Terapias Manaus">
+                  </div>
+
+                  <div class="form-field full-width">
+                    <label>Descrição do Aprendizado / Carga Horária</label>
+                    <input type="text" name="formacao_desc[]" placeholder="Ex: 200h de práticas em Anatomia e Liberação Miofascial">
+                  </div>
+
+                  <div class="form-field full-width">
+                    <label>Anexar Certificado (PDF ou Imagem)</label>
+                    <div>
+                      <label class="custom-file-upload">
+                        📄 Escolher arquivo de certificado
+                        <input type="file" name="formacao_cert[]" accept="image/jpeg,image/png,image/webp,application/pdf" style="display:none;" onchange="atualizarNomeArquivo(this)">
+                      </label>
+                      <span class="file-name-display">Nenhum arquivo escolhido</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:15px;">
+              <button type="button" class="btn-secondary" onclick="adicionarFormacao()">+ Adicionar outra formação</button>
+            </div>
+          </div>
+
+          <!-- 4. APRESENTAÇÃO, FOTOS, ÁUDIO E REDES SOCIAIS -->
+          <div class="form-section">
+            <h2>4. Apresentação do Perfil, Fotos, Áudio e Redes Sociais</h2>
+
+            <div class="form-grid">
+              <div class="form-field full-width">
+                <label for="descricao">Descrição dos Serviços e Sobre Você *</label>
+                <textarea id="descricao" name="descricao" placeholder="Escreva uma apresentação para seus futuros clientes..." required></textarea>
+              </div>
+
+              <!-- PREÇO ÚNICO DO PROFISSIONAL -->
+              <div class="form-field">
+                <label for="valor_atendimento">Preço do atendimento (R$) *</label>
+                <input
+                  type="number"
+                  id="valor_atendimento"
+                  name="valor_atendimento"
+                  placeholder="Ex: 130,00"
+                  min="0.01"
+                  step="0.01"
+                  inputmode="decimal"
+                  required
+                >
+                <span class="price-hint">Informe o preço que será apresentado aos clientes.</span>
+              </div>
+
+              <div class="form-field">
+                <label for="duracao_atendimento">Duração da sessão (minutos) *</label>
+                <input
+                  type="number"
+                  id="duracao_atendimento"
+                  name="duracao_atendimento"
+                  placeholder="Ex: 60"
+                  min="1"
+                  step="1"
+                  inputmode="numeric"
+                  required
+                >
+                <span class="price-hint">Exemplo: 60 minutos.</span>
+              </div>
+
+              <!-- FOTO DE PERFIL -->
+              <div class="form-field full-width">
+                <label>Foto de Perfil Profissional</label>
+
+                <p class="field-hint" style="margin-bottom:12px;">
+                  Escolha uma foto sua para identificar seu perfil. Essa imagem aparecerá como foto principal na sua apresentação aos clientes.
+                </p>
+
+                <div class="profile-photo-area">
+                  <div class="profile-photo-preview">
+                    <img id="profile-photo-preview-img" alt="Prévia da foto de perfil">
+                    <span class="profile-photo-placeholder" id="profile-photo-placeholder">
+                      Sua foto<br>aparecerá aqui
+                    </span>
+                  </div>
+
+                  <div class="profile-photo-actions">
+                    <input
+                      type="file"
+                      id="input-foto-perfil"
+                      accept="image/jpeg,image/png,image/webp"
+                      style="display:none;"
+                    >
+
+                    <button
+                      type="button"
+                      class="btn-secondary"
+                      onclick="document.getElementById('input-foto-perfil').click()"
+                    >
+                      Escolher foto de perfil
+                    </button>
+
+                    <button
+                      type="button"
+                      class="btn-remove"
+                      id="btn-remover-foto-perfil"
+                      style="display:none;"
+                      onclick="removerFotoPerfil()"
+                    >
+                      Remover foto
+                    </button>
+
+                    <span class="profile-photo-hint">
+                      JPG, PNG ou WebP. Máximo de 5 MB.<br>
+                      Esta foto é opcional e não conta na galeria.
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FOTOS DA GALERIA -->
+              <div class="form-field full-width">
+                <label>
+                  Fotos do Espaço e Atendimento *
+                  <span style="font-weight:normal;color:var(--text-muted);">(Mínimo 5, Máximo 8 fotos)</span>
+                </label>
+
+                <div class="guidelines-box">
+                  <strong>⚠️ DIRETRIZES DE IMAGEM</strong>
+                  <p>Envie fotos profissionais do seu espaço, ambiente ou atendimento. Não são permitidas imagens com nudez ou conteúdo impróprio. A análise automática é auxiliar e não substitui a revisão do conteúdo.</p>
+                </div>
+
+                <input type="file" id="input-foto-oculto" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="processarAdicaoFoto(this)">
+
+                <button type="button" class="btn-secondary" id="btn-adicionar-foto" onclick="document.getElementById('input-foto-oculto').click()">
+                  + Adicionar Fotos
+                </button>
+
+                <span class="photo-count" id="photo-count">0 de 8 fotos adicionadas. Mínimo obrigatório: 5.</span>
+                <div class="fotos-preview-grid" id="grid-fotos-preview"></div>
+              </div>
+
+              <!-- ÁUDIO OPCIONAL -->
+              <div class="form-field full-width">
+                <label>Áudio de Apresentação (opcional)</label>
+
+                <p class="field-hint" style="margin-bottom:12px;">
+                  Grave uma breve apresentação com sua voz para que os clientes possam conhecer você melhor. Esse recurso é opcional.
+                </p>
+
+                <div class="audio-recorder-box">
+                  <button type="button" id="btn-gravar-audio" class="btn-mic" onclick="toggleGravacaoAudio()" title="Gravar áudio">🎤</button>
+                  <span id="status-gravacao" class="audio-status-text">Clique no microfone para iniciar a gravação</span>
+
+                  <div id="audio-preview-container" class="audio-player-preview">
+                    <audio id="player-audio-gravado" controls></audio>
+                    <button type="button" class="btn-remove" onclick="apagarAudioGravado()">Apagar e regravar</button>
+                  </div>
+                </div>
+
+                <span class="field-hint">O áudio é opcional e deve ter no máximo 10 MB.</span>
+              </div>
+
+              <!-- REDES SOCIAIS -->
+              <div class="form-field full-width">
+                <label>Redes Sociais</label>
+                <div id="container-redes-sociais">
+                  <div class="social-link-row">
+                    <input type="url" name="redes_sociais[]" placeholder="Ex: https://instagram.com/seuusuario">
+                    <button type="button" class="btn-secondary" onclick="adicionarRedeSocial()" style="padding:0 12px;">+</button>
+                  </div>
+                </div>
+                <span class="field-hint">Clique no botão [+] para adicionar mais links.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="upload-progress" id="upload-progress" role="status" aria-live="polite">
+            Preparando cadastro...
+          </div>
+
+          <div class="cadastro-actions">
+            <button type="submit" class="btn-submit" id="btn-submit">
+              Finalizar Cadastro e Ativar Perfil <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> TERAPIAS ALTERNATIVAS. Todos os direitos reservados.</span>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="custom-error-modal" class="custom-modal-overlay">
+    <div class="custom-modal-card">
+      <div id="modal-icon-box" class="custom-modal-icon">⚠️</div>
+      <div id="modal-title" class="custom-modal-title">Atenção</div>
+      <div id="modal-message" class="custom-modal-message">Mensagem de aviso aqui...</div>
+      <button type="button" class="custom-modal-btn" onclick="fecharModalErro()">Entendido</button>
+    </div>
+  </div>
+
+  <!-- Cliente Supabase -->
+  <script type="module">
+    import { supabase } from "../js/supabase.js";
+    window.supabaseClient = supabase;
+  </script>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    let elementoParaFocarAposModal = null;
+    let modeloNsfw = null;
+    let fotosSelecionadas = [];
+    let fotoPerfilSelecionada = null;
+    let fotoPerfilPreviewUrl = null;
+    let audioBlobGravado = null;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let gravando = false;
+    let contadorFormacao = 1;
+
+    // MODAL
+    function mostrarModalErro(mensagem, elementoParaFocar = null, titulo = "Atenção", icone = "⚠️") {
+      document.getElementById("modal-title").textContent = titulo;
+      document.getElementById("modal-message").textContent = mensagem;
+      elementoParaFocarAposModal = elementoParaFocar;
+      document.getElementById("modal-icon-box").textContent = icone;
+      document.getElementById("custom-error-modal").classList.add("active");
+    }
+
+    function fecharModalErro() {
+      document.getElementById("custom-error-modal").classList.remove("active");
+
+      if (elementoParaFocarAposModal) {
+        setTimeout(() => {
+          elementoParaFocarAposModal.focus();
+          elementoParaFocarAposModal = null;
+        }, 150);
+      }
+    }
+
+    // MODELO AUXILIAR DE MODERAÇÃO
+    if (window.nsfwjs) {
+      nsfwjs.load()
+        .then(model => {
+          modeloNsfw = model;
+          console.log("Modelo auxiliar de análise de imagens carregado.");
+        })
+        .catch(error => console.warn("Modelo de análise indisponível:", error));
+    }
+
+    // MÁSCARA DE TELEFONE
+    function mascaraTelefone(input) {
+      let valor = input.value.replace(/\D/g, "").substring(0, 11);
+
+      if (valor.length > 10) {
+        valor = valor.replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
+      } else if (valor.length > 6) {
+        valor = valor.replace(/^(\d{2})(\d{4})(\d{0,4})$/, "($1) $2-$3");
+      } else if (valor.length > 2) {
+        valor = valor.replace(/^(\d{2})(\d+)$/, "($1) $2");
+      } else if (valor.length > 0) {
+        valor = valor.replace(/^(\d+)$/, "($1");
+      }
+
+      input.value = valor;
+    }
+
+    document.getElementById("telefone").addEventListener("input", function () {
+      mascaraTelefone(this);
+    });
+
+    document.getElementById("cep").addEventListener("input", function () {
+      let valor = this.value.replace(/\D/g, "").substring(0, 8);
+      if (valor.length > 5) valor = valor.replace(/^(\d{5})(\d{1,3})$/, "$1-$2");
+      this.value = valor;
+    });
+
+    // FOTO DE PERFIL
+    document.getElementById("input-foto-perfil").addEventListener("change", function () {
+      selecionarFotoPerfil(this);
+    });
+
+    function selecionarFotoPerfil(input) {
+      const arquivo = input.files?.[0];
+
+      if (!arquivo) return;
+
+      input.value = "";
+
+      if (!["image/jpeg", "image/png", "image/webp"].includes(arquivo.type)) {
+        mostrarModalErro("A foto de perfil deve estar no formato JPG, PNG ou WebP.");
+        return;
+      }
+
+      if (arquivo.size < 4000) {
+        mostrarModalErro("A imagem selecionada é muito pequena ou está corrompida.");
+        return;
+      }
+
+      if (arquivo.size > 5 * 1024 * 1024) {
+        mostrarModalErro("A foto de perfil deve ter no máximo 5 MB.");
+        return;
+      }
+
+      const novaUrl = URL.createObjectURL(arquivo);
+      const imagemTeste = new Image();
+
+      imagemTeste.onload = () => {
+        if (fotoPerfilPreviewUrl) {
+          URL.revokeObjectURL(fotoPerfilPreviewUrl);
+        }
+
+        fotoPerfilSelecionada = arquivo;
+        fotoPerfilPreviewUrl = novaUrl;
+
+        const imagemPreview = document.getElementById("profile-photo-preview-img");
+        imagemPreview.src = fotoPerfilPreviewUrl;
+        imagemPreview.style.display = "block";
+
+        document.getElementById("profile-photo-placeholder").style.display = "none";
+        document.getElementById("btn-remover-foto-perfil").style.display = "inline-block";
+      };
+
+      imagemTeste.onerror = () => {
+        URL.revokeObjectURL(novaUrl);
+        mostrarModalErro("Não foi possível abrir essa imagem. Escolha outra foto.");
+      };
+
+      imagemTeste.src = novaUrl;
+    }
+
+    function removerFotoPerfil() {
+      fotoPerfilSelecionada = null;
+
+      if (fotoPerfilPreviewUrl) {
+        URL.revokeObjectURL(fotoPerfilPreviewUrl);
+        fotoPerfilPreviewUrl = null;
+      }
+
+      const imagem = document.getElementById("profile-photo-preview-img");
+      imagem.removeAttribute("src");
+      imagem.style.display = "none";
+
+      document.getElementById("profile-photo-placeholder").style.display = "block";
+      document.getElementById("btn-remover-foto-perfil").style.display = "none";
+    }
+
+    // CONFIRMAÇÃO DE SENHA
+    function validarSenhasAoDigitar() {
+      const senha = document.getElementById("senha").value;
+      const confirmacao = document.getElementById("confirma_senha").value;
+      const campo = document.getElementById("field-confirma-senha");
+
+      campo.classList.toggle("has-error", confirmacao.length > 0 && senha !== confirmacao);
+    }
+
+    document.getElementById("senha").addEventListener("input", validarSenhasAoDigitar);
+    document.getElementById("confirma_senha").addEventListener("input", validarSenhasAoDigitar);
+
+    // ENDEREÇO CONDICIONAL
+    function toggleCamposEndereco(valor) {
+      const bloco = document.getElementById("bloco-endereco");
+      const campos = bloco.querySelectorAll("input");
+      const mostrar = valor === "clinica" || valor === "ambos";
+
+      bloco.style.display = mostrar ? "grid" : "none";
+
+      campos.forEach(campo => {
+        campo.required = mostrar;
+      });
+    }
+
+    document.getElementById("tipo_atendimento").addEventListener("change", function () {
+      toggleCamposEndereco(this.value);
+    });
+
+    // ARQUIVOS DE CERTIFICADOS
+    function atualizarNomeArquivo(input) {
+      const display = input.parentElement.nextElementSibling;
+      display.textContent = input.files?.[0]?.name || "Nenhum arquivo escolhido";
+    }
+
+    // FOTOS DA GALERIA
+    function atualizarEstadoBotaoFotos() {
+      const total = fotosSelecionadas.length;
+      const botao = document.getElementById("btn-adicionar-foto");
+
+      document.getElementById("photo-count").textContent =
+        `${total} de 8 fotos adicionadas. Mínimo obrigatório: 5.`;
+
+      botao.style.display = total >= 8 ? "none" : "inline-block";
+    }
+
+    async function processarAdicaoFoto(input) {
+      if (!input.files || !input.files[0]) return;
+
+      const arquivo = input.files[0];
+      input.value = "";
+
+      if (fotosSelecionadas.length >= 8) {
+        mostrarModalErro("O limite máximo permitido é de 8 fotos.");
+        return;
+      }
+
+      if (!["image/jpeg", "image/png", "image/webp"].includes(arquivo.type)) {
+        mostrarModalErro("Envie somente imagens JPG, PNG ou WebP.");
+        return;
+      }
+
+      if (arquivo.size < 4000) {
+        mostrarModalErro("O arquivo selecionado é muito pequeno ou está corrompido.");
+        return;
+      }
+
+      if (arquivo.size > 5 * 1024 * 1024) {
+        mostrarModalErro("Cada foto deve ter no máximo 5 MB.");
+        return;
+      }
+
+      const urlTemporaria = URL.createObjectURL(arquivo);
+      const imagem = new Image();
+
+      imagem.onload = async () => {
+        try {
+          if (modeloNsfw) {
+            const previsoes = await modeloNsfw.classify(imagem);
+            const inadequada = previsoes.some(item =>
+              (item.className === "Porn" || item.className === "Hentai") &&
+              item.probability > 0.35
+            );
+
+            if (inadequada) {
+              mostrarModalErro(
+                "A análise automática identificou possível conteúdo impróprio. Escolha outra imagem.",
+                null,
+                "Foto não aceita",
+                "❌"
+              );
+              URL.revokeObjectURL(urlTemporaria);
+              return;
+            }
+          }
+
+          fotosSelecionadas.push(arquivo);
+          renderizarFotos();
+        } catch (error) {
+          console.warn("Não foi possível analisar a imagem:", error);
+          fotosSelecionadas.push(arquivo);
+          renderizarFotos();
+        } finally {
+          URL.revokeObjectURL(urlTemporaria);
+        }
+      };
+
+      imagem.onerror = () => {
+        URL.revokeObjectURL(urlTemporaria);
+        mostrarModalErro("Não foi possível abrir essa imagem. Escolha outro arquivo.");
+      };
+
+      imagem.src = urlTemporaria;
+    }
+
+    function renderizarFotos() {
+      const grid = document.getElementById("grid-fotos-preview");
+      grid.innerHTML = "";
+
+      fotosSelecionadas.forEach((arquivo, indice) => {
+        const card = document.createElement("div");
+        card.className = "foto-thumb-card";
+
+        const imagem = document.createElement("img");
+        imagem.alt = `Foto profissional ${indice + 1}`;
+        imagem.src = URL.createObjectURL(arquivo);
+
+        const botao = document.createElement("button");
+        botao.type = "button";
+        botao.textContent = "×";
+        botao.setAttribute("aria-label", `Remover foto ${indice + 1}`);
+
+        botao.addEventListener("click", () => {
+          fotosSelecionadas.splice(indice, 1);
+          renderizarFotos();
+        });
+
+        card.append(imagem, botao);
+        grid.appendChild(card);
+      });
+
+      atualizarEstadoBotaoFotos();
+    }
+
+    // ÁUDIO
+    function tipoAudioSuportado() {
+      const tipos = [
+        "audio/webm;codecs=opus",
+        "audio/ogg;codecs=opus",
+        "audio/webm",
+        "audio/ogg",
+        "audio/mp4"
+      ];
+
+      return tipos.find(tipo => MediaRecorder.isTypeSupported(tipo)) || "";
+    }
+
+    async function toggleGravacaoAudio() {
+      const botao = document.getElementById("btn-gravar-audio");
+      const status = document.getElementById("status-gravacao");
+      const preview = document.getElementById("audio-preview-container");
+      const player = document.getElementById("player-audio-gravado");
+
+      if (!gravando) {
+        try {
+          if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+            throw new Error("Seu navegador não oferece suporte à gravação de áudio.");
+          }
+
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const tipo = tipoAudioSuportado();
+
+          mediaRecorder = tipo
+            ? new MediaRecorder(stream, { mimeType: tipo })
+            : new MediaRecorder(stream);
+
+          audioChunks = [];
+
+          mediaRecorder.ondataavailable = evento => {
+            if (evento.data && evento.data.size > 0) {
+              audioChunks.push(evento.data);
+            }
+          };
+
+          mediaRecorder.onstop = () => {
+            const tipoFinal = mediaRecorder.mimeType || "audio/webm";
+            audioBlobGravado = new Blob(audioChunks, { type: tipoFinal });
+
+            if (audioBlobGravado.size > 10 * 1024 * 1024) {
+              audioBlobGravado = null;
+              mostrarModalErro("A gravação ultrapassou o limite de 10 MB. Grave um áudio mais curto.", null, "Áudio muito grande");
+              status.textContent = "Clique no microfone para gravar novamente.";
+              preview.style.display = "none";
+              player.removeAttribute("src");
+              player.load();
+            } else {
+              player.src = URL.createObjectURL(audioBlobGravado);
+              preview.style.display = "flex";
+              status.style.display = "none";
+            }
+
+            stream.getTracks().forEach(track => track.stop());
+          };
+
+          mediaRecorder.start();
+          gravando = true;
+          botao.classList.add("recording");
+          botao.textContent = "⏹";
+          status.textContent = "Gravando áudio... Clique novamente para parar.";
+        } catch (error) {
+          mostrarModalErro(error.message || "Não foi possível acessar o microfone. Verifique as permissões do navegador.");
+        }
+      } else {
+        mediaRecorder.stop();
+        gravando = false;
+        botao.classList.remove("recording");
+        botao.textContent = "🎤";
+        status.textContent = "Áudio gravado.";
+      }
+    }
+
+    function apagarAudioGravado() {
+      audioBlobGravado = null;
+
+      const player = document.getElementById("player-audio-gravado");
+      if (player.src.startsWith("blob:")) URL.revokeObjectURL(player.src);
+
+      player.removeAttribute("src");
+      player.load();
+
+      document.getElementById("audio-preview-container").style.display = "none";
+      document.getElementById("status-gravacao").style.display = "block";
+      document.getElementById("status-gravacao").textContent =
+        "Clique no microfone para iniciar a gravação";
+    }
+
+    // FORMAÇÕES
+    function adicionarFormacao() {
+      contadorFormacao++;
+
+      const bloco = document.createElement("div");
+      bloco.className = "form-sub-block";
+
+      const titulo = document.createElement("div");
+      titulo.className = "form-sub-block-title";
+
+      const texto = document.createElement("span");
+      texto.textContent = `Formação #${contadorFormacao}`;
+
+      const remover = document.createElement("button");
+      remover.type = "button";
+      remover.className = "btn-remove";
+      remover.textContent = "Remover";
+      remover.addEventListener("click", () => bloco.remove());
+
+      titulo.append(texto, remover);
+
+      const grid = document.createElement("div");
+      grid.className = "form-grid";
+
+      grid.innerHTML = `
+        <div class="form-field">
+          <label>Título da Formação / Curso *</label>
+          <input type="text" name="formacao_titulo[]" placeholder="Ex: Especialização em Aromaterapia" required>
+        </div>
+        <div class="form-field">
+          <label>Instituição de Ensino</label>
+          <input type="text" name="formacao_inst[]" placeholder="Ex: Instituto de Saúde">
+        </div>
+        <div class="form-field full-width">
+          <label>Descrição do Aprendizado / Carga Horária</label>
+          <input type="text" name="formacao_desc[]" placeholder="Ex: 120h teórico e prático">
+        </div>
+        <div class="form-field full-width">
+          <label>Anexar Certificado (PDF ou Imagem)</label>
+          <div>
+            <label class="custom-file-upload">
+              📄 Escolher arquivo de certificado
+              <input type="file" name="formacao_cert[]" accept="image/jpeg,image/png,image/webp,application/pdf" style="display:none;">
+            </label>
+            <span class="file-name-display">Nenhum arquivo escolhido</span>
+          </div>
+        </div>
+      `;
+
+      const inputArquivo = grid.querySelector('input[type="file"]');
+      inputArquivo.addEventListener("change", function () {
+        atualizarNomeArquivo(this);
+      });
+
+      bloco.append(titulo, grid);
+      document.getElementById("container-formacoes").appendChild(bloco);
+    }
+
+    // REDES SOCIAIS
+    function adicionarRedeSocial() {
+      const linha = document.createElement("div");
+      linha.className = "social-link-row";
+
+      const input = document.createElement("input");
+      input.type = "url";
+      input.name = "redes_sociais[]";
+      input.placeholder = "Ex: https://facebook.com/seuperfil";
+
+      const remover = document.createElement("button");
+      remover.type = "button";
+      remover.className = "btn-remove";
+      remover.textContent = "Remover";
+      remover.style.padding = "0 10px";
+      remover.addEventListener("click", () => linha.remove());
+
+      linha.append(input, remover);
+      document.getElementById("container-redes-sociais").appendChild(linha);
+    }
+
+    // UTILITÁRIOS DE ENVIO
+    function atualizarProgresso(mensagem) {
+      const elemento = document.getElementById("upload-progress");
+      elemento.textContent = mensagem;
+      elemento.classList.add("active");
+    }
+
+    function nomeSeguroArquivo(nome) {
+      return nome
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-zA-Z0-9._-]/g, "-")
+        .replace(/-+/g, "-");
+    }
+
+    function extensaoArquivo(arquivo) {
+      const extensao = arquivo.name.split(".").pop().toLowerCase();
+      return extensao.replace(/[^a-z0-9]/g, "") || "bin";
+    }
+
+    async function enviarArquivo(bucket, caminho, arquivo, contentType) {
+      const { error } = await window.supabaseClient.storage
+        .from(bucket)
+        .upload(caminho, arquivo, {
+          contentType: contentType || arquivo.type,
+          upsert: false
+        });
+
+      if (error) {
+        throw new Error(`Falha ao enviar ${arquivo.name}: ${error.message}`);
+      }
+
+      return caminho;
+    }
+
+    function obterFormacoes() {
+      const blocos = [...document.querySelectorAll("#container-formacoes .form-sub-block")];
+
+      return blocos.map(bloco => ({
+        titulo: bloco.querySelector('[name="formacao_titulo[]"]').value.trim(),
+        instituicao: bloco.querySelector('[name="formacao_inst[]"]').value.trim(),
+        descricao: bloco.querySelector('[name="formacao_desc[]"]').value.trim(),
+        certificado: bloco.querySelector('[name="formacao_cert[]"]').files[0] || null
+      }));
+    }
+
+    function obterRedesSociais() {
+      return [...document.querySelectorAll('[name="redes_sociais[]"]')]
+        .map(input => input.value.trim())
+        .filter(Boolean);
+    }
+
+    function obterDadosEndereco() {
+      const tipo = document.getElementById("tipo_atendimento").value;
+
+      if (tipo === "domicilio") {
+        return {
+          street: null,
+          address_number: null,
+          neighborhood: null,
+          postal_code: null
+        };
+      }
+
+      return {
+        street: document.getElementById("logradouro").value.trim(),
+        address_number: document.getElementById("numero_end").value.trim(),
+        neighborhood: document.getElementById("bairro").value.trim(),
+        postal_code: document.getElementById("cep").value.trim()
+      };
+    }
+
+    // FORMATAÇÃO DO PREÇO
+    function obterPrecoAtendimento() {
+      const valor = Number(
+        document.getElementById("valor_atendimento").value
+      );
+
+      if (!Number.isFinite(valor) || valor <= 0) {
+        throw new Error("Informe um preço válido para o atendimento.");
+      }
+
+      return Number(valor.toFixed(2));
+    }
+
+    function obterDuracaoAtendimento() {
+      const duracao = Number(
+        document.getElementById("duracao_atendimento").value
+      );
+
+      if (!Number.isInteger(duracao) || duracao <= 0) {
+        throw new Error("Informe uma duração válida para a sessão, em minutos.");
+      }
+
+      return duracao;
+    }
+
+    function gerarTextoValores(preco, duracao) {
+      const precoFormatado = preco.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+
+      return `Sessão de ${duracao} min a partir de ${precoFormatado}`;
+    }
+
+    // CADASTRO NO SUPABASE
+    async function validarEEnviarFormulario(event) {
+      event.preventDefault();
+
+      const form = document.getElementById("professional-form");
+      const botao = document.getElementById("btn-submit");
+
+      if (!window.supabaseClient) {
+        mostrarModalErro("O sistema ainda está carregando. Aguarde alguns segundos e tente novamente.");
+        return;
+      }
+
+      const camposObrigatorios = [...form.querySelectorAll("[required]")];
+
+      for (const campo of camposObrigatorios) {
+        if (!String(campo.value).trim()) {
+          const label = campo.closest(".form-field")?.querySelector("label")?.innerText || "Campo obrigatório";
+          mostrarModalErro(`Preencha o campo: ${label.replace("*", "").trim()}.`, campo, "Campo obrigatório");
+          return;
+        }
+      }
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const senha = document.getElementById("senha").value;
+      const confirmacao = document.getElementById("confirma_senha").value;
+
+      if (senha.length < 6) {
+        mostrarModalErro("A senha precisa ter pelo menos 6 caracteres.", document.getElementById("senha"));
+        return;
+      }
+
+      if (senha !== confirmacao) {
+        document.getElementById("field-confirma-senha").classList.add("has-error");
+        mostrarModalErro("As senhas digitadas não coincidem.", document.getElementById("confirma_senha"), "Senhas divergentes");
+        return;
+      }
+
+      if (fotosSelecionadas.length < 5) {
+        mostrarModalErro(`Você adicionou ${fotosSelecionadas.length} foto(s). É necessário enviar pelo menos 5 fotos.`, null, "Fotos insuficientes");
+        return;
+      }
+
+      if (fotosSelecionadas.length > 8) {
+        mostrarModalErro("O limite máximo permitido é de 8 fotos.", null, "Limite de fotos excedido");
+        return;
+      }
+
+      if (audioBlobGravado && audioBlobGravado.size > 10 * 1024 * 1024) {
+        mostrarModalErro("O áudio de apresentação deve ter no máximo 10 MB.", null, "Áudio muito grande");
+        return;
+      }
+
+      let precoAtendimento;
+      let duracaoAtendimento;
+
+      try {
+        precoAtendimento = obterPrecoAtendimento();
+        duracaoAtendimento = obterDuracaoAtendimento();
+      } catch (error) {
+        const campo = error.message.includes("duração")
+          ? document.getElementById("duracao_atendimento")
+          : document.getElementById("valor_atendimento");
+
+        mostrarModalErro(error.message, campo, "Preço ou duração inválidos");
+        return;
+      }
+
+      const textoValores = gerarTextoValores(
+        precoAtendimento,
+        duracaoAtendimento
+      );
+
+      const formacoes = obterFormacoes();
+
+      for (const formacao of formacoes) {
+        if (!formacao.titulo) {
+          mostrarModalErro("Preencha o título de todas as formações adicionadas.");
+          return;
+        }
+
+        if (formacao.certificado && formacao.certificado.size > 10 * 1024 * 1024) {
+          mostrarModalErro(`O certificado "${formacao.certificado.name}" ultrapassa o limite de 10 MB.`);
+          return;
+        }
+      }
+
+      const telefone = document.getElementById("telefone").value.replace(/\D/g, "");
+
+      if (telefone.length < 10 || telefone.length > 11) {
+        mostrarModalErro("Informe um telefone ou WhatsApp válido com DDD.", document.getElementById("telefone"));
+        return;
+      }
+
+      const redesSociais = obterRedesSociais();
+
+      for (const link of redesSociais) {
+        try {
+          const url = new URL(link);
+          if (!["http:", "https:"].includes(url.protocol)) throw new Error();
+        } catch {
+          mostrarModalErro(`O endereço de rede social "${link}" não é uma URL válida.`);
+          return;
+        }
+      }
+
+      const tipoAtendimento = document.getElementById("tipo_atendimento").value;
+
+      const modosAtendimento = {
+        domicilio: "domicile",
+        clinica: "clinic",
+        ambos: "both"
+      };
+
+      const serviceMode = modosAtendimento[tipoAtendimento];
+
+      if (!serviceMode) {
+        mostrarModalErro("Selecione uma forma de atendimento válida.", document.getElementById("tipo_atendimento"));
+        return;
+      }
+
+      const estadoInformado = document.getElementById("estado_input").value.trim();
+      const siglaEstado = estadoInformado.split("-")[0].trim().toUpperCase();
+
+      if (!/^[A-Z]{2}$/.test(siglaEstado)) {
+        mostrarModalErro("Selecione um estado válido, usando a sigla e o nome. Exemplo: AM - Amazonas.", document.getElementById("estado_input"));
+        return;
+      }
+
+      const endereco = obterDadosEndereco();
+
+      const especialidades = document.getElementById("especialidades").value
+        .split(",")
+        .map(item => item.trim())
+        .filter(Boolean);
+
+      if (!especialidades.length) {
+        mostrarModalErro("Informe pelo menos uma especialidade.", document.getElementById("especialidades"));
+        return;
+      }
+
+      botao.disabled = true;
+      botao.textContent = "Criando seu cadastro...";
+      atualizarProgresso("Criando sua conta profissional...");
+
+      let usuarioCriado = null;
+
+      try {
+        // 1. CRIAR CONTA DE AUTENTICAÇÃO
+        const email = document.getElementById("email").value.trim().toLowerCase();
+        const nome = document.getElementById("nome").value.trim();
+        const nomeEspaco = document.getElementById("nome_espaco").value.trim();
+
+        const { data: cadastroAuth, error: erroAuth } =
+          await window.supabaseClient.auth.signUp({
+            email,
+            password: senha,
+            options: {
+              data: {
+                role: "professional",
+                display_name: nome,
+                full_name: nome
+              }
+            }
+          });
+
+        if (erroAuth) throw erroAuth;
+
+        usuarioCriado = cadastroAuth.user;
+
+        if (!usuarioCriado) {
+          throw new Error("O Supabase não retornou os dados da conta criada.");
+        }
+
+        if (!cadastroAuth.session) {
+          mostrarModalErro(
+            "Sua conta foi criada, mas o Supabase está exigindo confirmação de e-mail antes de liberar o acesso.\n\nVerifique as configurações de confirmação de e-mail no Supabase. Depois será necessário entrar na conta para concluir o envio do perfil.",
+            null,
+            "Confirmação de e-mail necessária"
+          );
+          return;
+        }
+
+        const usuarioId = usuarioCriado.id;
+
+        // 2. GARANTIR QUE O PERFIL PRINCIPAL FOI CRIADO PELO TRIGGER
+        atualizarProgresso("Preparando seu perfil profissional...");
+
+        const { data: perfilBase, error: erroPerfilBase } =
+          await window.supabaseClient
+            .from("profiles")
+            .select("id, role")
+            .eq("id", usuarioId)
+            .single();
+
+        if (erroPerfilBase) {
+          throw new Error(`Não foi possível localizar o perfil da conta: ${erroPerfilBase.message}`);
+        }
+
+        if (perfilBase.role !== "professional") {
+          throw new Error("A conta foi criada, mas não foi identificada como profissional. Verifique a configuração de cadastro de usuários no Supabase.");
+        }
+
+        // 3. ENVIAR FOTO DE PERFIL, SE FOI ESCOLHIDA
+        let caminhoFotoPerfil = null;
+
+        if (fotoPerfilSelecionada) {
+          atualizarProgresso("Enviando sua foto de perfil...");
+
+          const extensao = extensaoArquivo(fotoPerfilSelecionada);
+          caminhoFotoPerfil = `${usuarioId}/perfil-${Date.now()}.${extensao}`;
+
+          await enviarArquivo(
+            "professional-photos",
+            caminhoFotoPerfil,
+            fotoPerfilSelecionada,
+            fotoPerfilSelecionada.type
+          );
+        }
+
+        // 4. ENVIAR ÁUDIO OPCIONAL, SE EXISTIR
+        let caminhoAudio = null;
+
+        if (audioBlobGravado) {
+          atualizarProgresso("Enviando seu áudio de apresentação...");
+
+          const mime = audioBlobGravado.type || "audio/webm";
+
+          const extensao = mime.includes("ogg") ? "ogg"
+            : mime.includes("mp4") ? "mp4"
+            : mime.includes("mpeg") ? "mp3"
+            : "webm";
+
+          const arquivoAudio = new File(
+            [audioBlobGravado],
+            `apresentacao.${extensao}`,
+            { type: mime }
+          );
+
+          caminhoAudio = `${usuarioId}/${Date.now()}-apresentacao.${extensao}`;
+
+          await enviarArquivo(
+            "professional-audios",
+            caminhoAudio,
+            arquivoAudio,
+            mime
+          );
+        }
+
+        // 5. CADASTRAR PERFIL PROFISSIONAL
+        atualizarProgresso("Salvando informações profissionais...");
+
+        const dadosProfissional = {
+          id: usuarioId,
+          business_name: nomeEspaco,
+          bio: document.getElementById("descricao").value.trim(),
+          category: document.getElementById("profissao").value.trim(),
+          city: document.getElementById("cidade_input").value.trim(),
+          state: siglaEstado,
+          service_mode: serviceMode,
+          whatsapp: telefone,
+          status: "published",
+          profile_photo_path: caminhoFotoPerfil,
+          introduction_audio_path: caminhoAudio,
+          ...endereco,
+          values_text: textoValores,
+          social_links: redesSociais
+        };
+
+        const { error: erroProfissional } =
+          await window.supabaseClient
+            .from("professional_profiles")
+            .insert(dadosProfissional);
+
+        if (erroProfissional) {
+          throw new Error(`Não foi possível salvar o perfil profissional: ${erroProfissional.message}`);
+        }
+
+        // 6. SALVAR ESPECIALIDADES COM O PREÇO E A DURAÇÃO
+        atualizarProgresso("Salvando suas especialidades e valores...");
+
+        const servicos = especialidades.map(nomeServico => ({
+          professional_id: usuarioId,
+          name: nomeServico,
+          description: null,
+          price: precoAtendimento,
+          duration_minutes: duracaoAtendimento
+        }));
+
+        const { error: erroServicos } =
+          await window.supabaseClient
+            .from("professional_services")
+            .insert(servicos);
+
+        if (erroServicos) {
+          throw new Error(`Erro ao salvar especialidades e preço: ${erroServicos.message}`);
+        }
+
+        // 7. ENVIAR CERTIFICADOS E SALVAR FORMAÇÕES
+        for (let i = 0; i < formacoes.length; i++) {
+          const formacao = formacoes[i];
+          let caminhoCertificado = null;
+
+          if (formacao.certificado) {
+            atualizarProgresso(`Enviando certificado ${i + 1} de ${formacoes.length}...`);
+
+            const arquivo = formacao.certificado;
+            const caminho = `${usuarioId}/${Date.now()}-${nomeSeguroArquivo(arquivo.name)}`;
+
+            caminhoCertificado = await enviarArquivo(
+              "professional-certificates",
+              caminho,
+              arquivo
+            );
+          }
+
+          const { error } = await window.supabaseClient
+            .from("professional_educations")
+            .insert({
+              professional_id: usuarioId,
+              course_title: formacao.titulo,
+              institution: formacao.instituicao || null,
+              workload: null,
+              description: formacao.descricao || null,
+              certificate_storage_path: caminhoCertificado
+            });
+
+          if (error) {
+            throw new Error(`Erro ao salvar a formação "${formacao.titulo}": ${error.message}`);
+          }
+        }
+
+        // 8. ENVIAR FOTOS DA GALERIA E SALVAR REFERÊNCIAS
+        for (let i = 0; i < fotosSelecionadas.length; i++) {
+          atualizarProgresso(`Enviando foto ${i + 1} de ${fotosSelecionadas.length}...`);
+
+          const foto = fotosSelecionadas[i];
+          const extensao = extensaoArquivo(foto);
+          const caminho = `${usuarioId}/${Date.now()}-${i + 1}.${extensao}`;
+
+          await enviarArquivo("professional-photos", caminho, foto);
+
+          const { error } = await window.supabaseClient
+            .from("professional_photos")
+            .insert({
+              professional_id: usuarioId,
+              storage_path: caminho,
+              alt_text: `Foto profissional ${i + 1}`,
+              is_cover: i === 0,
+              sort_order: i + 1
+            });
+
+          if (error) {
+            throw new Error(`Erro ao registrar a foto ${i + 1}: ${error.message}`);
+          }
+        }
+
+        // 9. FINALIZAÇÃO
+        atualizarProgresso("Cadastro concluído!");
+
+        mostrarModalErro(
+          `Seu perfil profissional "${nomeEspaco}" foi cadastrado com sucesso!\n\nPreço registrado: ${textoValores}\n\nAgora você já pode acessar sua conta.`,
+          null,
+          "Cadastro concluído!",
+          "✅"
+        );
+
+        document.getElementById("modal-icon-box").style.background = "#e7f1e8";
+        document.getElementById("modal-icon-box").style.color = "#145c36";
+
+        document.querySelector(".custom-modal-btn").onclick = async () => {
+          window.location.href = "../index.html";
+        };
+
+      } catch (error) {
+        console.error("Erro durante o cadastro profissional:", error);
+
+        let mensagem = error.message || "Ocorreu um erro inesperado.";
+
+        if (mensagem.toLowerCase().includes("already registered")) {
+          mensagem = "Este e-mail já possui uma conta. Acesse a página de login para entrar.";
+        } else if (mensagem.toLowerCase().includes("row-level security")) {
+          mensagem = "O Supabase bloqueou uma gravação por segurança (RLS). Precisaremos revisar as políticas de acesso da tabela ou do Storage. Detalhe: " + mensagem;
+        }
+
+        mostrarModalErro(
+          `${mensagem}\n\n${usuarioCriado ? "A conta de acesso já pode ter sido criada. Não tente cadastrar novamente com o mesmo e-mail antes de verificar a situação." : "Nenhuma conta foi confirmada como criada."}`,
+          null,
+          "Não foi possível concluir o cadastro"
+        );
+
+      } finally {
+        botao.disabled = false;
+        botao.innerHTML = 'Finalizar Cadastro e Ativar Perfil <span aria-hidden="true">→</span>';
+      }
+    }
+
+    document.getElementById("professional-form").addEventListener("submit", validarEEnviarFormulario);
+  </script>
+</body>
+</html>

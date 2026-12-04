@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f8f3">
+  <meta name="description" content="Painel administrativo BEMVIVER.">
+  <title>Painel Administrativo — BEMVIVER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green:#145c36;--green-dark:#0c4026;--green-medium:#287447;--green-light:#e7f1e8;
+      --cream:#fbfaf5;--text:#25352b;--muted:#68766c;--border:#e1e8df;--white:#fff;
+      --red:#b42318;--red-light:#fef2f2;--yellow:#946200;--yellow-light:#fff8e6;
+      --shadow:0 8px 28px rgba(20,60,35,.06)
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--cream);min-height:100vh}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}
+    .topbar{height:72px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:20}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green-dark);font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:.5px;font-size:1.15rem}
+    .brand img{width:40px;height:40px;object-fit:cover;border-radius:50%}
+    .topbar-right{display:flex;align-items:center;gap:16px}.admin-identity{font-size:.85rem;color:var(--muted)}
+    .logout-btn{border:1px solid var(--border);background:#fff;color:var(--green-dark);padding:9px 14px;border-radius:8px;font-weight:700;font-size:.82rem}
+    .logout-btn:hover{background:var(--green-light)}
+    .layout{width:min(1440px,94%);margin:28px auto 60px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:25px;align-items:start}
+    .sidebar{background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 10px;position:sticky;top:94px}
+    .sidebar-title{padding:8px 12px 14px;color:var(--muted);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+    .nav-btn{display:flex;width:100%;align-items:center;gap:11px;padding:12px;border:0;background:transparent;color:#526157;border-radius:9px;text-align:left;font-weight:600;font-size:.87rem;margin-bottom:4px}
+    .nav-btn:hover{background:#f5f8f3;color:var(--green)}.nav-btn.active{background:var(--green-light);color:var(--green-dark)}
+    .nav-icon{width:21px;text-align:center;font-size:1rem}.main-content{min-width:0}
+    .page-heading{margin-bottom:22px}.page-heading h1{font-family:'Manrope',sans-serif;font-size:clamp(1.45rem,3vw,1.9rem);color:var(--green-dark);margin-bottom:5px}
+    .page-heading p{color:var(--muted);font-size:.9rem}.section{display:none}.section.active{display:block}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+    .stat-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+    .stat-label{color:var(--muted);font-size:.78rem;font-weight:600;margin-bottom:9px}
+    .stat-number{font-family:'Manrope',sans-serif;font-size:1.8rem;font-weight:800;color:var(--green-dark)}
+    .stat-note{color:var(--muted);font-size:.72rem;margin-top:5px}
+    .panel{background:#fff;border:1px solid var(--border);border-radius:13px;padding:21px;margin-bottom:18px;box-shadow:var(--shadow)}
+    .panel-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+    .panel-header h2{color:var(--green-dark);font-family:'Manrope',sans-serif;font-size:1.05rem}
+    .panel-header p{color:var(--muted);font-size:.8rem;margin-top:3px}
+    .primary-btn,.secondary-btn,.danger-btn,.small-btn{border:0;border-radius:8px;padding:10px 14px;font-size:.82rem;font-weight:700;transition:.2s ease}
+    .primary-btn{background:var(--green);color:#fff}.primary-btn:hover{background:var(--green-dark)}
+    .secondary-btn{background:var(--green-light);color:var(--green-dark)}.secondary-btn:hover{background:#d9eadb}
+    .danger-btn{background:var(--red-light);color:var(--red)}.danger-btn:hover{background:#fee2e2}
+    .small-btn{padding:7px 10px;background:#f1f5ef;color:var(--green-dark);margin:2px}
+    .small-btn.danger{background:var(--red-light);color:var(--red)}
+    .search-field{width:100%;max-width:380px;min-height:42px;border:1px solid var(--border);border-radius:8px;padding:10px 12px;outline:none;color:var(--text);background:#fff}
+    .search-field:focus,.form-control:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(20,92,54,.08)}
+    .table-wrap{overflow-x:auto;width:100%}table{width:100%;border-collapse:collapse;min-width:650px}
+    th,td{text-align:left;padding:13px 11px;border-bottom:1px solid #edf0eb;font-size:.82rem;vertical-align:middle}
+    th{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;font-weight:700;background:#fafbf8}td{color:var(--text)}
+    .status{display:inline-block;padding:5px 9px;border-radius:30px;font-size:.7rem;font-weight:700;text-transform:capitalize}
+    .status.published,.status.active{background:#e8f6eb;color:#176337}.status.draft,.status.inactive{background:#f1f2f0;color:#59645b}
+    .status.suspended{background:var(--yellow-light);color:var(--yellow)}
+    .empty-state{text-align:center;padding:35px 15px;color:var(--muted);font-size:.88rem}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .form-field{display:flex;flex-direction:column;gap:6px}.form-field.full{grid-column:1/-1}
+    .form-field label{font-size:.78rem;font-weight:700;color:#46564a}
+    .form-control{width:100%;min-height:42px;border:1px solid var(--border);border-radius:8px;padding:10px 11px;background:#fff;outline:none;color:var(--text);font-size:.86rem}
+    textarea.form-control{min-height:95px;resize:vertical}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:15px}
+    .category-list,.specialty-list,.service-list,.plan-list{display:grid;gap:10px}
+    .management-item{border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .management-item h3{color:var(--green-dark);font-size:.9rem;margin-bottom:4px}
+    .management-item p{color:var(--muted);font-size:.78rem;line-height:1.45}
+    .item-actions{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0}
+    .notice{background:#f5f8f3;border:1px solid var(--border);color:#526157;border-radius:9px;padding:12px 14px;font-size:.8rem;line-height:1.5;margin-bottom:16px}
+    .modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(13,34,21,.55);padding:20px;overflow-y:auto;align-items:flex-start;justify-content:center}
+    .modal.open{display:flex}.modal-card{width:min(650px,100%);background:#fff;border-radius:14px;padding:23px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+    .modal-header h2{color:var(--green-dark);font-family:'Manrope',sans-serif;font-size:1.15rem}
+    .close-modal{border:0;background:#f1f4ef;border-radius:50%;width:34px;height:34px;color:var(--text);font-size:1.1rem}
+    .toast{position:fixed;bottom:22px;right:22px;z-index:200;max-width:min(420px,calc(100% - 32px));padding:13px 17px;border-radius:9px;background:var(--green-dark);color:#fff;font-size:.85rem;box-shadow:var(--shadow);display:none;line-height:1.45}
+    .toast.error{background:#991b1b}.loading{color:var(--muted);font-size:.85rem;padding:20px 0}
+    .access-error{display:none;max-width:500px;margin:12vh auto;padding:30px;background:#fff;border:1px solid var(--border);border-radius:14px;text-align:center}
+    .access-error h1{color:var(--green-dark);margin-bottom:10px;font-family:'Manrope',sans-serif}
+    .access-error p{color:var(--muted);line-height:1.5;margin-bottom:18px}.footer{text-align:center;padding:20px;color:var(--muted);font-size:.75rem}
+    .plan-price-line{font-weight:700;color:var(--green-dark);margin-top:5px}.plan-benefits{white-space:pre-line;max-width:520px}
+    @media(max-width:1050px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){
+      .topbar{padding:0 4%}.admin-identity{display:none}
+      .layout{grid-template-columns:1fr;width:94%;margin-top:16px}
+      .sidebar{position:static;padding:8px;display:flex;overflow-x:auto;gap:5px}
+      .sidebar-title{display:none}.nav-btn{width:auto;white-space:nowrap;margin:0;padding:10px 12px}.nav-icon{display:none}
+      .panel{padding:15px}.panel-header{align-items:flex-start;flex-direction:column}
+      .form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}
+      .management-item{align-items:flex-start;flex-direction:column}.item-actions{justify-content:flex-start}
+    }
+    @media(max-width:430px){.stats-grid{grid-template-columns:1fr 1fr;gap:9px}.stat-card{padding:13px}
+      .stat-number{font-size:1.45rem}.brand{font-size:1rem}.brand img{width:34px;height:34px}.logout-btn{padding:8px 10px}}
+  </style>
+</head>
+<body>
+  <div id="access-error" class="access-error">
+    <h1>Acesso não autorizado</h1><p>Esta área é exclusiva para administradores do BEMVIVER.</p>
+    <a href="login.html" class="primary-btn" style="display:inline-block;text-decoration:none;">Voltar ao login</a>
+  </div>
+
+  <div id="admin-app" style="display:none;">
+    <header class="topbar">
+      <a href="../index.html" class="brand"><img src="../assets/logo.png" alt="BEMVIVER"><span>BEMVIVER</span></a>
+      <div class="topbar-right"><span class="admin-identity" id="admin-email">Administrador</span><button class="logout-btn" id="logout-btn" type="button">Sair da conta</button></div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">Administração</div>
+        <button class="nav-btn active" data-section="dashboard"><span class="nav-icon">▦</span> Visão geral</button>
+        <button class="nav-btn" data-section="professionals"><span class="nav-icon">♙</span> Profissionais</button>
+        <button class="nav-btn" data-section="categories"><span class="nav-icon">▤</span> Categorias</button>
+        <button class="nav-btn" data-section="specialties"><span class="nav-icon">☷</span> Especialidades</button>
+        <button class="nav-btn" data-section="services"><span class="nav-icon">◇</span> Serviços e preços</button>
+        <button class="nav-btn" data-section="plans"><span class="nav-icon">▣</span> Planos e assinaturas</button>
+        <button class="nav-btn" data-section="about"><span class="nav-icon">✎</span> Seção Sobre</button>
+      </aside>
+
+      <main class="main-content">
+        <section class="section active" id="section-dashboard">
+          <div class="page-heading"><h1>Visão geral</h1><p>Bem-vindo ao painel administrativo do BEMVIVER.</p></div>
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-label">Total de usuários</div><div class="stat-number" id="stat-users">—</div><div class="stat-note">Contas cadastradas</div></div>
+            <div class="stat-card"><div class="stat-label">Profissionais</div><div class="stat-number" id="stat-professionals">—</div><div class="stat-note">Perfis profissionais</div></div>
+            <div class="stat-card"><div class="stat-label">Anúncios publicados</div><div class="stat-number" id="stat-published">—</div><div class="stat-note">Visíveis ao público</div></div>
+            <div class="stat-card"><div class="stat-label">Categorias ativas</div><div class="stat-number" id="stat-categories">—</div><div class="stat-note">No catálogo BEMVIVER</div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div><h2>Resumo da plataforma</h2><p>Indicadores atualizados a partir do banco de dados.</p></div><button class="secondary-btn" id="refresh-dashboard" type="button">Atualizar dados</button></div>
+            <div id="dashboard-summary" class="loading">Carregando informações...</div>
+          </div>
+          <div class="notice">Este painel utiliza as permissões administrativas configuradas no Supabase. As alterações são gravadas diretamente no banco de dados.</div>
+        </section>
+
+        <section class="section" id="section-professionals">
+          <div class="page-heading"><h1>Profissionais</h1><p>Consulte, edite, suspenda e modere os anúncios cadastrados.</p></div>
+          <div class="panel">
+            <div class="panel-header"><div><h2>Todos os profissionais</h2><p id="professional-count">Carregando cadastros...</p></div><input type="search" class="search-field" id="professional-search" placeholder="Buscar por nome ou cidade..."></div>
+            <div class="table-wrap"><table><thead><tr><th>Profissional</th><th>Cidade / Estado</th><th>Categoria</th><th>Status</th><th>Ações</th></tr></thead><tbody id="professionals-table"><tr><td colspan="5" class="empty-state">Carregando...</td></tr></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="section" id="section-categories">
+          <div class="page-heading"><h1>Categorias</h1><p>Gerencie os grupos principais de terapias do BEMVIVER.</p></div>
+          <div class="panel"><div class="panel-header"><div><h2>Cadastro de categoria</h2><p>Crie novas categorias ou atualize as existentes.</p></div></div>
+            <form id="category-form"><input type="hidden" id="category-id">
+              <div class="form-grid">
+                <div class="form-field"><label for="category-name">Nome da categoria *</label><input class="form-control" id="category-name" required maxlength="100"></div>
+                <div class="form-field"><label for="category-order">Ordem de exibição</label><input class="form-control" id="category-order" type="number" min="0" value="0"></div>
+                <div class="form-field full"><label for="category-description">Descrição</label><textarea class="form-control" id="category-description"></textarea></div>
+                <div class="form-field"><label for="category-active">Situação</label><select class="form-control" id="category-active"><option value="true">Ativa</option><option value="false">Inativa</option></select></div>
+              </div>
+              <div class="form-actions"><button type="button" class="secondary-btn" id="category-cancel" style="display:none;">Cancelar edição</button><button type="submit" class="primary-btn" id="category-submit">Cadastrar categoria</button></div>
+            </form>
+          </div>
+          <div class="panel"><div class="panel-header"><div><h2>Categorias cadastradas</h2><p>As categorias inativas não aparecem nas consultas públicas.</p></div></div><div class="category-list" id="categories-list"><div class="loading">Carregando categorias...</div></div></div>
+        </section>
+
+        <section class="section" id="section-specialties">
+          <div class="page-heading"><h1>Especialidades</h1><p>Organize as especialidades disponíveis em cada categoria.</p></div>
+          <div class="panel"><div class="panel-header"><div><h2>Cadastro de especialidade</h2><p>Vincule cada especialidade à sua categoria.</p></div></div>
+            <form id="specialty-form"><input type="hidden" id="specialty-id">
+              <div class="form-grid">
+                <div class="form-field"><label for="specialty-category">Categoria *</label><select class="form-control" id="specialty-category" required><option value="">Selecione uma categoria</option></select></div>
+                <div class="form-field"><label for="specialty-name">Nome da especialidade *</label><input class="form-control" id="specialty-name" required maxlength="120"></div>
+                <div class="form-field full"><label for="specialty-description">Descrição</label><textarea class="form-control" id="specialty-description"></textarea></div>
+                <div class="form-field"><label for="specialty-order">Ordem de exibição</label><input class="form-control" id="specialty-order" type="number" min="0" value="0"></div>
+                <div class="form-field"><label for="specialty-active">Situação</label><select class="form-control" id="specialty-active"><option value="true">Ativa</option><option value="false">Inativa</option></select></div>
+              </div>
+              <div class="form-actions"><button type="button" class="secondary-btn" id="specialty-cancel" style="display:none;">Cancelar edição</button><button type="submit" class="primary-btn" id="specialty-submit">Cadastrar especialidade</button></div>
+            </form>
+          </div>
+          <div class="panel"><div class="panel-header"><div><h2>Especialidades cadastradas</h2><p>Gerencie as opções disponíveis no catálogo.</p></div></div><div class="specialty-list" id="specialties-list"><div class="loading">Carregando especialidades...</div></div></div>
+        </section>
+
+        <section class="section" id="section-services">
+          <div class="page-heading"><h1>Serviços e preços</h1><p>Consulte e edite os serviços oferecidos pelos profissionais.</p></div>
+          <div class="notice">Nesta versão, o administrador pode editar e excluir serviços existentes. O cadastro de novos serviços continua sendo feito pelo próprio profissional.</div>
+          <div class="panel"><div class="panel-header"><div><h2>Serviços cadastrados</h2><p id="service-count">Carregando serviços...</p></div><input type="search" class="search-field" id="service-search" placeholder="Buscar serviço..."></div>
+            <div class="table-wrap"><table><thead><tr><th>Serviço</th><th>Profissional</th><th>Preço</th><th>Duração</th><th>Ações</th></tr></thead><tbody id="services-table"><tr><td colspan="5" class="empty-state">Carregando...</td></tr></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- PLANOS E ASSINATURAS -->
+        <section class="section" id="section-plans">
+          <div class="page-heading"><h1>Planos e assinaturas</h1><p>Gerencie os planos oferecidos aos profissionais do BEMVIVER.</p></div>
+          <div class="notice">Estes valores são os preços dos planos da plataforma, não os preços dos atendimentos dos profissionais. Planos com assinaturas vinculadas não podem ser excluídos; nesses casos, utilize a opção desativar.</div>
+          <div class="panel">
+            <div class="panel-header"><div><h2 id="plan-form-title">Cadastrar novo plano</h2><p>Defina preços mensal e anual, benefícios e destaque.</p></div></div>
+            <form id="plan-form">
+              <input type="hidden" id="plan-id">
+              <div class="form-grid">
+                <div class="form-field"><label for="plan-code">Identificador *</label><input class="form-control" id="plan-code" required maxlength="60" placeholder="ex.: premium"></div>
+                <div class="form-field"><label for="plan-name">Nome do plano *</label><input class="form-control" id="plan-name" required maxlength="100" placeholder="Ex.: Combo Premium"></div>
+                <div class="form-field full"><label for="plan-description">Descrição</label><textarea class="form-control" id="plan-description" maxlength="500"></textarea></div>
+                <div class="form-field"><label for="plan-monthly">Preço mensal (R$)</label><input class="form-control" id="plan-monthly" type="number" min="0" step="0.01" placeholder="24,90"></div>
+                <div class="form-field"><label for="plan-annual">Preço anual (R$)</label><input class="form-control" id="plan-annual" type="number" min="0" step="0.01" placeholder="Deixe vazio se não oferecer"></div>
+                <div class="form-field"><label for="plan-badge">Selo / destaque</label><input class="form-control" id="plan-badge" maxlength="80" placeholder="Ex.: Mais popular"></div>
+                <div class="form-field"><label for="plan-trial">Dias de teste grátis</label><input class="form-control" id="plan-trial" type="number" min="0" step="1" value="0"></div>
+                <div class="form-field"><label for="plan-order">Ordem de exibição</label><input class="form-control" id="plan-order" type="number" min="0" step="1" value="0"></div>
+                <div class="form-field"><label for="plan-active">Situação</label><select class="form-control" id="plan-active"><option value="true">Ativo</option><option value="false">Inativo</option></select></div>
+                <div class="form-field full"><label for="plan-benefits">Benefícios (um por linha)</label><textarea class="form-control" id="plan-benefits" placeholder="Perfil profissional&#10;Galeria de fotos&#10;Contato pelo WhatsApp"></textarea></div>
+              </div>
+              <div class="form-actions"><button type="button" class="secondary-btn" id="plan-cancel" style="display:none;">Cancelar edição</button><button type="submit" class="primary-btn" id="plan-submit">Cadastrar plano</button></div>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div><h2>Planos cadastrados</h2><p id="plan-count">Carregando planos...</p></div><button type="button" class="secondary-btn" id="refresh-plans">Atualizar lista</button></div>
+            <div class="plan-list" id="plans-list"><div class="loading">Carregando planos...</div></div>
+          </div>
+        </section>
+
+        <section class="section" id="section-about">
+          <div class="page-heading"><h1>Seção Sobre</h1><p>Edite o título e o texto exibidos na seção Sobre da página inicial.</p></div>
+          <div class="panel">
+            <div class="panel-header"><div><h2>Conteúdo da página inicial</h2><p>As alterações serão exibidas publicamente na homepage.</p></div></div>
+            <form id="about-form">
+              <div class="form-grid">
+                <div class="form-field full"><label for="about-title-input">Título *</label><input class="form-control" id="about-title-input" maxlength="120" required></div>
+                <div class="form-field full"><label for="about-text-input">Texto *</label><textarea class="form-control" id="about-text-input" rows="7" required></textarea></div>
+              </div>
+              <div class="form-actions"><button type="submit" class="primary-btn" id="about-save">Salvar seção Sobre</button></div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+    <footer class="footer">© <span id="year"></span> BEMVIVER — Painel administrativo.</footer>
+  </div>
+
+  <!-- MODAL DE EDIÇÃO DO PROFISSIONAL -->
+  <div class="modal" id="professional-modal"><div class="modal-card">
+    <div class="modal-header"><h2>Editar profissional</h2><button class="close-modal" type="button" data-close="professional-modal">×</button></div>
+    <form id="professional-form"><input type="hidden" id="edit-professional-id">
+      <div class="form-grid">
+        <div class="form-field full"><label for="edit-business-name">Nome profissional *</label><input class="form-control" id="edit-business-name" required></div>
+        <div class="form-field"><label for="edit-category">Categoria</label><input class="form-control" id="edit-category"></div>
+        <div class="form-field"><label for="edit-city">Cidade</label><input class="form-control" id="edit-city"></div>
+        <div class="form-field"><label for="edit-state">Estado</label><input class="form-control" id="edit-state" maxlength="2"></div>
+        <div class="form-field"><label for="edit-service-mode">Modalidade</label><select class="form-control" id="edit-service-mode"><option value="domicile">Domicílio</option><option value="clinic">Clínica</option><option value="both">Ambos</option></select></div>
+        <div class="form-field"><label for="edit-whatsapp">WhatsApp</label><input class="form-control" id="edit-whatsapp"></div>
+        <div class="form-field"><label for="edit-status">Status do anúncio</label><select class="form-control" id="edit-status"><option value="published">Publicado</option><option value="draft">Rascunho</option><option value="suspended">Suspenso</option></select></div>
+        <div class="form-field"><label for="edit-street">Rua</label><input class="form-control" id="edit-street"></div>
+        <div class="form-field"><label for="edit-address-number">Número</label><input class="form-control" id="edit-address-number"></div>
+        <div class="form-field"><label for="edit-neighborhood">Bairro</label><input class="form-control" id="edit-neighborhood"></div>
+        <div class="form-field"><label for="edit-postal-code">CEP</label><input class="form-control" id="edit-postal-code"></div>
+        <div class="form-field full"><label for="edit-bio">Descrição do anúncio</label><textarea class="form-control" id="edit-bio"></textarea></div>
+        <div class="form-field full"><label for="edit-values">Informações de valores</label><textarea class="form-control" id="edit-values"></textarea></div>
+      </div>
+      <div class="form-actions"><button type="button" class="secondary-btn" data-close="professional-modal">Cancelar</button><button type="submit" class="primary-btn" id="professional-save">Salvar alterações</button></div>
+    </form>
+  </div></div>
+
+  <!-- MODAL DE EDIÇÃO DO SERVIÇO -->
+  <div class="modal" id="service-modal"><div class="modal-card">
+    <div class="modal-header"><h2>Editar serviço</h2><button class="close-modal" type="button" data-close="service-modal">×</button></div>
+    <form id="service-form"><input type="hidden" id="edit-service-id">
+      <div class="form-grid">
+        <div class="form-field full"><label for="edit-service-name">Nome do serviço *</label><input class="form-control" id="edit-service-name" required></div>
+        <div class="form-field full"><label for="edit-service-description">Descrição</label><textarea class="form-control" id="edit-service-description"></textarea></div>
+        <div class="form-field"><label for="edit-service-price">Preço (R$)</label><input class="form-control" id="edit-service-price" type="number" min="0" step="0.01"></div>
+        <div class="form-field"><label for="edit-service-duration">Duração (minutos)</label><input class="form-control" id="edit-service-duration" type="number" min="0"></div>
+      </div>
+      <div class="form-actions"><button type="button" class="secondary-btn" data-close="service-modal">Cancelar</button><button type="submit" class="primary-btn" id="service-save">Salvar alterações</button></div>
+    </form>
+  </div></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { supabase } from "../js/supabase.js";
+    const $ = id => document.getElementById(id);
+    const state = {user:null,profiles:[],professionals:[],categories:[],specialties:[],services:[],plans:[]};
+    let toastTimer;
+
+    function escapeHtml(value){
+      return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
+    }
+    function showToast(message,error=false){
+      const toast=$("toast");toast.textContent=message;toast.className=error?"toast error":"toast";toast.style.display="block";
+      clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.style.display="none",4500);
+    }
+    function formatPrice(value){
+      if(value===null||value===undefined||value==="")return "Não informado";
+      return Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+    }
+    function statusLabel(status){return ({published:"Publicado",draft:"Rascunho",suspended:"Suspenso"}[status]||status||"Não informado");}
+    function openModal(id){$(id).classList.add("open");}
+    function closeModal(id){$(id).classList.remove("open");}
+    function showAccessError(){$("admin-app").style.display="none";$("access-error").style.display="block";}
+
+    async function verifyAdmin(){
+      const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
+      if(sessionError||!sessionData.session){window.location.replace("login.html");return false;}
+      state.user=sessionData.session.user;
+      const {data:profile,error}=await supabase.from("profiles").select("role").eq("id",state.user.id).single();
+      if(error||!profile||profile.role!=="admin"){showAccessError();return false;}
+      $("admin-email").textContent=state.user.email||"Administrador";$("admin-app").style.display="block";return true;
+    }
+    function setSection(name){
+      document.querySelectorAll(".section").forEach(section=>section.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(button=>button.classList.toggle("active",button.dataset.section===name));
+      $("section-"+name).classList.add("active");
+      if(name==="plans")loadPlans().catch(error=>{console.error(error);showToast("Erro ao carregar planos: "+error.message,true);});
+      if(name==="about")loadAboutSettings().catch(error=>{console.error(error);showToast("Erro ao carregar a seção Sobre: "+error.message,true);});
+    }
+
+    async function loadDashboard(){
+      const [profilesResult,professionalsResult,categoriesResult]=await Promise.all([
+        supabase.from("profiles").select("id, role"),
+        supabase.from("professional_profiles").select("id, status"),
+        supabase.from("service_categories").select("id, is_active")
+      ]);
+      if(profilesResult.error)throw profilesResult.error;if(professionalsResult.error)throw professionalsResult.error;if(categoriesResult.error)throw categoriesResult.error;
+      state.profiles=profilesResult.data||[];state.professionals=professionalsResult.data||[];state.categories=categoriesResult.data||[];
+      const users=state.profiles.length,clients=state.profiles.filter(p=>p.role==="client").length;
+      const professionals=state.professionals.length,published=state.professionals.filter(p=>p.status==="published").length;
+      const pending=state.professionals.filter(p=>p.status==="draft").length,suspended=state.professionals.filter(p=>p.status==="suspended").length;
+      const activeCategories=state.categories.filter(c=>c.is_active).length;
+      $("stat-users").textContent=users;$("stat-professionals").textContent=professionals;$("stat-published").textContent=published;$("stat-categories").textContent=activeCategories;
+      $("dashboard-summary").innerHTML=`<div class="form-grid">
+        <div><strong>${clients}</strong><p style="color:var(--muted);font-size:.8rem;margin-top:4px;">Clientes cadastrados</p></div>
+        <div><strong>${published}</strong><p style="color:var(--muted);font-size:.8rem;margin-top:4px;">Anúncios publicados</p></div>
+        <div><strong>${pending}</strong><p style="color:var(--muted);font-size:.8rem;margin-top:4px;">Anúncios em rascunho</p></div>
+        <div><strong>${suspended}</strong><p style="color:var(--muted);font-size:.8rem;margin-top:4px;">Anúncios suspensos</p></div></div>`;
+    }
+    async function loadProfessionals(){
+      const {data,error}=await supabase.from("professional_profiles").select("id,business_name,category,city,state,status,whatsapp,service_mode,bio,values_text,street,address_number,neighborhood,postal_code").order("created_at",{ascending:false});
+      if(error)throw error;state.professionals=data||[];renderProfessionals();
+    }
+    function renderProfessionals(){
+      const query=$("professional-search").value.trim().toLowerCase();
+      const filtered=state.professionals.filter(p=>[p.business_name,p.city,p.state,p.category].join(" ").toLowerCase().includes(query));
+      $("professional-count").textContent=`${filtered.length} profissional(is) encontrado(s)`;
+      if(!filtered.length){$("professionals-table").innerHTML='<tr><td colspan="5" class="empty-state">Nenhum profissional encontrado.</td></tr>';return;}
+      $("professionals-table").innerHTML=filtered.map(p=>`<tr><td><strong>${escapeHtml(p.business_name)}</strong></td><td>${escapeHtml(p.city)} / ${escapeHtml(p.state)}</td><td>${escapeHtml(p.category)}</td><td><span class="status ${escapeHtml(p.status)}">${escapeHtml(statusLabel(p.status))}</span></td><td><button class="small-btn" data-action="edit-professional" data-id="${p.id}">Editar</button><button class="small-btn danger" data-action="delete-professional" data-id="${p.id}">Excluir</button></td></tr>`).join("");
+    }
+    function editProfessional(id){
+      const p=state.professionals.find(item=>item.id===id);if(!p)return;
+      $("edit-professional-id").value=p.id;$("edit-business-name").value=p.business_name||"";$("edit-category").value=p.category||"";
+      $("edit-city").value=p.city||"";$("edit-state").value=p.state||"";$("edit-service-mode").value=p.service_mode||"domicile";
+      $("edit-whatsapp").value=p.whatsapp||"";$("edit-status").value=p.status||"draft";$("edit-street").value=p.street||"";
+      $("edit-address-number").value=p.address_number||"";$("edit-neighborhood").value=p.neighborhood||"";$("edit-postal-code").value=p.postal_code||"";
+      $("edit-bio").value=p.bio||"";$("edit-values").value=p.values_text||"";openModal("professional-modal");
+    }
+    async function saveProfessional(event){
+      event.preventDefault();const id=$("edit-professional-id").value,button=$("professional-save");
+      const updates={business_name:$("edit-business-name").value.trim(),category:$("edit-category").value.trim(),city:$("edit-city").value.trim(),state:$("edit-state").value.trim().toUpperCase(),service_mode:$("edit-service-mode").value,whatsapp:$("edit-whatsapp").value.trim()||null,status:$("edit-status").value,street:$("edit-street").value.trim()||null,address_number:$("edit-address-number").value.trim()||null,neighborhood:$("edit-neighborhood").value.trim()||null,postal_code:$("edit-postal-code").value.trim()||null,bio:$("edit-bio").value.trim(),values_text:$("edit-values").value.trim()||null};
+      if(!updates.business_name||!updates.city||!updates.state||!updates.category||!updates.bio){showToast("Preencha nome, categoria, cidade, estado e descrição.",true);return;}
+      button.disabled=true;button.textContent="Salvando...";
+      try{const {error}=await supabase.from("professional_profiles").update(updates).eq("id",id);if(error)throw error;closeModal("professional-modal");showToast("Profissional atualizado com sucesso.");await Promise.all([loadProfessionals(),loadDashboard()]);}
+      catch(error){console.error(error);showToast("Não foi possível atualizar: "+error.message,true);}
+      finally{button.disabled=false;button.textContent="Salvar alterações";}
+    }
+    async function deleteProfessional(id){
+      const p=state.professionals.find(item=>item.id===id);if(!p)return;
+      if(!confirm(`Tem certeza que deseja excluir o anúncio de "${p.business_name}"?\n\nOs registros relacionados serão removidos do banco de dados. Os arquivos físicos do Storage não serão apagados automaticamente.`))return;
+      try{const {error}=await supabase.from("professional_profiles").delete().eq("id",id);if(error)throw error;showToast("Anúncio excluído do banco de dados.");await Promise.all([loadProfessionals(),loadDashboard(),loadServices()]);}
+      catch(error){console.error(error);showToast("Não foi possível excluir: "+error.message,true);}
+    }
+
+    async function loadCategories(){
+      const {data,error}=await supabase.from("service_categories").select("*").order("sort_order").order("name");
+      if(error)throw error;state.categories=data||[];renderCategories();updateCategorySelects();
+    }
+    function renderCategories(){
+      const list=$("categories-list");if(!state.categories.length){list.innerHTML='<div class="empty-state">Nenhuma categoria cadastrada.</div>';return;}
+      list.innerHTML=state.categories.map(c=>`<div class="management-item"><div><h3>${escapeHtml(c.name)}</h3><p>${escapeHtml(c.description||"Sem descrição")}</p><p style="margin-top:5px;"><span class="status ${c.is_active?"active":"inactive"}">${c.is_active?"Ativa":"Inativa"}</span> · Ordem ${c.sort_order}</p></div><div class="item-actions"><button class="small-btn" data-action="edit-category" data-id="${c.id}">Editar</button><button class="small-btn danger" data-action="delete-category" data-id="${c.id}">Excluir</button></div></div>`).join("");
+    }
+    function updateCategorySelects(){
+      const select=$("specialty-category"),previous=select.value;
+      select.innerHTML='<option value="">Selecione uma categoria</option>'+state.categories.map(c=>`<option value="${c.id}" ${!c.is_active?"disabled":""}>${escapeHtml(c.name)}${c.is_active?"":" (inativa)"}</option>`).join("");
+      if(previous)select.value=previous;
+    }
+    function resetCategoryForm(){
+      $("category-form").reset();$("category-id").value="";$("category-order").value="0";$("category-active").value="true";$("category-submit").textContent="Cadastrar categoria";$("category-cancel").style.display="none";
+    }
+    function editCategory(id){
+      const c=state.categories.find(item=>item.id===id);if(!c)return;
+      $("category-id").value=c.id;$("category-name").value=c.name;$("category-description").value=c.description||"";$("category-order").value=c.sort_order;$("category-active").value=String(c.is_active);
+      $("category-submit").textContent="Salvar categoria";$("category-cancel").style.display="inline-block";$("category-name").focus();window.scrollTo({top:0,behavior:"smooth"});
+    }
+    async function saveCategory(event){
+      event.preventDefault();const id=$("category-id").value;
+      const payload={name:$("category-name").value.trim(),description:$("category-description").value.trim()||null,sort_order:Number($("category-order").value||0),is_active:$("category-active").value==="true"};
+      if(!payload.name){showToast("Informe o nome da categoria.",true);return;}const button=$("category-submit");button.disabled=true;
+      try{const result=id?await supabase.from("service_categories").update(payload).eq("id",id):await supabase.from("service_categories").insert(payload);if(result.error)throw result.error;resetCategoryForm();await loadCategories();await loadDashboard();showToast(id?"Categoria atualizada.":"Categoria cadastrada.");}
+      catch(error){console.error(error);showToast("Não foi possível salvar a categoria: "+error.message,true);}finally{button.disabled=false;}
+    }
+    async function deleteCategory(id){
+      const c=state.categories.find(item=>item.id===id);if(!c)return;if(!confirm(`Excluir a categoria "${c.name}"? Categorias com especialidades vinculadas não podem ser excluídas.`))return;
+      try{const {error}=await supabase.from("service_categories").delete().eq("id",id);if(error)throw error;await loadCategories();await loadDashboard();showToast("Categoria excluída.");}
+      catch(error){console.error(error);showToast("Não foi possível excluir. Verifique se existem especialidades vinculadas.",true);}
+    }
+
+    async function loadSpecialties(){
+      const {data,error}=await supabase.from("service_specialties").select("*").order("sort_order").order("name");
+      if(error)throw error;state.specialties=data||[];renderSpecialties();
+    }
+    function renderSpecialties(){
+      const list=$("specialties-list");if(!state.specialties.length){list.innerHTML='<div class="empty-state">Nenhuma especialidade cadastrada.</div>';return;}
+      const categoryMap=new Map(state.categories.map(c=>[c.id,c.name]));
+      list.innerHTML=state.specialties.map(s=>`<div class="management-item"><div><h3>${escapeHtml(s.name)}</h3><p>${escapeHtml(categoryMap.get(s.category_id)||"Categoria não encontrada")}</p><p>${escapeHtml(s.description||"Sem descrição")}</p><p style="margin-top:5px;"><span class="status ${s.is_active?"active":"inactive"}">${s.is_active?"Ativa":"Inativa"}</span> · Ordem ${s.sort_order}</p></div><div class="item-actions"><button class="small-btn" data-action="edit-specialty" data-id="${s.id}">Editar</button><button class="small-btn danger" data-action="delete-specialty" data-id="${s.id}">Excluir</button></div></div>`).join("");
+    }
+    function resetSpecialtyForm(){
+      $("specialty-form").reset();$("specialty-id").value="";$("specialty-order").value="0";$("specialty-active").value="true";$("specialty-submit").textContent="Cadastrar especialidade";$("specialty-cancel").style.display="none";
+    }
+    function editSpecialty(id){
+      const s=state.specialties.find(item=>item.id===id);if(!s)return;
+      $("specialty-id").value=s.id;$("specialty-category").value=s.category_id;$("specialty-name").value=s.name;$("specialty-description").value=s.description||"";$("specialty-order").value=s.sort_order;$("specialty-active").value=String(s.is_active);
+      $("specialty-submit").textContent="Salvar especialidade";$("specialty-cancel").style.display="inline-block";$("specialty-name").focus();window.scrollTo({top:0,behavior:"smooth"});
+    }
+    async function saveSpecialty(event){
+      event.preventDefault();const id=$("specialty-id").value;
+      const payload={category_id:$("specialty-category").value,name:$("specialty-name").value.trim(),description:$("specialty-description").value.trim()||null,sort_order:Number($("specialty-order").value||0),is_active:$("specialty-active").value==="true"};
+      if(!payload.category_id||!payload.name){showToast("Selecione a categoria e informe o nome.",true);return;}const button=$("specialty-submit");button.disabled=true;
+      try{const result=id?await supabase.from("service_specialties").update(payload).eq("id",id):await supabase.from("service_specialties").insert(payload);if(result.error)throw result.error;resetSpecialtyForm();await loadSpecialties();showToast(id?"Especialidade atualizada.":"Especialidade cadastrada.");}
+      catch(error){console.error(error);showToast("Não foi possível salvar a especialidade: "+error.message,true);}finally{button.disabled=false;}
+    }
+    async function deleteSpecialty(id){
+      const s=state.specialties.find(item=>item.id===id);if(!s)return;if(!confirm(`Excluir a especialidade "${s.name}"?`))return;
+      try{const {error}=await supabase.from("service_specialties").delete().eq("id",id);if(error)throw error;await loadSpecialties();showToast("Especialidade excluída.");}
+      catch(error){console.error(error);showToast("Não foi possível excluir: "+error.message,true);}
+    }
+
+    async function loadServices(){
+      const {data,error}=await supabase.from("professional_services").select("id,professional_id,name,description,price,duration_minutes").order("name");
+      if(error)throw error;state.services=data||[];renderServices();
+    }
+    function renderServices(){
+      const query=$("service-search").value.trim().toLowerCase(),professionalMap=new Map(state.professionals.map(p=>[p.id,p.business_name]));
+      const filtered=state.services.filter(s=>(s.name||"").toLowerCase().includes(query)||(professionalMap.get(s.professional_id)||"").toLowerCase().includes(query));
+      $("service-count").textContent=`${filtered.length} serviço(s) encontrado(s)`;
+      if(!filtered.length){$("services-table").innerHTML='<tr><td colspan="5" class="empty-state">Nenhum serviço encontrado.</td></tr>';return;}
+      $("services-table").innerHTML=filtered.map(s=>`<tr><td><strong>${escapeHtml(s.name)}</strong></td><td>${escapeHtml(professionalMap.get(s.professional_id)||"Profissional")}</td><td>${formatPrice(s.price)}</td><td>${s.duration_minutes?`${s.duration_minutes} min`:"Não informada"}</td><td><button class="small-btn" data-action="edit-service" data-id="${s.id}">Editar</button><button class="small-btn danger" data-action="delete-service" data-id="${s.id}">Excluir</button></td></tr>`).join("");
+    }
+    function editService(id){
+      const s=state.services.find(item=>item.id===id);if(!s)return;
+      $("edit-service-id").value=s.id;$("edit-service-name").value=s.name||"";$("edit-service-description").value=s.description||"";$("edit-service-price").value=s.price??"";$("edit-service-duration").value=s.duration_minutes??"";openModal("service-modal");
+    }
+    async function saveService(event){
+      event.preventDefault();const id=$("edit-service-id").value,rawPrice=$("edit-service-price").value,rawDuration=$("edit-service-duration").value;
+      const payload={name:$("edit-service-name").value.trim(),description:$("edit-service-description").value.trim()||null,price:rawPrice===""?null:Number(rawPrice),duration_minutes:rawDuration===""?null:Number(rawDuration)};
+      if(!payload.name){showToast("Informe o nome do serviço.",true);return;}
+      if(payload.price!==null&&(!Number.isFinite(payload.price)||payload.price<0)){showToast("Informe um preço válido.",true);return;}
+      if(payload.duration_minutes!==null&&(!Number.isInteger(payload.duration_minutes)||payload.duration_minutes<0)){showToast("Informe uma duração válida.",true);return;}
+      const button=$("service-save");button.disabled=true;
+      try{const {error}=await supabase.from("professional_services").update(payload).eq("id",id);if(error)throw error;closeModal("service-modal");await loadServices();showToast("Serviço atualizado.");}
+      catch(error){console.error(error);showToast("Não foi possível atualizar o serviço: "+error.message,true);}finally{button.disabled=false;}
+    }
+    async function deleteService(id){
+      const s=state.services.find(item=>item.id===id);if(!s)return;if(!confirm(`Excluir o serviço "${s.name}"?`))return;
+      try{const {error}=await supabase.from("professional_services").delete().eq("id",id);if(error)throw error;await loadServices();showToast("Serviço excluído.");}
+      catch(error){console.error(error);showToast("Não foi possível excluir: "+error.message,true);}
+    }
+
+    // GERENCIAMENTO DOS PLANOS DA PLATAFORMA
+    async function loadPlans(){
+      const {data,error}=await supabase.from("subscription_plans").select("*").order("display_order",{ascending:true}).order("name");
+      if(error)throw error;state.plans=data||[];renderPlans();
+    }
+    function renderPlans(){
+      const list=$("plans-list");$("plan-count").textContent=`${state.plans.length} plano(s) cadastrado(s)`;
+      if(!state.plans.length){list.innerHTML='<div class="empty-state">Nenhum plano cadastrado.</div>';return;}
+      list.innerHTML=state.plans.map(plan=>{
+        const benefits=Array.isArray(plan.benefits)?plan.benefits.join("\n"):"";
+        return `<div class="management-item"><div style="min-width:0;flex:1">
+          <h3>${escapeHtml(plan.name)} <span class="status ${plan.is_active?"active":"inactive"}">${plan.is_active?"Ativo":"Inativo"}</span></h3>
+          <p>${escapeHtml(plan.description||"Sem descrição")}</p>
+          <p class="plan-price-line">Mensal: ${formatPrice(plan.monthly_price)} · Anual: ${formatPrice(plan.annual_price)}</p>
+          <p>Identificador: ${escapeHtml(plan.code)} · Teste grátis: ${Number(plan.trial_days)||0} dia(s) · Ordem: ${Number(plan.display_order)||0}</p>
+          ${plan.badge?`<p>Destaque: ${escapeHtml(plan.badge)}</p>`:""}
+          <p class="plan-benefits">${escapeHtml(benefits||"Sem benefícios cadastrados")}</p>
+        </div><div class="item-actions">
+          <button class="small-btn" data-action="edit-plan" data-id="${plan.id}">Editar</button>
+          <button class="small-btn" data-action="toggle-plan" data-id="${plan.id}">${plan.is_active?"Desativar":"Ativar"}</button>
+          <button class="small-btn danger" data-action="delete-plan" data-id="${plan.id}">Excluir</button>
+        </div></div>`;
+      }).join("");
+    }
+    function resetPlanForm(){
+      $("plan-form").reset();$("plan-id").value="";$("plan-trial").value="0";$("plan-order").value="0";$("plan-active").value="true";
+      $("plan-form-title").textContent="Cadastrar novo plano";$("plan-submit").textContent="Cadastrar plano";$("plan-cancel").style.display="none";
+    }
+    function editPlan(id){
+      const p=state.plans.find(item=>item.id===id);if(!p)return;
+      $("plan-id").value=p.id;$("plan-code").value=p.code||"";$("plan-name").value=p.name||"";$("plan-description").value=p.description||"";
+      $("plan-monthly").value=p.monthly_price??"";$("plan-annual").value=p.annual_price??"";$("plan-badge").value=p.badge||"";
+      $("plan-trial").value=p.trial_days??0;$("plan-order").value=p.display_order??0;$("plan-active").value=String(p.is_active);
+      $("plan-benefits").value=Array.isArray(p.benefits)?p.benefits.join("\n"):"";
+      $("plan-form-title").textContent="Editar plano";$("plan-submit").textContent="Salvar alterações";$("plan-cancel").style.display="inline-block";
+      $("plan-name").focus();window.scrollTo({top:0,behavior:"smooth"});
+    }
+    async function savePlan(event){
+      event.preventDefault();const id=$("plan-id").value,button=$("plan-submit");
+      const code=$("plan-code").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9-]+/g,"-").replace(/^-+|-+$/g,"");
+      const monthlyRaw=$("plan-monthly").value,annualRaw=$("plan-annual").value;
+      const benefits=$("plan-benefits").value.split(/\r?\n/).map(item=>item.trim()).filter(Boolean);
+      const trialDays=Number($("plan-trial").value||0),displayOrder=Number($("plan-order").value||0);
+      const payload={code,name:$("plan-name").value.trim(),description:$("plan-description").value.trim(),monthly_price:monthlyRaw===""?null:Number(monthlyRaw),annual_price:annualRaw===""?null:Number(annualRaw),benefits,badge:$("plan-badge").value.trim()||null,trial_days:trialDays,is_active:$("plan-active").value==="true",display_order:displayOrder};
+      if(!payload.code||!payload.name){showToast("Informe o identificador e o nome do plano.",true);return;}
+      if(payload.monthly_price===null&&payload.annual_price===null){showToast("Informe ao menos um preço: mensal ou anual.",true);return;}
+      if([payload.monthly_price,payload.annual_price].some(value=>value!==null&&(!Number.isFinite(value)||value<0))){showToast("Informe preços válidos e não negativos.",true);return;}
+      if(!Number.isInteger(trialDays)||trialDays<0||!Number.isInteger(displayOrder)||displayOrder<0){showToast("Dias grátis e ordem devem ser números inteiros iguais ou maiores que zero.",true);return;}
+      button.disabled=true;
+      try{
+        const result=id?await supabase.from("subscription_plans").update(payload).eq("id",id):await supabase.from("subscription_plans").insert(payload);
+        if(result.error)throw result.error;resetPlanForm();await loadPlans();showToast(id?"Plano atualizado com sucesso.":"Plano cadastrado com sucesso.");
+      }catch(error){console.error(error);showToast("Não foi possível salvar o plano: "+error.message,true);}
+      finally{button.disabled=false;}
+    }
+    async function togglePlan(id){
+      const p=state.plans.find(item=>item.id===id);if(!p)return;
+      const next=!p.is_active;
+      if(!confirm(`${next?"Ativar":"Desativar"} o plano "${p.name}"?`))return;
+      try{const {error}=await supabase.from("subscription_plans").update({is_active:next}).eq("id",id);if(error)throw error;await loadPlans();showToast(next?"Plano ativado.":"Plano desativado.");}
+      catch(error){console.error(error);showToast("Não foi possível alterar o plano: "+error.message,true);}
+    }
+    async function deletePlan(id){
+      const p=state.plans.find(item=>item.id===id);if(!p)return;
+      if(!confirm(`Excluir definitivamente o plano "${p.name}"?\n\nSe houver alguma assinatura vinculada, o banco impedirá a exclusão. Nesse caso, desative o plano.`))return;
+      try{
+        const {error}=await supabase.from("subscription_plans").delete().eq("id",id);
+        if(error)throw error;await loadPlans();showToast("Plano excluído.");
+      }catch(error){
+        console.error(error);
+        const message=/foreign key|violates.*constraint|23503/i.test(error.message||"")
+          ?"Este plano possui assinatura vinculada e não pode ser excluído. Desative-o para preservar o histórico."
+          :"Não foi possível excluir o plano: "+error.message;
+        showToast(message,true);
+      }
+    }
+
+    async function loadAboutSettings(){
+      const {data,error}=await supabase.from("site_settings").select("setting_value").eq("setting_key","about_section").maybeSingle();
+      if(error)throw error;
+      const content=data?.setting_value||{};
+      $("about-title-input").value=typeof content.title==="string"?content.title:"Sobre a BEMVIVER";
+      $("about-text-input").value=typeof content.text==="string"?content.text:"A BEMVIVER é uma plataforma que aproxima pessoas de profissionais de terapias integrativas e bem-estar. Nosso objetivo é facilitar a descoberta de diferentes formas de cuidado, permitindo conhecer os profissionais, suas especialidades e seus espaços de atendimento antes de entrar em contato.";
+    }
+
+    async function saveAboutSettings(event){
+      event.preventDefault();
+      const button=$("about-save");
+      const title=$("about-title-input").value.trim();
+      const text=$("about-text-input").value.trim();
+      if(!title||!text){showToast("Preencha o título e o texto da seção Sobre.",true);return;}
+      button.disabled=true;button.textContent="Salvando...";
+      try{
+        const {error}=await supabase.from("site_settings").upsert({setting_key:"about_section",setting_value:{title,text},updated_at:new Date().toISOString()},{onConflict:"setting_key"});
+        if(error)throw error;
+        showToast("Seção Sobre atualizada com sucesso.");
+      }catch(error){console.error(error);showToast("Não foi possível salvar a seção Sobre: "+error.message,true);}
+      finally{button.disabled=false;button.textContent="Salvar seção Sobre";}
+    }
+
+    async function loadAll(){
+      try{await loadCategories();await Promise.all([loadDashboard(),loadProfessionals(),loadSpecialties()]);await loadServices();}
+      catch(error){console.error("Erro ao carregar painel:",error);showToast("Erro ao carregar informações: "+error.message,true);}
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(button=>button.addEventListener("click",()=>setSection(button.dataset.section)));
+    $("logout-btn").addEventListener("click",async()=>{const {error}=await supabase.auth.signOut();if(error){showToast("Não foi possível sair: "+error.message,true);return;}window.location.replace("login.html");});
+    $("refresh-dashboard").addEventListener("click",async()=>{try{await loadDashboard();showToast("Indicadores atualizados.");}catch(error){showToast("Erro ao atualizar: "+error.message,true);}});
+    $("professional-search").addEventListener("input",renderProfessionals);$("service-search").addEventListener("input",renderServices);
+    $("category-form").addEventListener("submit",saveCategory);$("specialty-form").addEventListener("submit",saveSpecialty);
+    $("professional-form").addEventListener("submit",saveProfessional);$("service-form").addEventListener("submit",saveService);
+    $("plan-form").addEventListener("submit",savePlan);$("plan-cancel").addEventListener("click",resetPlanForm);
+    $("about-form").addEventListener("submit",saveAboutSettings);
+    $("refresh-plans").addEventListener("click",()=>loadPlans().then(()=>showToast("Lista de planos atualizada.")).catch(error=>showToast("Erro ao atualizar planos: "+error.message,true)));
+    $("category-cancel").addEventListener("click",resetCategoryForm);$("specialty-cancel").addEventListener("click",resetSpecialtyForm);
+
+    document.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>closeModal(button.dataset.close)));
+    document.querySelectorAll(".modal").forEach(modal=>modal.addEventListener("click",event=>{if(event.target===modal)closeModal(modal.id);}));
+    document.addEventListener("click",event=>{
+      const button=event.target.closest("[data-action]");if(!button)return;
+      const id=button.dataset.id,action=button.dataset.action;
+      const actions={
+        "edit-professional":()=>editProfessional(id),"delete-professional":()=>deleteProfessional(id),
+        "edit-category":()=>editCategory(id),"delete-category":()=>deleteCategory(id),
+        "edit-specialty":()=>editSpecialty(id),"delete-specialty":()=>deleteSpecialty(id),
+        "edit-service":()=>editService(id),"delete-service":()=>deleteService(id),
+        "edit-plan":()=>editPlan(id),"toggle-plan":()=>togglePlan(id),"delete-plan":()=>deletePlan(id)
+      };
+      if(actions[action])actions[action]();
+    });
+
+    $("year").textContent=new Date().getFullYear();
+    const authorized=await verifyAdmin();if(authorized)await loadAll();
+  </script>
+</body>
+</html>

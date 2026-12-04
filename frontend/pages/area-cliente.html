@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f8f3">
+  <meta name="description" content="Sua área exclusiva de cliente BEMVIVER.">
+  <title>Minha conta — BEMVIVER</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    .client-area {
+      min-height: 75vh;
+      padding: 55px 20px 70px;
+      background: var(--cream, #fbfaf5);
+    }
+
+    .client-container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .client-welcome {
+      margin-bottom: 30px;
+    }
+
+    .client-welcome h1 {
+      font-family: 'Manrope', sans-serif;
+      color: var(--green-dark, #0c4026);
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      margin-bottom: 8px;
+    }
+
+    .client-welcome p {
+      color: var(--muted, #68766c);
+      line-height: 1.6;
+    }
+
+    .client-account {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding: 22px;
+      margin-bottom: 30px;
+      background: #fff;
+      border: 1px solid var(--border, #dfe7de);
+      border-radius: 14px;
+    }
+
+    .account-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .account-avatar {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--green-light, #e7f1e8);
+      color: var(--green-dark, #0c4026);
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .account-details strong {
+      display: block;
+      color: var(--text, #25352b);
+      margin-bottom: 4px;
+    }
+
+    .account-details span {
+      color: var(--muted, #68766c);
+      font-size: 0.88rem;
+      overflow-wrap: anywhere;
+    }
+
+    .account-role {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 9px;
+      border-radius: 20px;
+      background: var(--green-light, #e7f1e8);
+      color: var(--green-dark, #0c4026);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .logout-button {
+      min-height: 40px;
+      padding: 9px 16px;
+      border: 1px solid var(--border, #dfe7de);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--green-dark, #0c4026);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .logout-button:hover {
+      background: var(--green-soft, #f2f7f0);
+    }
+
+    .client-section-title {
+      font-family: 'Manrope', sans-serif;
+      color: var(--green-dark, #0c4026);
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+
+    .client-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .client-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 190px;
+      padding: 22px;
+      background: #fff;
+      border: 1px solid var(--border, #dfe7de);
+      border-radius: 13px;
+    }
+
+    .client-card-icon {
+      width: 43px;
+      height: 43px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      border-radius: 10px;
+      background: var(--green-light, #e7f1e8);
+      color: var(--green-dark, #0c4026);
+      font-size: 1.3rem;
+    }
+
+    .client-card h3 {
+      color: var(--text, #25352b);
+      font-family: 'Manrope', sans-serif;
+      font-size: 1rem;
+      margin-bottom: 7px;
+    }
+
+    .client-card p {
+      color: var(--muted, #68766c);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .client-card a {
+      display: inline-block;
+      width: fit-content;
+      margin-top: auto;
+      padding-top: 16px;
+      color: var(--green, #145c36);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .client-card a:hover {
+      text-decoration: underline;
+    }
+
+    .coming-soon {
+      display: inline-block;
+      width: fit-content;
+      margin-top: auto;
+      padding-top: 16px;
+      color: var(--muted, #68766c);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .client-loading,
+    .client-error {
+      max-width: 500px;
+      margin: 70px auto;
+      padding: 25px;
+      text-align: center;
+      background: #fff;
+      border: 1px solid var(--border, #dfe7de);
+      border-radius: 12px;
+      color: var(--text, #25352b);
+      line-height: 1.6;
+    }
+
+    .client-error a {
+      display: inline-block;
+      margin-top: 15px;
+      color: var(--green, #145c36);
+      font-weight: 700;
+    }
+
+    .client-hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 760px) {
+      .client-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .client-area {
+        padding: 35px 15px 50px;
+      }
+
+      .client-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .client-account {
+        align-items: flex-start;
+      }
+
+      .logout-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <a class="logo" href="../index.html#inicio" aria-label="Página inicial">
+      <img class="logo-image" src="../assets/logo.png" alt="Logo BEMVIVER" width="38" height="38">
+      <span class="logo-name">BEMVIVER</span>
+    </a>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="../index.html#categorias">Especialidades</a>
+      <a href="../index.html#blog">Blog</a>
+      <a href="../index.html#como-funciona">Como funciona</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="client-loading" class="client-loading">
+      Verificando seu acesso...
+    </div>
+
+    <div id="client-error" class="client-error client-hidden">
+      <h2>Não foi possível acessar sua área.</h2>
+      <p id="client-error-message">
+        Verifique seu acesso e tente novamente.
+      </p>
+      <a href="login.html">Voltar para o login</a>
+    </div>
+
+    <section id="client-content" class="client-area client-hidden">
+      <div class="client-container">
+
+        <div class="client-welcome">
+          <h1>Olá, seja bem-vindo!</h1>
+          <p>Este é o seu espaço exclusivo no BEMVIVER.</p>
+        </div>
+
+        <div class="client-account">
+          <div class="account-info">
+            <div class="account-avatar" id="account-avatar">C</div>
+
+            <div class="account-details">
+              <strong>Minha conta</strong>
+              <span id="account-email">Carregando e-mail...</span>
+              <div>
+                <span class="account-role">CLIENTE</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="logout-button" id="logout-button">
+            Sair da conta
+          </button>
+        </div>
+
+        <h2 class="client-section-title">Meu espaço</h2>
+
+        <div class="client-grid">
+
+          <article class="client-card">
+            <div class="client-card-icon">⌕</div>
+            <h3>Encontrar profissionais</h3>
+            <p>Explore profissionais e conheça os serviços disponíveis.</p>
+            <a href="../index.html#inicio">Buscar profissionais</a>
+          </article>
+
+          <article class="client-card">
+            <div class="client-card-icon">♡</div>
+            <h3>Meus favoritos</h3>
+            <p>Em breve você poderá guardar seus profissionais preferidos.</p>
+            <span class="coming-soon">Em desenvolvimento</span>
+          </article>
+
+          <article class="client-card">
+            <div class="client-card-icon">▤</div>
+            <h3>Meus contatos</h3>
+            <p>Em breve você poderá acompanhar seus contatos com profissionais.</p>
+            <span class="coming-soon">Em desenvolvimento</span>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> BEMVIVER. Todos os direitos reservados.</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    const loading = document.getElementById("client-loading");
+    const content = document.getElementById("client-content");
+    const errorBox = document.getElementById("client-error");
+    const errorMessage = document.getElementById("client-error-message");
+
+    function mostrarErro(mensagem) {
+      loading.classList.add("client-hidden");
+      content.classList.add("client-hidden");
+      errorBox.classList.remove("client-hidden");
+      errorMessage.textContent = mensagem;
+    }
+
+    async function iniciarAreaCliente() {
+      try {
+        const { supabase } = await import("../js/supabase.js");
+
+        const { data: sessionData, error: sessionError } =
+          await supabase.auth.getSession();
+
+        if (sessionError) {
+          throw sessionError;
+        }
+
+        const session = sessionData.session;
+
+        if (!session) {
+          window.location.replace("login.html");
+          return;
+        }
+
+        const { data: perfil, error: perfilError } = await supabase
+          .from("profiles")
+          .select("role")
+          .eq("id", session.user.id)
+          .single();
+
+        if (perfilError) {
+          throw perfilError;
+        }
+
+        if (!perfil || perfil.role !== "client") {
+          mostrarErro(
+            "Esta área é exclusiva para contas de clientes."
+          );
+          return;
+        }
+
+        const email = session.user.email || "E-mail não disponível";
+
+        document.getElementById("account-email").textContent = email;
+        document.getElementById("account-avatar").textContent =
+          email.charAt(0).toUpperCase();
+
+        loading.classList.add("client-hidden");
+        content.classList.remove("client-hidden");
+
+      } catch (error) {
+        console.error("Erro ao carregar área do cliente:", error);
+
+        mostrarErro(
+          "Ocorreu um problema ao verificar sua conta. Tente entrar novamente."
+        );
+      }
+    }
+
+    document.getElementById("logout-button").addEventListener(
+      "click",
+      async () => {
+        const button = document.getElementById("logout-button");
+
+        button.disabled = true;
+        button.textContent = "Saindo...";
+
+        try {
+          const { supabase } = await import("../js/supabase.js");
+
+          const { error } = await supabase.auth.signOut();
+
+          if (error) {
+            throw error;
+          }
+
+          window.location.replace("login.html");
+
+        } catch (error) {
+          console.error("Erro ao sair:", error);
+
+          button.disabled = false;
+          button.textContent = "Sair da conta";
+
+          alert("Não foi possível encerrar sua sessão. Tente novamente.");
+        }
+      }
+    );
+
+    iniciarAreaCliente();
+  </script>
+
+</body>
+</html>
