@@ -475,6 +475,7 @@
       }
     }
   </style>
+
 </head>
 
 <body>
@@ -769,8 +770,7 @@
       <div class="featured-professionals-container">
 
         <div class="featured-professionals-heading">
-          <span class="eyebrow">PROFISSIONAIS</span>
-          <h2>Conheça nossos profissionais</h2>
+                    <h2>Conheça nossos profissionais</h2>
           <p>
             Encontre profissionais de terapias e bem-estar, conheça seus
             serviços e entre em contato diretamente pelo WhatsApp.
@@ -792,205 +792,96 @@
 
     <!-- Categorias -->
     <section class="categories-section" id="categorias">
-      <div class="section-heading">
-        <span class="eyebrow">EXPLORE OS ESTILOS</span>
-        <h2>Encontre a massagem ideal para você</h2>
-        <p>Práticas voltadas para o alívio de tensões, bem-estar físico e mental.</p>
+      <div class="cm-wrap">
+        <div class="cm-head">
+          <h2 data-words>Encontre a massagem ideal para você</h2>
+          <p data-words>Comece pelo que você está sentindo. Escolha um estilo e veja os profissionais que atendem perto de você.</p>
+        </div>
+        <div class="categories-grid" id="categories-carousel" role="region" aria-label="Categorias de terapias">
+        <article class="category-card"><div class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17c2-3 12-3 14 0M7 12c2-2 8-2 10 0M10 7c1-1 3-1 4 0"/></svg></div>
+          <h3 data-words>Massoterapia Corporal</h3>
+          <p data-words>Relaxante, desportiva, drenagem linfática e liberação miofascial. Indicada para quem sente o corpo tenso ou cansado.</p>
+          <div class="category-footer"><span class="category-count" data-category-count="corporal"></span>
+            <button class="category-link" type="button" data-category="corporal" aria-label="Ver profissionais: Massoterapia Corporal">Ver profissionais</button></div>
+        </article>
+        <article class="category-card"><div class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg></div>
+          <h3 data-words>Terapias Sensoriais</h3>
+          <p data-words>Experiências de reconexão e relaxamento profundo, para quem quer desacelerar e perceber melhor o próprio corpo.</p>
+          <div class="category-footer"><span class="category-count" data-category-count="energetica"></span>
+            <button class="category-link" type="button" data-category="energetica" aria-label="Ver profissionais: Terapias Sensoriais">Ver profissionais</button></div>
+        </article>
+        <article class="category-card"><div class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 6-8 11-8 11z"/></svg></div>
+          <h3 data-words>Mente e Emoções</h3>
+          <p data-words>Práticas de apoio ao equilíbrio emocional, para aliviar o estresse e a ansiedade do dia a dia.</p>
+          <div class="category-footer"><span class="category-count" data-category-count="emocional"></span>
+            <button class="category-link" type="button" data-category="emocional" aria-label="Ver profissionais: Mente e Emoções">Ver profissionais</button></div>
+        </article>
+        <article class="category-card"><div class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 10 5 20 4c0 10-6 15-15 15zm0 0c3-4 6-7 11-10"/></svg></div>
+          <h3 data-words>Estilo de Vida</h3>
+          <p data-words>Cuidados contínuos e hábitos ligados à natureza, para quem pensa em bem-estar a longo prazo.</p>
+          <div class="category-footer"><span class="category-count" data-category-count="estilo-vida"></span>
+            <button class="category-link" type="button" data-category="estilo-vida" aria-label="Ver profissionais: Estilo de Vida">Ver profissionais</button></div>
+        </article>
+        </div>
+        <div class="carousel-dots" id="categories-dots" hidden></div>
       </div>
-
-      <div class="categories-grid" id="categories-carousel"
-        role="region" aria-label="Categorias de terapias" tabindex="0">
-
-        <article class="category-card">
-          <div class="category-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="none"
-              stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-              stroke-linejoin="round">
-              <ellipse cx="12" cy="17.5" rx="7.5" ry="3"></ellipse>
-              <ellipse cx="12" cy="11.8" rx="5.2" ry="2.5"></ellipse>
-              <ellipse cx="12" cy="6.8" rx="3" ry="1.8"></ellipse>
-            </svg>
-          </div>
-          <h3>Massoterapia Corporal</h3>
-          <p>Relaxante, desportiva, drenagem linfática e liberação miofascial.</p>
-          <div class="category-footer">
-            <span class="category-count" data-category-count="corporal"></span>
-            <button class="category-link" type="button" data-category="corporal">
-              Explorar <span aria-hidden="true">→</span>
-            </button>
-          </div>
-        </article>
-
-        <article class="category-card">
-          <div class="category-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="none"
-              stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M11 3.5l1.9 5.3 5.3 1.9-5.3 1.9L11 17.9l-1.9-5.3-5.3-1.9 5.3-1.9z"></path>
-              <path d="M19 15.5v4.5M16.75 17.75h4.5"></path>
-            </svg>
-          </div>
-          <h3>Terapias Sensoriais</h3>
-          <p>Experiências focadas em reconexão, relaxamento profundo e sensibilidade.</p>
-          <div class="category-footer">
-            <span class="category-count" data-category-count="energetica"></span>
-            <button class="category-link" type="button" data-category="energetica">
-              Explorar <span aria-hidden="true">→</span>
-            </button>
-          </div>
-        </article>
-
-        <article class="category-card">
-          <div class="category-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="none"
-              stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M12 20s-7.5-4.6-7.5-10.4A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.2C19.5 15.4 12 20 12 20z"></path>
-            </svg>
-          </div>
-          <h3>Mente e Emoções</h3>
-          <p>Práticas integradas para redução de estresse e ansiedade do dia a dia.</p>
-          <div class="category-footer">
-            <span class="category-count" data-category-count="emocional"></span>
-            <button class="category-link" type="button" data-category="emocional">
-              Explorar <span aria-hidden="true">→</span>
-            </button>
-          </div>
-        </article>
-
-        <article class="category-card">
-          <div class="category-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="none"
-              stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M5 19.5C5 11 10 5.5 19.5 4.5 19.5 14 14 19.5 5 19.5z"></path>
-              <path d="M5 19.5c3-4.2 6.2-7.2 10.5-9.5"></path>
-            </svg>
-          </div>
-          <h3>Estilo de Vida</h3>
-          <p>Cuidados contínuos e hábitos voltados à longevidade e saúde plena.</p>
-          <div class="category-footer">
-            <span class="category-count" data-category-count="estilo-vida"></span>
-            <button class="category-link" type="button" data-category="estilo-vida">
-              Explorar <span aria-hidden="true">→</span>
-            </button>
-          </div>
-        </article>
-      </div>
-      <div class="carousel-dots" id="categories-dots"></div>
     </section>
 
-    <!-- Acesso de clientes e profissionais -->
-    <section class="access-section" id="profissionais">
-      <div class="section-heading">
-        <span class="eyebrow">FAÇA PARTE DA PLATAFORMA</span>
-        <h2>Você é Profissional?</h2>
-        <p>Divulgue seu trabalho, exiba seu portfólio de massagens e atraia novos clientes.</p>
-      </div>
-
-      <div class="access-grid" id="access-carousel"
-        role="region" aria-label="Acesso para clientes e profissionais" tabindex="0">
-
-        <article class="access-card">
-          <div class="access-card-top">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="30" height="30" fill="none"
-                stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path>
-                <circle cx="12" cy="10" r="2.4"></circle>
-              </svg>
-            </div>
-            <span class="access-tag">Para quem busca</span>
-          </div>
-          <h3>Sou cliente</h3>
-          <p>Busque profissionais qualificados próximos a você com total segurança e praticidade.</p>
-          <ul class="access-list">
-            <li>Busca por cidade e estado</li>
-            <li>Filtro por categoria e especialidade</li>
-            <li>Contato direto com o profissional</li>
-          </ul>
-          <a class="btn btn-primary" href="#buscar" id="client-link">
-            Encontrar profissionais <span aria-hidden="true">→</span>
-          </a>
-        </article>
-
-        <article class="access-card professional-card">
-          <div class="access-card-top">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="30" height="30" fill="none"
-                stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                stroke-linejoin="round">
-                <circle cx="10" cy="8" r="3.5"></circle>
-                <path d="M3.5 20.5c.6-3.6 3.2-5.5 6.5-5.5 1.3 0 2.5.3 3.4.9"></path>
-                <path d="M15.5 18l2 2 4-4.2"></path>
-              </svg>
-            </div>
-            <span class="access-tag">1º mês grátis</span>
-          </div>
-          <h3>Sou profissional</h3>
-          <p>Crie seu perfil profissional, adicione suas fotos e publique seus serviços.</p>
-          <ul class="access-list">
-            <li>Perfil com suas fotos e serviços</li>
-            <li>Apareça para clientes da sua cidade</li>
-            <li>Contato direto, sem intermediários</li>
-          </ul>
-          <a class="btn btn-outline" href="mensagemdeerro.html" id="professional-cta">
-            Escolher meu plano <span aria-hidden="true">→</span>
-          </a>
-        </article>
-      </div>
-      <div class="carousel-dots" id="access-dots"></div>
-    </section>
+    <!-- Elementos ocultos: evitam erro caso js/app.js ainda procure estes IDs -->
+    <div hidden><div id="access-carousel"></div><div id="access-dots"></div><a id="professional-cta"></a></div>
 
     <!-- Sobre -->
     <section class="how-section" id="sobre">
-      <div class="section-heading">
-        <span class="eyebrow">CONHEÇA A PLATAFORMA</span>
-        <h2 id="about-title">Sobre</h2>
-        <p id="about-text">Somos uma plataforma que aproxima pessoas de profissionais de terapias integrativas e bem-estar. Nosso objetivo é facilitar a descoberta de diferentes formas de cuidado, permitindo conhecer os profissionais, suas especialidades e seus espaços de atendimento antes de entrar em contato.</p>
+      <div class="cm-wrap">
+        <div class="cm-about">
+          <h2 id="about-title" data-words>Cuidar de você começa com uma boa escolha</h2>
+          <p id="about-text" data-words>A Corpo e Mente aproxima pessoas de profissionais de terapias integrativas e bem-estar. Aqui você conhece cada profissional, suas especialidades e seu espaço de atendimento antes de entrar em contato, e conversa direto com quem vai atender você.</p>
+        </div>
+        <ol class="cm-steps">
+          <li><h3 data-words>Busque</h3><p data-words>Informe sua cidade e a especialidade que procura.</p></li>
+          <li><h3 data-words>Conheça</h3><p data-words>Veja fotos, serviços e preços no perfil do profissional.</p></li>
+          <li><h3 data-words>Converse</h3><p data-words>Chame no WhatsApp e combine seu horário, sem intermediários.</p></li>
+        </ol>
       </div>
     </section>
   </main>
 
-  <footer class="footer" id="rodape">
-    <div class="footer-container">
-      <div class="footer-brand-column">
-        <a class="logo footer-logo" href="#inicio" aria-label="voltar ao início">
-          <img class="logo-image" src="assets/logo.png" alt="" width="48" height="48">
-          <span class="logo-name">CORPO E MENTE</span>
-        </a>
-        <p class="footer-brand-description">Conectamos você a profissionais de terapias integrativas e bem-estar. Encontre novas possibilidades de cuidado para o corpo, a mente e sua rotina.</p>
-        <span class="footer-brand-note">Bem-estar que aproxima.</span>
+  <footer class="cm-footer" id="rodape">
+    <div class="cm-wrap cm-foot-grid">
+      <div>
+        <a class="cm-brand" href="#inicio"><img src="assets/logo.png" alt="" width="44" height="44">Corpo e Mente</a>
+        <p data-words>Conectamos você a profissionais de terapias integrativas e bem-estar em todo o Brasil.</p>
       </div>
-
-      <div class="footer-column">
-        <h2>Explore</h2>
-        <a href="#categorias">Especialidades</a>
-        <a href="#profissionais-destaque">Profissionais</a>
-        <a href="#blog">Blog</a>
-        <a href="#buscar">Encontrar profissional</a>
-      </div>
-
-      <div class="footer-column">
-        <h2>Para profissionais</h2>
-        <a href="mensagemdeerro.html">Anunciar</a>
-        <a href="mensagemdeerro.html">Entrar na minha conta</a>
-        <a href="mensagemdeerro.html">Minha área</a>
-      </div>
-
-      <div class="footer-column">
-        <h2>Institucional</h2>
-        <a href="#sobre">Sobre</a>
-        <a href="#inicio">Página inicial</a>
-      </div>
+      <nav aria-label="Explore"><h2>Explore</h2><a href="#categorias">Especialidades</a><a href="#profissionais-destaque">Profissionais</a><a href="#buscar">Buscar</a><a href="#sobre">Sobre</a></nav>
+      <nav aria-label="Para profissionais"><h2>Para profissionais</h2><a href="mensagemdeerro.html">Anunciar</a><a href="mensagemdeerro.html">Entrar na minha conta</a><a href="mensagemdeerro.html">Minha área</a></nav>
+      <address><h2>Atendimento</h2>
+        <a href="mailto:contato@seudominio.com.br">contato@dominio.com.br</a>
+        <span>(00) 00000-0000</span><span>Segunda a sexta, 24h por dia.</span></address>
     </div>
-
-    <div class="footer-bottom">
-      <small>© <span id="current-year"></span> CORPO E MENTE. Todos os direitos reservados.</small>
-      <a href="#inicio" class="footer-back-top">Voltar ao topo <span aria-hidden="true">↑</span></a>
+    <div class="cm-wrap cm-legal">
+      <p>[Aguardando a razão social] <br>CNPJ 00.000.000/0000-00<br>[Rua, número, bairro, cidade/UF, CEP] (se quiser)</p>
+      <p>A plataforma divulga profissionais independentes. As terapias apresentadas não substituem diagnóstico ou tratamento médico.</p>
+    </div>
+    <div class="cm-wrap cm-bottom">
+      <small>© <span id="current-year"></span> Corpo e Mente. Todos os direitos reservados.</small>
+      <span><a href="mensagemdeerro.html">Política de Privacidade</a><a href="mensagemdeerro.html">Termos de Uso</a><button type="button" data-cookie-open>Preferências de cookies</button><a href="#inicio">Voltar ao topo</a></span>
     </div>
   </footer>
+
+  <div class="cm-cookie" id="cm-cookie" role="dialog" aria-labelledby="cm-cookie-title" hidden>
+    <h2 id="cm-cookie-title">Sua privacidade</h2>
+    <p>Usamos cookies necessários para o site funcionar. Com sua permissão, também poderemos usar cookies de análise e marketing.</p>
+    <fieldset id="cm-options" hidden>
+      <label><input type="checkbox" checked disabled> Necessários (sempre ativos)</label>
+      <label><input type="checkbox" id="cm-analytics"> Análise</label>
+      <label><input type="checkbox" id="cm-marketing"> Marketing</label>
+    </fieldset>
+    <div>
+      <button type="button" data-consent="all">Aceitar todos</button>
+      <button type="button" data-consent="none">Recusar opcionais</button>
+      <button type="button" data-consent="custom" class="cm-link-btn">Personalizar</button>
+    </div>
+  </div>
 
   <!-- Integração da sessão do Supabase com o cabeçalho
        e carregamento dos cards de profissionais -->
@@ -1726,6 +1617,60 @@
       window.addEventListener("resize", updateCopies, { passive: true });
       startAnimation();
     })();
+  </script>
+
+
+  <script>
+  (() => {
+    // Palavras aparecendo uma a uma durante a rolagem
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const split = el => {
+        const words = el.textContent.split(/(\s+)/);
+        let i = 0;
+        el.replaceChildren(...words.map(t => {
+          if (!t.trim()) return document.createTextNode(t);
+          const span = document.createElement("span");
+          span.className = "w";
+          span.textContent = t;
+          span.style.transitionDelay = Math.min(i++ * 55, 2200) + "ms";
+          return span;
+        }));
+      };
+      const io = new IntersectionObserver(list => list.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("words-in"); io.unobserve(e.target); }
+      }), { threshold: 0.3 });
+      document.querySelectorAll("[data-words], .featured-professionals-heading :is(h2,p)").forEach(el => {
+        split(el); io.observe(el);
+        // Reaplica quando o texto do "Sobre" chega do painel administrativo
+        if (el.id.startsWith("about-")) {
+          const mo = new MutationObserver(() => { mo.disconnect(); split(el); mo.observe(el, { childList: true }); });
+          mo.observe(el, { childList: true });
+        }
+      });
+    }
+
+    // Aviso de cookies
+    const KEY = "cm-cookie-consent";
+    const box = document.getElementById("cm-cookie");
+    const options = document.getElementById("cm-options");
+    const analytics = document.getElementById("cm-analytics");
+    const marketing = document.getElementById("cm-marketing");
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    window.cmConsent = saved;
+    if (saved) { analytics.checked = !!saved.analytics; marketing.checked = !!saved.marketing; }
+    else box.hidden = false;
+    box.addEventListener("click", ({ target }) => {
+      const type = target.dataset.consent;
+      if (!type) return;
+      if (type === "custom" && options.hidden) { options.hidden = false; target.textContent = "Salvar escolhas"; return; }
+      if (type !== "custom") analytics.checked = marketing.checked = type === "all";
+      window.cmConsent = { analytics: analytics.checked, marketing: marketing.checked, date: new Date().toISOString() };
+      try { localStorage.setItem(KEY, JSON.stringify(window.cmConsent)); } catch (e) {}
+      box.hidden = true;
+    });
+    document.querySelector("[data-cookie-open]").addEventListener("click", () => { box.hidden = false; });
+  })();
   </script>
 
 </body>
