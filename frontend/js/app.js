@@ -1,9 +1,5 @@
 "use strict";
 
-/* =====================================================
-   BEMVIVER — JAVASCRIPT COMPLETO
-   Autocomplete, filtros e interações da página inicial
-   ===================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
   // ---------- Elementos HTML ----------

@@ -1,0 +1,460 @@
+/* =====================================================
+   CABEÇALHO FLUTUANTE COM MEGA MENU — TERAPIAS ALTERNATIVAS
+   Salve como css/header.css
+   ===================================================== */
+
+.mm-header {
+  --mm-green: #145c36;
+  --mm-green-dark: #0c4026;
+  --mm-green-soft: #f2f7f0;
+  --mm-text: #25352b;
+  --mm-muted: #68766c;
+  --mm-border: #dfe7de;
+  --mm-gold: #f5c518;
+
+  position: fixed;
+  z-index: 900;
+  top: 12px;
+  left: 0;
+  right: 0;
+  padding: 0 16px;
+  pointer-events: none; /* só a barra e os painéis recebem cliques */
+}
+
+.mm-bar {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 1240px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 8px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 8px 28px rgba(12, 64, 38, 0.14);
+  backdrop-filter: blur(10px);
+  transition: box-shadow 0.25s ease;
+}
+
+.mm-header.is-scrolled .mm-bar {
+  box-shadow: 0 10px 34px rgba(12, 64, 38, 0.22);
+}
+
+.mm-header .logo-image {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+/* ---------- Navegação (desktop) ---------- */
+
+.mm-nav {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+}
+
+.mm-list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mm-item {
+  position: relative;
+}
+
+.mm-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--mm-text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.mm-link:hover,
+.mm-item.is-open > .mm-link {
+  color: var(--mm-green);
+  background: var(--mm-green-soft);
+}
+
+.mm-link:focus-visible,
+.mm-burger:focus-visible,
+.mm-search button:focus-visible,
+.mm-panel a:focus-visible {
+  outline: 3px solid #2e8a57;
+  outline-offset: 2px;
+}
+
+.mm-chevron {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.25s ease;
+}
+
+.mm-item.is-open > .mm-link .mm-chevron {
+  transform: rotate(180deg);
+}
+
+/* seta indicadora do item ativo, apontando para o painel */
+.mm-has-panel > .mm-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -13px;
+  z-index: 3;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-top: 1px solid var(--mm-border);
+  border-left: 1px solid var(--mm-border);
+  transform: translateX(-50%) rotate(45deg) scale(0);
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.mm-has-panel.is-open > .mm-link::after {
+  opacity: 1;
+  transform: translateX(-50%) rotate(45deg) scale(1);
+}
+
+/* ---------- Painel flutuante ---------- */
+
+.mm-panel {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  left: 0;
+  width: 680px;
+  max-width: calc(100vw - 32px);
+  padding-top: 14px; /* ponte invisível: o mouse não "cai" entre o link e o painel */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.mm-item.is-open > .mm-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+
+.mm-panel-card {
+  display: grid;
+  grid-template-columns: 1fr 1px 230px;
+  gap: 24px;
+  padding: 24px;
+  border: 1px solid var(--mm-border);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 44px rgba(12, 64, 38, 0.16);
+}
+
+.mm-panel-title {
+  margin: 0 0 12px;
+  color: var(--mm-muted);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mm-panel-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mm-panel-links a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 8px;
+  border-radius: 8px;
+  color: var(--mm-text);
+  font-size: 14.5px;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mm-panel-links a::before {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot, #2e8a57);
+}
+
+.mm-panel-links a:hover {
+  background: var(--mm-green-soft);
+  color: var(--mm-green);
+}
+
+.mm-panel-links li:nth-child(4n + 1) { --dot: #2e8a57; }
+.mm-panel-links li:nth-child(4n + 2) { --dot: #e2a93b; }
+.mm-panel-links li:nth-child(4n + 3) { --dot: #d9694a; }
+.mm-panel-links li:nth-child(4n + 4) { --dot: #5b8fb9; }
+
+.mm-divider {
+  background: var(--mm-border);
+}
+
+/* ---------- Card promocional ---------- */
+
+.mm-promo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 210px;
+  padding: 18px;
+  overflow: hidden;
+  border-radius: 14px;
+  /* Para usar uma foto: background: linear-gradient(...), url("assets/promo.jpg") center/cover; */
+  background:
+    linear-gradient(180deg, rgba(12, 64, 38, 0.05) 0%, rgba(12, 64, 38, 0.82) 100%),
+    linear-gradient(135deg, #6fae7f, #145c36);
+  color: #fff;
+}
+
+.mm-promo::before {
+  content: "🍃";
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-size: 34px;
+  opacity: 0.85;
+}
+
+.mm-promo strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.mm-promo span {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.92;
+}
+
+.mm-promo a {
+  align-self: flex-start;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--mm-gold);
+  color: #2b2300;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.mm-promo a:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+/* ---------- Busca + conta (direita) ---------- */
+
+.mm-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.mm-search {
+  display: flex;
+  align-items: center;
+  width: 230px;
+  height: 42px;
+  padding: 0 4px 0 14px;
+  border: 1px solid var(--mm-border);
+  border-radius: 999px;
+  background: var(--mm-green-soft);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.mm-search:focus-within {
+  border-color: #2e8a57;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(46, 138, 87, 0.15);
+}
+
+.mm-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--mm-text);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.mm-search button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mm-green);
+  cursor: pointer;
+}
+
+.mm-search button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mm-burger {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--mm-border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--mm-green);
+  cursor: pointer;
+}
+
+.mm-burger svg {
+  width: 22px;
+  height: 22px;
+}
+
+.mm-burger .mm-icon-close { display: none; }
+.mm-burger[aria-expanded="true"] .mm-icon-open { display: none; }
+.mm-burger[aria-expanded="true"] .mm-icon-close { display: block; }
+
+/* =====================================================
+   MOBILE / TABLET — menu hambúrguer com acordeão
+   ===================================================== */
+
+@media (max-width: 959px) {
+  .mm-header { top: 8px; padding: 0 10px; }
+
+  .mm-bar { gap: 10px; padding: 8px 12px; }
+
+  .mm-burger { display: grid; }
+
+  .mm-search { display: none; }
+
+  .mm-right { gap: 8px; }
+
+  .mm-nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    max-height: calc(100vh - 100px);
+    max-height: calc(100dvh - 100px);
+    padding: 12px;
+    overflow-y: auto;
+    border: 1px solid var(--mm-border);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 18px 44px rgba(12, 64, 38, 0.2);
+  }
+
+  .mm-nav.is-open { display: flex; }
+
+  .mm-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+
+  .mm-link {
+    width: 100%;
+    justify-content: space-between;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .mm-has-panel > .mm-link::after { display: none; }
+
+  .mm-panel {
+    position: static;
+    display: none;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .mm-item.is-open > .mm-panel { display: block; }
+
+  .mm-panel-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 6px 4px 12px 10px;
+    border: 0;
+    border-left: 2px solid var(--mm-green-soft);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .mm-divider { display: none; }
+
+  .mm-promo { min-height: 150px; }
+
+  /* busca dentro do menu mobile */
+  .mm-search-mobile {
+    display: flex;
+    width: 100%;
+    margin-bottom: 8px;
+  }
+}
+
+@media (min-width: 960px) {
+  .mm-search-mobile { display: none; }
+}
+
+@media (max-width: 480px) {
+  .mm-account-label,
+  .mm-header .account-label { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-panel,
+  .mm-chevron,
+  .mm-has-panel > .mm-link::after { transition: none; }
+}
